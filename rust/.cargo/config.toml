@@ -1,0 +1,12 @@
+# Link the C/C++ runtime statically on Windows (MSVC), so the program, the setup
+# and the uninstaller start on machines without the Visual C++ Redistributable
+# (MSVCP140.dll, VCRUNTIME140.dll, VCRUNTIME140_1.dll). The Uninstall.exe in the
+# program folder would also lock a msvcp140.dll shipped next to it.
+#
+# wxdragon-sys and the cc crate read this flag and build wxWidgets, the wx
+# wrapper, LAME and ring with /MT too. wxWidgets keeps its runtime choice
+# (wxBUILD_USE_STATIC_RUNTIME) in the CMake cache: after changing this flag,
+# delete target\release\wxwidgets_cmake_build and wxdragon_sys_cmake_build,
+# otherwise the link fails with a runtime library mismatch.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

@@ -1,0 +1,96 @@
+License Information for the Real Impulse Responses contained in rust/data/ir/*.bin (embedded in 3D-Audio-Mixer.exe)
+==============================================================================
+
+The presets named below use recorded impulse responses. The presets
+schlafzimmer, flur, car, workshop, hall, cave, tajmahal, kleinehalle,
+binaural and chamber are synthesized and use no recording.
+
+1) OpenAIR (Audiolab, University of York)
+-----------------------------------------
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+         https://creativecommons.org/licenses/by/4.0/
+Source:  www.openairlib.net (https://www.openair.hosted.york.ac.uk/),
+         files from https://webfiles.york.ac.uk/OPENAIR/IRs/
+
+"York Guildhall Council Chamber"
+  Presets: wohnzimmer, studio, wood
+  Attribution: Audiolab, University of York
+  Page:  https://www.openair.hosted.york.ac.uk/?page_id=790
+  wohnzimmer.bin: york-guildhall-council-chamber/b-format/councilchamber_s1_r4_ir_1_96000.wav
+  studio.bin: york-guildhall-council-chamber/b-format/councilchamber_s1_r2_ir_1_96000.wav
+  wood.bin: york-guildhall-council-chamber/b-format/councilchamber_s1_r3_ir_1_96000.wav
+
+"Stairway, University of York"
+  Presets: badezimmer
+  Attribution: Audiolab, University of York; Simon Shelley
+  Page:  https://www.openair.hosted.york.ac.uk/?page_id=678
+  badezimmer.bin: stairway-university-york/stereo/stairwell_ortf.wav
+
+"Genesis 6 Studio - Live Room Drum Set Up"
+  Presets: booth
+  Attribution: OpenAIR, www.openairlib.net
+  Page:  https://www.openair.hosted.york.ac.uk/?page_id=483
+  booth.bin: genesis-6-studio-live-room-drum-set/b-format/snare_ir.wav
+
+"The Dixon Studio Theatre, University of York"
+  Presets: drumroom, club
+  Attribution: Ben Lavin, Darren Robinson, Ya-Hsin Chou, University of York
+  Page:  https://www.openair.hosted.york.ac.uk/?page_id=452
+  drumroom.bin: dixon-studio-theatre-university-york/b-format/r1_rir_bformat.wav
+  club.bin: dixon-studio-theatre-university-york/b-format/r4_rir_bformat.wav
+
+"Jack Lyons Concert Hall, University of York"
+  Presets: philharmonic
+  Attribution: Audiolab, University of York; Alex Duffell, Aishwarya Sridhar, Zhong Li
+  Page:  https://www.openair.hosted.york.ac.uk/?page_id=571
+  philharmonic.bin: jack-lyons-concert-hall-university-york/b-format/rir_jack_lyons_lp1_96k.wav
+
+"York Minster"
+  Presets: cathedral
+  Attribution: Audiolab, University of York; Damian T. Murphy
+  Page:  https://www.openair.hosted.york.ac.uk/?page_id=797
+  cathedral.bin: york-minster/stereo/minster1_000_ortf_48k.wav
+
+"St. Paul's Cathedral"
+  Presets: volkspark
+  Attribution: OpenAIR, www.openairlib.net
+  Page:  https://www.openair.hosted.york.ac.uk/?page_id=1516
+  volkspark.bin: st-pauls-cathedral/ms-stereo/msstereo_P4_-_S_Choir_R_Choir_Average.wav
+
+"Sports Centre, University of York"
+  Presets: metal, tiefgarage
+  Attribution: Audiolab, University of York
+  Page:  https://www.openair.hosted.york.ac.uk/?page_id=665
+  metal.bin: sports-centre-university-york/b-format/sportscentre_wxyz.wav
+  tiefgarage.bin: sports-centre-university-york/stereo/sportscentre_ortf.wav
+
+2) AKIR Dual Springer (Adventure Kid Research & Technology, AKRT)
+-----------------------------------------------------------------
+Preset:  spring (above about 5 kHz together with "The Dixon Studio
+         Theatre", b-format/r2_rir_bformat.wav, see 1)
+Author:  Kristoffer Ekstrand (Adventure Kid)
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+         https://creativecommons.org/licenses/by/4.0/
+Source:  https://www.adventurekid.se/akrt/free-reverb-impulse-responses/
+
+Changes to the recordings of 1) and 2)
+--------------------------------------
+All of them were modified for this program: converted to two channels at
+48 kHz (32-bit float), cut to length, background noise at the end replaced
+by a decaying tail, reverb time, tone colour, stereo width and the level of
+the first milliseconds adjusted. They therefore do not represent the
+measured rooms, and the presets are named after the kind of room they are
+used for, not after the place of the recording. The authors do not endorse
+this program.
+
+3) EMT-140 Plate Reverb (real plate reverb recording)
+-----------------------------------------------------
+Presets: plate, ambient, blackhole
+
+Author:  Greg Hopkins / Hopkins Media Services
+License: Creative Commons Attribution (Any)
+Source:  https://www.facebook.com/hopkinsmediaservices/
+         (bundled via https://github.com/oramics/sampled)
+
+------------------------------------------------------------------------
+This file serves for attribution according to the licenses mentioned above.

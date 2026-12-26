@@ -1,0 +1,85 @@
+3D Audio Mixer
+Copyright 2026 the-soundlab
+
+Entwickelt von the-soundlab. / Developed by the-soundlab.
+
+Dieses Programm ist Open Source und steht unter der Apache-Lizenz,
+Version 2.0 (siehe Datei LICENSE).
+
+Wer dieses Programm oder eine veränderte Fassung davon weitergibt,
+muss nach Abschnitt 4 (d) der Lizenz den Inhalt dieser NOTICE-Datei
+mitliefern und damit the-soundlab als Urheber nennen.
+
+This program is open source and licensed under the Apache License,
+Version 2.0 (see the LICENSE file). Anyone redistributing this program
+or a modified version of it must, under section 4 (d) of the License,
+include the contents of this NOTICE file and thereby credit the-soundlab
+as the original author.
+
+Nur nicht-kommerzielle Weitergabe / Non-commercial redistribution only
+----------------------------------------------------------------------
+Der Programmcode steht unter der Apache-Lizenz 2.0. Das Gesamtpaket
+(3D-Audio-Mixer.exe, das Setup und der Programmordner) enthält aber einen
+fremden Bestandteil, dessen Bedingungen kommerzielle Weitergabe
+ausschließen. Das Gesamtpaket darf deshalb nur nicht-kommerziell
+weitergegeben werden:
+- die Webcam-Modelle head-localizer und head-pose-0.5-small (in die exe
+  eingebaut, Quelle rust/facetrack/models): trainiert mit Datensätzen nur
+  für nicht-kommerzielle Nutzung. Die Webcam-Kopfverfolgung darf deshalb
+  auch nur nicht-kommerziell genutzt werden. Siehe
+  webcam-models-LICENSE.txt.
+Wer das Programm kommerziell weitergeben will, muss diese Modelle vorher
+entfernen oder ersetzen. Der Programmcode selbst bleibt unter der
+Apache-Lizenz 2.0 frei nutzbar.
+
+The program code is licensed under the Apache License 2.0. The complete
+package (3D-Audio-Mixer.exe, the setup and the program folder), however,
+contains one third-party part whose terms exclude commercial
+redistribution. The complete package may therefore only be redistributed
+non-commercially:
+- the webcam models head-localizer and head-pose-0.5-small (built into the
+  exe, source rust/facetrack/models): trained on datasets for
+  non-commercial use only. The webcam head tracking may therefore also be
+  used only non-commercially. See webcam-models-LICENSE.txt.
+Anyone wishing to redistribute the program commercially must remove or
+replace these models first. The program code itself remains freely usable
+under the Apache License 2.0.
+
+Third-party material / Fremde Bestandteile
+------------------------------------------
+- SADIE II HRTF profiles (profiles\*.m3dhrtf): Copyright 2018 University
+  of York, Apache License 2.0, see profiles\LICENSE-SADIE-II.txt.
+- HUTUBS HRTF database (TU Berlin, DOI 10.14279/depositonce-8487),
+  CC BY 4.0, and ARI HRTF database (Acoustics Research Institute, Austrian
+  Academy of Sciences), CC BY-SA 3.0: not included; the program downloads
+  a profile only when the user chooses it. The catalog contains only
+  links and numbers measured from the files: rust/app/data/hrtf-catalog.json
+  and rust/app/data/hrtf-features.json hold figures (head size,
+  front/back, height, ear shape) derived from these databases, modified
+  (condensed to a few numbers per profile). The figures from ARI are under
+  CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), those
+  from HUTUBS (Fabian Brinkmann et al., TU Berlin) under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/); these licences apply only
+  to the figures, not to the program code.
+- Standard HRTF (built into the exe, source rust/data/hrtf_rings.bin and
+  bus_hrirs.bin): from the Web Audio API. The measurements go back to the
+  Listen HRTF database of IRCAM; the SONICOM catalogue
+  (https://ecosystem.sonicom.eu/databases/78) lists it under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). This could not be
+  confirmed at IRCAM itself. Converted to 48 kHz and the direction grid of
+  the engine.
+- Reverb recordings (built into the exe, source rust/data/ir): OpenAIR
+  (Audiolab, University of York, and others, www.openairlib.net) and AKIR
+  Dual Springer (Adventure Kid), both CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/), modified, and EMT-140
+  plate (Greg Hopkins, CC BY). Names, sources and changes for every
+  recording: reverb-ir-LICENSE.txt.
+- Webcam head tracking models: OpenTrack neuralnet tracker (Michael
+  Welter, ISC); trained on non-commercial datasets - non-commercial use
+  only, see webcam-models-LICENSE.txt. The tracker code in
+  rust/facetrack is a port of OpenTrack's tracker-neuralnet (ISC).
+- Headphone corrections: AutoEq (Jaakko Pasanen, MIT License).
+- Loudspeaker device "Soundcore Motion Boom": a model of typical traits,
+  no measurement data; the name is a trademark of its owner.
+- Libraries compiled into the program (Rust crates, wxWidgets, LAME,
+  Vorbis): see THIRD-PARTY-LICENSES.txt.

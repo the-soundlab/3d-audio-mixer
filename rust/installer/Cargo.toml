@@ -1,0 +1,37 @@
+[package]
+name = "mixer3d-installer"
+version = "1.13.2"
+edition = "2021"
+description = "3D Audio Mixer - setup (install or portable) and uninstaller"
+license = "Apache-2.0"
+
+# The setup program. Built alone it contains no program ("stub"); the packer
+# appends the program files (see build.ps1):
+#   mixer3d-pack --stub <setup stub> --root <project folder> --exe <app exe> --out 3d-audio-mixer-installer.exe
+[[bin]]
+name = "3d-audio-mixer-installer"
+path = "src/main.rs"
+
+[[bin]]
+name = "mixer3d-pack"
+path = "src/pack.rs"
+
+[dependencies]
+wxdragon = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+flate2 = "1"
+windows-sys = { version = "0.61", features = ["Win32_Globalization"] }
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+embed-manifest = "1.4"

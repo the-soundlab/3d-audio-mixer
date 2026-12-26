@@ -1,0 +1,771 @@
+Changelog – 3D Audio Mixer
+===========================
+
+1. First Version (2026-11-06)
+-----------------------------
+- Windows program that lets an audio file circle around the head: direction,
+  speed, distance and height adjustable, with its own binaural engine (delay
+  and filter separated, free of clicks).
+- Rooms with real room acoustics: wall reflections and late reverb, from
+  recordings or computed from the room's geometry.
+- Loudness as in the original, limiter, at most -1 dBTP.
+- Interface with native Windows controls for screen readers: every control
+  named, values as full text in lists, room limits as descriptions, status
+  announced via the focused button, menu bar with shortcuts.
+- Listening inside the program, cancelling a running mix, saving as WAV, MP3
+  and OGG Vorbis, opening a file dropped onto the program.
+
+2. HRTF Profiles, New Menu, Documents in Two Languages (2026-11-07)
+-------------------------------------------------------------------
+- HRTF profiles: besides the built-in "Standard" (from the Web Audio API) the menu
+  "HRTF profiles" offers 20 profiles of the SADIE II database (University
+  of York, Apache 2.0): the dummy heads Neumann KU100 and KEMAR and 18
+  people (H3-H20). Own SOFA files (AES69, e.g. a personally measured HRTF)
+  can be imported. A SOFA file is converted onto the engine's grid (192
+  directions on the rings -45..+45deg, 18 reflection directions, 48 kHz)
+  with time-aligned interpolation between the nearest measured directions
+  and level-matched to the standard profile, so rooms keep their balance.
+- HRTF settings per profile: height correction on/off and front/back
+  enhancement off/weak/normal/strong. Standard: on/normal (unchanged
+  sound); other profiles: off/off, because the corrections were tuned for
+  the standard data.
+- Checked: converted profiles have smooth interaural delays (max 25-41 samples), no
+  clicks (worst 10 ms window above 6 kHz -57 to -65 dB), rooms and heights
+  without errors.
+- Menu: File (open, start mix, save, exit), Playback, HRTF profiles,
+  Settings (language), Help (documentation, changelog, about). Alt opens
+  the menu bar; German Alt+D/W/P/E/H, English Alt+F/B/P/S/H.
+- Documentation and changelog in German and English inside the program.
+
+3. Wobble, Stadium Reverb, Profile Descriptions, Testing (2026-11-07)
+---------------------------------------------------------------------
+- Report: at larger distances it sounds "wobbly / like vibrato". Cause: on
+  a big circle the source moves fast (10 m radius at 10 s per revolution =
+  6 m/s); each of the 62 wall reflections got its own Doppler shift.
+  Measured on a 1 kHz tone: 64 cents pitch variation in the concert hall at
+  8 m, 69 cents in the cathedral at 10 m (no room: 2 cents). The reflection
+  delays now stay at their mean over one revolution; direction, level and
+  interaural delay still move. Afterwards: 1-4 cents, in the extreme case
+  (cave, 20 m, 5 s per revolution) 8 cents. No new clicks; without a room
+  bit-identical to before.
+- Report: "What happened to Volkspark? Where is the reverb?" Cause: in the
+  stadium (190 x 230 m, open roof) the first 4th-order reflection only
+  arrives after ~1.2 s. Until then the recording was faded out - exactly its
+  "big delay" - and the rest was calibrated ~26 dB down by diffuse-field
+  theory. Now the late reverb takes over after at most 0.2 s (all other rooms
+  were below that already), and the stadium's late reverb is at least as
+  loud as the recording is as a plain reverb preset. Reverb 1 s after the end: 2 m
+  -44 -> -17 dB, 10 m -27 -> -4 dB.
+- HRTF profiles now carry a measured short description in the menu, e.g.
+  "SADIE II – Person H16 (large head, front/back clear, height medium)":
+  head size from the largest interaural time difference, front/back and
+  height difference from the spectra. Imported profiles get it too. (SADIE
+  II itself publishes no information about the subjects.)
+- Window: the content was taller than the window, the "Save mix" button lay
+  outside (invisible for sighted users, hidden for Windows). The content now
+  scrolls and follows the focus.
+- Tested: all 26 presets at two settings (no invalid values, peaks below
+  -1 dB); input files WAV 8/16/24 bit and float, 22/44.1/48/96 kHz, mono,
+  5.1, MP3, OGG, 50 ms, 1 sample, silence, very quiet, empty and broken
+  files (error message); interface: mix without file, open, documentation,
+  changelog, about, language switch, broken import, profile switching and
+  options, mix, play, seek, stop, saving as WAV, MP3 and OGG.
+
+4. Movement Patterns, Fixed Position, Own Presets, Profile Search (2026-11-07)
+------------------------------------------------------------------------------
+- New list "Movement pattern" (Alt+N): circle (as before, bit-identical),
+  fixed position, pendulum (swings via the front from side to side), spiral
+  (circles and slowly rises and falls), roller coaster (two hills per
+  round), fly-by (straight past the front, with Doppler effect), come and go
+  (from the set distance up to 0.5 m and back) and random floating. Fixed
+  position and come and go use "Source angle" (Alt+G) in 15 degree steps
+  with clock positions (right = 3 o'clock). Labels and lists adapt to the
+  pattern; lists without effect are disabled.
+- Technology: a separate direct-sound renderer for any path - direction,
+  height (blended between HRTF sets every 3 degrees) and distance (level,
+  for fly-by and come and go also the delay) change continuously; in rooms
+  paths stay inside the walls. Like for the circle, reflections keep a fixed
+  mean delay: delays smoothed over one second still left 85 cents of
+  "vibrato" for a pendulum in the cathedral, now 4-7 cents (spiral, roller
+  coaster, fixed position 1-5 cents). The Doppler effect of fly-by and come
+  and go is intended (about +-30 cents at 6-7 m/s, as in reality).
+- Own presets (Settings menu): "Save own preset" (Ctrl+Shift+S) stores
+  movement, direction, speed, distance, height, room, mono and HRTF profile
+  with its options under a name; load and delete via submenus. They live in
+  settings.json and survive updates.
+- Profile search (HRTF profiles menu, Ctrl+F): a search window over all
+  profiles - the installed ones and 273 more to download from two free
+  databases: ARI (Acoustics Research Institute Vienna, 177 people, CC BY-SA
+  3.0) and HUTUBS (TU Berlin, 96 people, CC BY 4.0). Every entry names head
+  size, front/back and height (measured beforehand from all files) and can
+  be searched by them ("large head clear"). A profile is only fetched when
+  chosen (1.6-3 MB, needs internet), converted and stored in
+  %APPDATA%\3D Audio Mixer\profiles.
+- Headphone correction (Settings menu) for the Sennheiser HD 400S: a
+  minimum-phase filter from the AutoEq project (measurement by crinacle,
+  target Harman over-ear 2018), applied before the loudness stage. Measured
+  on pink noise: 500 Hz-2 kHz -4 dB, resonance at 5-6.5 kHz -2 dB, 8-12 kHz
+  +2 dB, loudness unchanged.
+- Report: fly-by - Doppler effect very strong and a vibrato, even when the
+  source isn't in front. Cause: the source reversed abruptly at the ends;
+  the pitch jumped from -40 to +40 cents there at 5 s per pass, at every
+  pass. Now it slows down gently at the ends and the Doppler effect is
+  reduced to 35 % of the physical one: 10 s per pass +-10 cents, 5 s +-21
+  cents, without jumps.
+- Report: come and go sounds like a fixed position. Cause: the distance was
+  the farthest point; at 1 m the source only moved between 0.5 and 1 m. Now
+  it comes from 10 m (in rooms from the wall) up to the set distance as the
+  closest point: without a room at 1 m a 20 dB level difference (before
+  6 dB).
+- More headphones: Soundcore Liberty 5 (measurement DHRME), EarFun Wave
+  Pro with ANC off and on (measurement Regan Cipher), also from AutoEq.
+
+5. Languages, Own Paths, Effect Strengths, Own Rooms, Settings File, Setup (2026-12-07)
+---------------------------------------------------------------------------------------
+- Settings menu tidied up: Language is a submenu, plus headphone
+  correction, effect strengths (Ctrl+E), own presets (submenu
+  save/load/delete), edit own paths (Ctrl+Shift+V), edit own rooms
+  (Ctrl+Shift+R) and three entries for the settings file.
+- 11 new languages: French, Spanish, Italian, Polish, Czech, Icelandic,
+  Russian, Ukrainian, Japanese, Chinese (simplified), Korean. On the first
+  start the Windows language applies; "Automatic – system language"
+  follows it permanently. All texts are in rust/app/lang/*.lang (one file
+  per language). An automatic test checks that every language has all
+  texts with the same placeholders and that the Alt letters never overlap
+  in any window or menu and never use a letter of the menu bar. The new
+  translations were made by machine ("About" says so); documentation and
+  changelog stay in German and English.
+- Own path (new movement): the source follows any number of points (up to
+  32) with direction, distance and height; the way to each point is the
+  shortest way around the head, clockwise or counter-clockwise around the
+  head, or a straight line through the room. Six examples (e.g. "Classic:
+  from left via the front to right", "From above front right to below
+  front centre"). Duration: as long as the audio file or 0.5 to 300
+  seconds; afterwards stay, repeat (the jump to the start is briefly faded)
+  or there and back. A window of its own edits the paths, all values as
+  lists with full text.
+- Effect strengths: Doppler effect off to 100 % (default 35 %) and reverb
+  strength -12 to +12 dB. Measured with a 1 kHz tone, straight line front
+  right to front left, 2 s there and back: Doppler 0 % 3.3 cents (basic
+  wobble of a moving source), 35 % 4.6 cents, 100 % 11.1 cents peak
+  to peak. Reverb strength in the cathedral, tail 0.3–1.3 s after the end:
+  -6 dB → -48.7 dBFS, 0 dB → -42.3, +6 dB → -35.7 (about 6 dB each); plate
+  -6 dB: 5.5 dB quieter.
+- Own rooms: width, length, height, reverb time, brightness of the walls
+  and wall surface; wall reflections and late reverb are computed from
+  them like for the built-in rooms. Measured reverb time (noise burst):
+  wanted 0.5 s → 0.53 s, 2 s → 1.89 s, 4 s → 3.69 s. A small room
+  (3 × 3 × 2.5 m) with a wanted 8 s reaches 3.5 s – the window then says
+  how long a room of this size rings at most.
+- Own presets now also store path, duration, "when the time is up" and
+  effect strengths. Old settings files are read without complaint.
+- Settings file: open in the editor, reload, open folder. When the file is
+  changed, the program applies it as soon as its window is active again.
+  Invalid or unknown entries are replaced one by one by default values and
+  named; a broken file is backed up (settings.broken-N.json). The top of
+  the file holds an explanation in the program's language; the
+  documentation explains every entry.
+- Portable version: if a settings.json lies next to the program, settings
+  and imported profiles are kept in that folder.
+- Setup: one single file 3d-audio-mixer-installer.exe (84 MB) with program,
+  licenses and the 20 SADIE II profiles, built in Rust with the same
+  accessible controls as the program. Pages: language (13, the Windows
+  language preselected), type (regular installation or portable),
+  destination folder with options (desktop, Start menu, profiles),
+  progress, done (start now). The regular installation goes to
+  %LOCALAPPDATA%\Programs without administrator rights, with Start menu,
+  an entry under Settings > Apps and an uninstaller (asks whether your own
+  settings should stay). Folders that need administrator rights work after
+  asking, through the Windows confirmation. The data are checked completely
+  (checksum) before unpacking; a damaged or incompletely downloaded file
+  changes nothing. While the program runs, nothing is overwritten. Also
+  usable without a window (--silent).
+- Fixed: the front/back enhancement "strong" (1.25) would have been
+  limited to 1.0 by the new check of the settings file; now every value the
+  menus offer stays unchanged (test).
+- Checked: engine unchanged – 12 settings (circle, height, cathedral,
+  counter-clockwise with mono, fixed position, fly-by, pendulum, spiral,
+  floating, come and go, roller coaster) bit-identical to the previous
+  version. Own paths without clicks (worst 10 ms window above 6 kHz -66 to
+  -70 dB, also when repeating in the cathedral); left → right via the
+  front: level difference right−left -6.1 → +0.1 → +6.2 dB. Interface in
+  all 13 languages (all texts translated, same window size), path and room
+  windows in German, French, Icelandic, Russian and Japanese. Setup in all 13 languages on every page (focus, nothing cut
+  off), installation, portable version, update, running program, damaged
+  and truncated file, uninstall with and without settings – all in a test
+  folder, without changing the real system.
+
+6. Listening Test, Live Recording, Several Sources, Batch, Speakers, Sharing, AutoEq, Updates (2026-12-08)
+----------------------------------------------------------------------------------------------------------
+- Listening test (HRTF profiles menu): 24 short noise sounds from six
+  directions, computed with four profiles (the selected one, Standard and
+  the two that differ most) in random order. You say by clock position
+  where you hear each sound; the result ranks the profiles by mean error
+  and front/back confusions. "Test similar profiles" downloads the three
+  most similar ones from ARI/HUTUBS and compares them in a second round.
+- Record a path live (Playback menu): the file plays and you move the
+  source with arrow keys, digits, Home/End, Page up/down or an Xbox
+  compatible gamepad; the control pad announces the position. The way is
+  saved with its times as an own path (duration "As recorded") and can be
+  renamed and deleted.
+- Several sources in one mix (File menu): more files with their own
+  movement, level (-30 to +12 dB) and start (up to 10 minutes).
+- Batch processing (File menu): many files with the main window's
+  settings, next to the originals or into a folder, never overwriting,
+  cancellable at any time (after 1 second in the test).
+- Loudspeaker output: 5.1, 7.1, 7.1.4 and first and third-order
+  Ambisonics (AmbiX) as 24-bit WAV. Movement, room and loudness as in the
+  headphone mix; instead of the HRTF, VBAP spreads over the speakers or
+  spherical harmonics encode. Measured: 30 degrees lands only front
+  right, 90 degrees between front right (-8 dB) and back right, 180
+  degrees equally back left and right, 45 degrees up front right only in
+  the ceiling speaker; Ambisonics signs are right (right = Y negative, 45
+  degrees up: Z = X = 0.71). Loudness -11.3 dB against -11.5 dB in the
+  headphone mix.
+- Sharing: export and import own paths, rooms and presets as .m3dshare;
+  nothing is overwritten, equal names get a number and presets that come
+  along follow the renamed entries.
+- Headphone correction from AutoEq: import a file or search about 8,800
+  measurements and download; own headphones appear in the menu and can be
+  deleted.
+- Updates (Help menu): "Check for updates" and optionally at start. The
+  download is checked by SHA-256, then the setup starts with language,
+  type and folder preselected. https only; without an address the program
+  says so.
+- Setup: can be digitally signed (build.ps1 with a certificate); the
+  setup's own check works with a signature, an altered file is still
+  refused. --lang, --mode and --dir preselect in the wizard.
+- Fixed (found while testing): AutoEq entries with brackets in the name
+  (e.g. "Sennheiser HD600 (2020)") were read wrongly.
+- Checked: headphone mix of one source bit-identical to the previous
+  version (12 settings). All new windows through the accessibility
+  interface (every control named, focus and announcements), saving in all
+  8 formats (channel counts), batch, live recording, complete listening
+  test, sharing, AutoEq, update check with a local test server (right and
+  wrong checksum), setup regression test (19 of 19). Not checked with real
+  hardware: gamepad.
+
+7. Center, Scenes, Head Tracking, Loudspeaker Preview, Live Room, Height Test (2026-12-08)
+------------------------------------------------------------------------------------------
+- Fixed: the fixed position moved slightly above or below the ears.
+  Cause: small head movements (±6 degrees every 2.6 seconds) that make
+  the height clearer for circling sources also ran for the fixed
+  position, own paths and "come and go". Now only for circle, pendulum,
+  spiral, roller coaster, fly-by and wander. Measured with noise (30
+  degrees, 0.5 m above the ears, 100 ms windows): the time difference now
+  varies by 3 instead of 78 microseconds, the level difference by 1.1
+  instead of 2.3 dB (the rest is the noise itself).
+- New: direction "Center (like mono, inside the head)" for the fixed
+  position and as a point of own paths (window "Own paths" and key M in
+  live recording). The sound is the same on both ears – measured: left and
+  right channel bit-identical. It starts with the delay and level of a
+  source in front, so moving from the front into the center neither jumps
+  nor clicks; paths fade smoothly into the center within 30 cm of the head.
+- Fixed: live recording with the keyboard. Space started the recording
+  and stopped it again at once ("0 seconds"), the arrow keys moved the
+  focus instead of the source. Cause: every key press was handled by the
+  window and again by the control pad and then passed on to the window
+  navigation. Now a handled key consumes the key press. Also, the recorded
+  path crept slowly towards the new position between two key presses
+  instead of staying there; now the position is held until the key press
+  and then glides on in 0.1 seconds, as heard.
+- Menus tidied up: separators by task, sources, sharing and the settings
+  file as submenus, the listening test set apart. All menu ids are
+  unchanged.
+- Scenes (File menu): save sources with movement, level and start, plus
+  room, profile, effect strengths and the own paths and rooms used, as
+  .m3dscene, and open them again; files in the scene's folder are stored
+  relative, so the folder can be moved.
+- Live recording with room sound: wall reflections and reverb of the
+  selected room while recording, without latency. Measured: the same room
+  sound as in the finished mix (living room and cathedral, levels equal to
+  0.1 dB); 3 seconds of audio are computed in about 0.1 seconds.
+- Listen with head tracking (Playback menu): the mix is played as
+  third-order Ambisonics over headphones and stays in place in the room
+  when you turn your head – with OpenTrack as head tracker (UDP, only
+  127.0.0.1) or with the arrow keys. Decoder: 240 virtual directions,
+  phase-accurate below about 1.6 kHz, magnitude-accurate above about
+  2.2 kHz (MagLS), with diffuse-field equalization. Measured against the normal mix: low
+  frequencies equal to 2 to 4 dB, time difference to 50 microseconds,
+  5 to 8 dB deviation in the treble, directions below the ears a little
+  too wide.
+- Preview loudspeaker mix on headphones (Playback menu): plays the
+  5.1/7.1/7.1.4 or Ambisonics mix over virtual loudspeakers; "Save mix"
+  then saves it without computing it again. Measured: a source exactly at
+  a loudspeaker (front, left) sounds like in the normal headphone mix.
+- Listening test: new test type "Height" (above, ear level, below) and an
+  own audio file as test sound (its loudest 1.5 seconds).
+- Command line: --angle centre, --virtual (loudspeaker mix over virtual
+  loudspeakers), live (live renderer with room), hoa-check (decoder
+  measurement).
+- Checked: 14 of 17 comparison mixes (headphones and loudspeakers)
+  bit-identical with version 1.2.0; the other three – fixed position or
+  own path with height – differ on purpose (see above). GUI test with 40 checks (menus,
+  center, save, move and open a scene, preview and saving as 12 channels,
+  head tracking with test data, live recording with room and center,
+  height test with an own file), all language files and mnemonics. Not
+  checked with real hardware: head tracker (only with test packets) and
+  key presses on the control pad (the tests send no global keystrokes).
+
+8. Center Above or Below the Head (2026-12-08)
+----------------------------------------------
+- New: "Center" with a height – the source is then straight above or below
+  your head, e.g. "Center" and "2 meters above the ears" (request). With
+  the fixed position the height can now be set (only the distance is
+  grayed out), likewise for center points of own paths, and in live
+  recording Page up/down change the height in the center.
+- Sound: both ears still hear exactly the same (measured: left and right
+  channel bit-identical) – right above the head that is true in reality
+  too. What makes "above" audible is the coloring of the outer ears: it is
+  computed from your HRTF profile (its steepest directions in front and
+  behind, both ears, compared with the front at ear level). Measured with
+  four profiles: above more sound around 6 to 8 kHz (+2 to +9 dB), less
+  around 2 to 5 kHz and above 10 kHz – matching the known directional
+  bands for "above". The room reflections come from the real position
+  above you. Level as at that distance (2 meters: -6 dB, 4 meters: -12 dB,
+  up to 1 meter as at 1 meter).
+- Transitions: from 30 cm of height the coloring is complete, below that it
+  fades smoothly into the middle of the head; a path from the front right
+  over the head to the back has no level jumps (largest step 0.14 dB per
+  10 ms).
+- Loudspeakers too: 7.1.4 and Ambisonics play the center above the head
+  from the ceiling speakers or from above; 5.1 and 7.1 without ceiling
+  speakers keep the center.
+- Command line: --angle centre --height 2, in --path a center point with
+  height, e.g. "c:1:2".
+- Checked: all 24 comparison mixes without a height in the center (also
+  the center at ear level, center paths, 7.1.4, Ambisonics) are
+  bit-identical with version 1.3.0.
+
+9. Equalizer and Automatic Sound Optimization (2026-12-22)
+----------------------------------------------------------
+- New: Settings menu, "Sound (equalizer, sound optimization)" (Ctrl+K,
+  request). Both are off until you switch them on there, and they act on
+  the finished mix before the loudness stage – the volume stays the same.
+- Equalizer: ten bands from 31 Hz to 16 kHz, each ±12 dB in 1 dB steps,
+  19 ready presets (Flat, bass, treble, Voice, Loudness, Pop, Rock, Jazz,
+  Classical, Electronic, Hip-hop, Acoustic, Warm, Bright, Audio book and
+  podcast, Cinema, Spatial detail) and own presets. Measured: the set
+  values are met (averaged over an octave to about 1 dB).
+- Automatic sound optimization, adapted to the audio file and to the
+  simulated room (no microphone), with six presets (Subtle, Balanced,
+  Strong, Speech and audio book, Clear room, Quiet listening), own presets
+  and freely adjustable strengths:
+  - Balance the audio file (music or speech): measured on a dull, booming
+    test file: bass around 125 Hz 6 dB softer, treble around 4 to 8 kHz
+    about 7 dB louder.
+  - Adapt the reverb sound to the room: takes back booming reverb in the
+    bass (cathedral: 31 to 125 Hz by 3 to 5 dB), only in the reverb, the
+    directions stay.
+  - Clarity: reverb up to 8 dB quieter while the source plays (cathedral:
+    4.6 dB), it comes back in the pauses.
+  - Even out loudness: test file with a quiet passage, loudness range from
+    15.1 to 8.3 LU.
+  - Tone colour from very warm to very bright (±1.2 dB per octave, measured
+    exactly so).
+- A report in the window says what the last mix changed; the line below the
+  lists names what is active. Scenes keep both.
+- Command line: --eq "g31,…,g16k" and --auto
+  "file,room,clarity,loudness[,colour[,speech]]".
+- Checked: with equalizer and sound optimization off, all 26 comparison
+  mixes are bit-identical to version 1.4.0.
+- Fixed: after a Visual Studio update the program could no longer be built
+  (outdated linker path in the wxWidgets cache).
+
+10. Moving the Source in Real Time: the Control Area (2026-12-22)
+-----------------------------------------------------------------
+- New: Playback menu, "Move the source in real time (control area)"
+  (Ctrl+L, request). You move the source while the file plays, to the left,
+  right, front, back, up and down – in the main window's room, with your
+  HRTF profile, even through your head if you like.
+- The control area takes almost every key while it has the focus (modelled
+  on the play area in MIDI Studio); Tab leaves it. Arrow keys and Page
+  up/down move the source: a short press = 0.25 meters, holding = moving on
+  evenly (0.5 to 4 meters per second, adjustable), finely with Shift or
+  Ctrl. Space plays and pauses, Backspace jumps to the start, M into the
+  center, Home to the starting place, Enter says position and time. Walls,
+  ceiling and floor stop the source and are announced.
+- The screen reader says the new position after every move. Checked the way
+  NVDA receives it: the control area reports it as a value change of the
+  focused element; the same announcement twice comes through too.
+- Sound while moving: the position glides, without clicks and without pitch
+  wobble. Through the center the sound fades smoothly into the head and out
+  again; a limiter catches peaks right at the ear. Measured with a sine
+  tone walking from 2 meters left through the head to 2 meters right: at
+  most 0.89 (−1 dB), no jump between two samples above 0.04, and left/right
+  arrive correctly.
+- The selected room's acoustics (computed when the window opens) and the
+  head tracker work here too.
+- The movement is recorded while playing. "Export" computes the whole file
+  from it with the main window's room, sound and format; "Save as own path"
+  takes it over into the main window as a recorded path.
+- Settings file: new key control_speed (speed while a key is held).
+- Fixed: in the window "Record a path live" the room check box's name lost
+  the "&" of room names like "Living Room (Warm & Damped)" (it was swallowed
+  as a mnemonic character).
+- Checked: all 26 comparison mixes and five mixes of the live renderer are
+  bit-identical to version 1.4.0 and 1.5.0 – the existing sound has not
+  changed.
+
+11. Head Tracking with the Webcam, without OpenTrack (2026-12-22)
+-----------------------------------------------------------------
+- New (request): the window "Listen with head tracking" (Playback menu)
+  has "Track the head with the webcam" and the choice of camera. The
+  program finds your face in the camera picture and follows the turning,
+  nodding and tilting of your head – no extra program needed. Live
+  recording and the control area follow the webcam too.
+- The "Head" button announces whether the webcam is starting, sees a face
+  or finds none; a short turn away is not announced every time.
+- Privacy: the camera picture is only evaluated in memory, nothing is saved
+  or sent. The webcam is never switched on by itself; only the chosen
+  camera's name is remembered (settings file: webcam_camera).
+- Technology: the two models of OpenTrack's "neuralnet" tracker, run inside
+  the program (tract), pictures through Windows Media Foundation, plus, as
+  in OpenTrack, the correction for a face at the picture's edge and a filter
+  that suppresses jitter while the head is still. Unlike OpenTrack the
+  program notices when there is no face in the picture any more (from the
+  uncertainty the model states itself: at most 9 degrees for faces, at
+  least 39 degrees for an empty picture) and then searches again.
+  Computing time on this computer about 20 milliseconds per camera picture.
+- License: the models were trained on data for non-commercial use only; the
+  license text comes along as webcam-models-LICENSE.txt.
+- Checked without switching on the real camera: with 16 face photos from the
+  models' test set (direction on average 8 degrees off the reference;
+  left/right turns, up, tilt and mirroring come out right) and with a video
+  made from them that is read through Windows like a camera picture (same
+  angles as for the photos).
+- Fixed: in the windows "Listen with head tracking" and "Record a path
+  live" the mnemonic of "How it works" did not go to the help text but to
+  the button after it.
+- The mixes themselves are unchanged (all comparison mixes bit-identical).
+
+12. Gamepad in the Control Area (2026-12-22)
+--------------------------------------------
+- New (request): in the control area (Ctrl+L) a gamepad (Xbox or
+  compatible) now moves the source too, while the window is active.
+- Left stick: smoothly to the left, right, front and back – the further
+  pushed, the faster (up to the chosen speed; a small dead zone around the
+  middle so that a loosely held stick moves nothing). Right stick up/down:
+  up/down.
+- D-pad like the arrow keys, RB/LB like Page up/down (a short press one
+  step, holding keeps moving), a trigger pressed = fine.
+- A play/pause (as in live recording), B back to the start place, X into
+  the center, Y position and time, View button (Back) to the start of the
+  file.
+- "gamepad connected" / "gamepad disconnected" is announced. Using the
+  gamepad moves the focus into the control area so that the announcements
+  come. While another program is in front, the window ignores the gamepad.
+- Checked with a simulated gamepad (no real device): sticks, d-pad,
+  shoulder buttons, triggers, all buttons, announcements, focus and
+  plugging in/out. The mixes are unchanged (all comparison mixes
+  bit-identical).
+
+13. No More Hissing When the Middle Moves Up and Down (2026-12-22)
+------------------------------------------------------------------
+- Bug (report): with the source in the middle (M) moved above or below the
+  head with Page up/down, the song got strange "frequency hissing".
+- Cause (measured): on the way from the middle of the head up or down (the
+  first 30 cm) the uncoloured middle was faded into the fully coloured
+  "above/below the head". Where the height filter turns the phase, the two
+  partly cancelled: below the head a notch of up to 10 dB wandering around
+  6 kHz - right where cymbals and s sounds are. Some SADIE profiles did the
+  same above the head (up to 10.6 dB around 10 kHz).
+- Fixed: instead of a fade, the colouring itself now grows smoothly (eight
+  precomputed steps, blended in between, like the HRTF directions). The
+  largest deviation from the intended colouring over all 21 profiles is
+  now 0.11 dB instead of 10.6 dB.
+- Applies to the control area, live recording and finished mixes with
+  paths through the middle (including the control area's export).
+- Unchanged: the middle at ear level and fully above/below the head (from
+  30 cm on). 25 of the 26 comparison mixes are bit-identical; for the path
+  through the middle at 1.5 m height 32 samples differ by at most -153 dB
+  (one block right at the edge of the middle, inaudible).
+
+14. Loudspeaker emulation, no more echo when listening with head movement, Tab in the control area (22.12.2026)
+---------------------------------------------------------------------------------------------------------------
+- New: loudspeaker emulation (Settings menu, Ctrl+B). The mix sounds as if
+  played through a device: small and mini Bluetooth speaker, smartphone,
+  laptop, TV, kitchen radio, telephone or studio monitor - or own values
+  (lowest and highest tone, bass boost, character, cabinet, volume with
+  limiter and distortion, channels, radiation). Own devices can be saved.
+  It acts on the direct sound and on what the device radiates into the
+  room; scenes store it. Switched off (the default) the sound stays
+  bit-identical: 26 of 26 comparison mixes equal to 1.8.1.
+- Bug (report): listening with head movement (webcam), the music sounded
+  doubled, like an echo - even with the camera covered. Cause (measured):
+  the Ambisonics decoder of this playback had part of its response 80 ms
+  after the sound, only 1.6 dB lower. Fixed: that part now lies where it
+  belongs (10.7 ms more latency, inaudible). Also affects the speaker
+  preview with Ambisonics.
+- Webcam: a head kept still no longer jitters. Changes below 2 degrees are
+  held, the head's turn is smoothed in the control area and live
+  recording, and the room changes its direction only 5 degrees past the
+  border. Before, the level of a tone jumped by up to 12 dB at such
+  borders, now by 0.3 dB.
+- Bug (report): Tab did not leave the control area - a keyboard trap with
+  NVDA. Fixed: Tab and Shift+Tab go on to the next or previous control,
+  Escape closes the window.
+
+15. No Way Into the Body, Real Measurement From Above, Head Tracking in the Control Area, Gamepad in the Main Window, Profile Search With Filters (2026-12-24)
+--------------------------------------------------------------------------------------------------------------------------------------------------------------
+- New (wish): no source goes into the body any more. Below the ears every
+  source stays at least 30 cm beside the vertical axis through the head:
+  in the control area (arrows, Page down, gamepad; announced as "Body
+  reached – no way below the head"), when recording live, in the height
+  list for "Center" (only ear level and above), in the window "Own paths"
+  and in the computation itself. Saved own paths, shared files
+  (.m3dshare) and scenes with points inside the body are moved out when
+  loaded; the program says which ones.
+- Bug (report): "inside the head doesn't sound like mono". Cause
+  (measured): without a room the center was exactly mono. In a room
+  (Club), however, the early reflections lay phase-locked on the mono
+  signal – a comb-filter notch of 4 dB around 250 Hz –, and in the
+  control area the center took along the room of the last direction
+  outside the head (reflections slanting in from one side). Fixed: the
+  center's early reflections go through three allpasses (same energy,
+  spread over a few milliseconds), the reverb stays. The control area and
+  live recording have a symmetric room of their own for the center (13th
+  direction); left and right are equally loud in the first 40 ms (within
+  1 dB). Measured in the Club with the Standard profile: deepest dip
+  before -18.8 dB, now -11.5 dB, live before -11.0 dB, now -5.9 dB. With
+  SADIE II H3 about -4.8 dB – as much as an ordinary source 1 m in front
+  of you in the Club (-4.5 to -9.6 dB).
+- Bug (report): "above the head doesn't sound real". Cause (measured): the
+  coloring was only the difference between the highest ring (+45 degrees)
+  and the front, laid onto the flat mono and the same for both ears – up
+  to 14 dB away from the real measurement from above (SADIE II H3:
+  +14.4 dB at 1 kHz, -9.7 dB at 12.5 kHz; HUTUBS 86: up to 12.8 dB).
+  Fixed: a profile can now store the real measurement from straight
+  above, and the center above the head gets it for each ear separately
+  (without a time difference). Deviation now at most 1 dB (H3 0.3 dB,
+  HUTUBS 86 1.0 dB). The 20 SADIE II profiles were converted again for
+  this (otherwise byte-identical); ARI and HUTUBS profiles bring the
+  measurement when downloaded, older downloads can be completed in the
+  profile search. Profiles without a measurement from above (Standard)
+  use their highest ring the same way.
+- New: group "More features" at the end of the main window: loudspeaker
+  emulation (the button names the chosen device), sound, control area
+  and listen with head tracking, new with Ctrl+T. The loudspeaker
+  emulation's menu item now names Bluetooth speaker and smartphone, so it
+  can be found.
+- New (wish): head tracking in the control area: check box "Head tracking
+  (camera) – Ctrl+T", choice of the camera and "Set head straight ahead".
+  Ctrl+T works inside the control area too. A camera switched on there
+  goes off again when the window closes. The control area's help now
+  also names Ctrl+T, Tab, Shift+Tab and Escape.
+- New (wish): gamepad in the main window: A play/pause, B stop, d-pad
+  left/right or shoulder buttons 10 seconds back/forward, Y position,
+  Start opens the control area. Announced through the "Play" button.
+  Help menu, "Gamepad buttons" shows all buttons for the main window and
+  the control area (in all 13 languages).
+- New: a 9th device in the loudspeaker emulation: large stereo Bluetooth
+  speaker (sounds similar to a Soundcore Motion Boom). Measured with pink
+  noise relative to 1 kHz: 62 and 125 Hz +8.6 dB, 31 Hz -11.4 dB, stereo
+  – the small speaker (similar to a JBL Flip) is mono and reaches less
+  deep.
+- New (wish): profile search (Ctrl+F) with five filters – head size,
+  height perception, database, dummy head or human, measured from above
+  –, every entry with the number of its hits. The text search forgives
+  typing errors ("Kemar", "Persn 86") and says shortly after typing how
+  many profiles fit. HUTUBS 1 and 96 are now called "FABIAN" (measured
+  from the data: both are the FABIAN dummy head).
+- Checked: unit tests (app 39, engine 31) pass. GUI tests, muted: head
+  tracking in the control area 25/25 (with a test video instead of the
+  camera), gamepad in the main window 14/14 (simulated gamepad), profile
+  search 18/18, NVDA gets the number of hits exactly once, plus the
+  earlier GUI tests. Comparison mixes against 1.8.1: 19 bit-identical;
+  different, as intended: center with a room (4), center above the head
+  (2) and the roller coaster in the car – the narrow walls pushed it
+  below the ears close to the axis through the head, i.e. into the body;
+  with the block switched off this mix is bit-identical.
+
+16. Own Frequency Responses for the Loudspeaker Emulation (2026-12-24)
+----------------------------------------------------------------------
+- New (wish): in the loudspeaker emulation (Ctrl+B), "Load own frequency
+  response …" (Alt+F) loads a text file as an own device: one frequency in
+  Hz and one level in dB per line, separated by a space, tab, comma or
+  semicolon, also with decimal commas. The program reads exports from REW,
+  FRD files, CSV tables (also from Excel and as UTF-16), AutoEq
+  measurements and AutoEq or Equalizer APO files (GraphicEQ,
+  ParametricEQ). Nothing is downloaded; you choose the file yourself.
+- Before saving, a window says what was read (entries, skipped lines,
+  range, lowest note, largest lift and dip) and asks for the name, the
+  channels (default mono) and the radiation into the room (default
+  forward). A file that is no frequency response gives a clear message: no
+  text file, no pair of numbers (with the first unreadable line), fewer
+  than 3 frequencies, less than an octave or bigger than 20 MB.
+- For a device with a loaded curve, the curve replaces lowest and highest
+  note, bass boost, tone colour and housing. These lists disappear; the
+  field "Loaded curve" describes it. "How loud the device plays" (default:
+  quiet, i.e. exactly the curve), channels and radiation stay adjustable.
+  settings.json and scenes keep the curve (entry "response").
+- Measured with white noise (output against the same mix without the
+  emulation): a REW export in 1/48 octave (a speaker with a bass lift at
+  80 Hz and a dip at 2.5 kHz) is at most 0.16 dB off the curve between 30
+  Hz and 16 kHz. A German table with only 25 third-octave points
+  (semicolons, decimal commas, Windows-1252) is at most 0.49 dB off; that
+  is the interpolation between the third-octave points.
+- Without a loaded curve the sound stays as in 1.10.0: 14 comparison
+  mixes with all nine devices and 26 further comparison mixes are
+  bit-identical.
+- Checked: engine tests 38/38 (7 new: REW export, German and AutoEq
+  tables, GraphicEQ and ParametricEQ, UTF-16, refusals, the curve in the
+  sound), program tests 40/40 (texts in all 13 languages, Alt letters,
+  settings file), a window test of the new dialog with NVDA names and
+  descriptions, error messages, replacing, cancelling, deleting and a mix
+  with a loaded curve, setup in test mode.
+
+17. No More Flanger While Moving, Even Out the Tone Colour, Position Slider (2026-12-24)
+----------------------------------------------------------------------------------------
+- Fixed (report: "like a very, very, very slight flanger" while the sound
+  moves, with music that has a little noise): the filters of the single
+  directions were cut only to whole samples. Two neighbouring directions
+  were therefore up to 1.4 samples (0.3 to 0.4 on average) apart, and
+  blending between them partly cancelled the treble: 1.2 to 2.2 dB at
+  16 kHz on average, up to 14 dB for single pairs of directions. As the
+  source moves, this dip moves many times a second - that was the
+  flanger. The delay between the ears already was a separate, smoothly
+  moving delay; now the filters are aligned to a fraction of a sample as
+  well, between directions and between the height steps.
+- Measured: neighbouring directions now 0.01 to 0.03 samples apart on
+  average (at most 0.08), loss at 16 kHz 0.06 to 0.17 dB. Noise moving in
+  a circle, fluctuation of the level at 16 kHz: FABIAN 0.62 instead of
+  1.63 dB (in the club 0.29 instead of 0.94 dB), SADIE II 0.67 instead of
+  1.62 dB - as much as the measurements themselves differ from direction
+  to direction (0.61 dB). With the Standard profile its own data already
+  fluctuate so much (2.2 dB) that hardly anything changes (2.17 instead of
+  2.36 dB). Fixed sources sound the same: third-octave levels mostly less
+  than 0.1 dB different, at most 0.8 dB between two height steps, delay
+  between the ears at most 18 microseconds.
+- New (feedback on the profile test: FABIAN sounds "as if you switched on
+  an equalizer with a treble boost"): menu HRTF profiles, HRTF settings,
+  "Even out the tone colour (diffuse-field equalization)", per profile.
+  Measured as the average over all directions (relative to 200 Hz to
+  1 kHz): FABIAN (HUTUBS 96) +9.6 dB at 3.15 kHz, +11.7 dB at 4 kHz,
+  +9.6 dB at 5 kHz; HUTUBS 86 +10.6 dB at 4 kHz; SADIE II (H3 and the
+  others) within ±0.4 dB - SADIE II already is equalized like this,
+  HUTUBS and ARI are not. The equalization divides the profile by this
+  average (smoothed to a third octave, at most ±12 dB, held below 50 Hz and
+  above 16 kHz). Afterwards every measured profile is flat to ±0.4 dB on
+  average up to 16 kHz; what makes one direction differ from another
+  (localization, above and below) stays.
+- The equalization is on at first for every profile except Standard. The
+  program's sound is tuned to Standard; it would get brighter with it. In
+  settings.json the entry is "diffuse_field" (in hrtf_options), on the
+  command line --diffuse-field on|off.
+- New (wish: "that you have a position control, a slider"): slider
+  "Playback position" in the group "Finished mix", after "10 seconds
+  forward". Right or up arrow 5 seconds forward, left or down arrow
+  5 seconds back, Page up/down 30 seconds forward/back, Home to the start,
+  End to the end, with the mouse to the point clicked; works while
+  playing too. NVDA says the point in words ("1 minute 5 seconds of
+  3 minutes 40 seconds"), because some voices read "1:05" as a time of
+  day. While playing the slider does not announce every second; NVDA+Tab
+  says the current point.
+- Because the filters are aligned differently and the equalization is on,
+  mixes are no longer bit-identical with 1.11.0.
+- Licence (wish): the program is now under the Apache License 2.0 with
+  "Copyright 2026 the-soundlab" (MIT before). New in the program folder:
+  NOTICE (anyone redistributing the program must credit the-soundlab as the
+  author) and THIRD-PARTY-LICENSES.txt with the licence texts of all
+  built-in libraries. "About 3D Audio Mixer" names copyright and licence.
+- Checked: engine tests 39 of 39 (new: the equalization makes the average
+  of every profile flat and leaves the difference between the ears
+  unchanged), app tests 41 of 41 (new: times in words), window test with
+  what NVDA gets (22 checks: name and role of the slider, every key, the
+  mouse, announcements only after its own keys, a key while playing jumps
+  from the current point, the menu item "Even out the tone colour" is
+  stored per profile), setup in test mode (23 checks, NOTICE and the
+  licence files are installed). Pitch of a 1 kHz tone circling without a
+  room: wobble 0.16 instead of 0.40 cents (FABIAN), in the spiral 0.11
+  instead of 0.27 cents (Standard).
+
+18. Listening Test With Four Parts and a Ranking of Every Profile (2026-12-24)
+------------------------------------------------------------------------------
+- New (wish: more and more targeted checks, above all for front/back,
+  above/below and the tone colour; result against the whole database): the
+  listening test has four parts - Direction (six clock positions), Front or
+  back (straight ahead and 20 degrees beside it and their mirror images
+  behind), Height (above, ear level, below) and Sound (a noise goes once
+  around the head; answer natural, inside the head, too bright, too dull or
+  artificial). "Everything" does all four parts (76 sounds with four
+  profiles), each part also works alone. The play button names the part,
+  the answer list changes with it.
+- New: a ranking of all 294 profiles, installed ones and those of the
+  profile search (SADIE II, HUTUBS, ARI), with a short reason per profile:
+  head size, how clearly front/back and above/below differ, ear shape. It
+  looks for the profile most similar to your best tested one; frequent
+  front/back or above/below confusions favour profiles with a clearer
+  difference, sounds at the side too near the middle a somewhat bigger
+  head. Profiles very similar to one that did badly move down.
+- "Use the profile chosen in the ranking" selects an entry; if it is not
+  installed, it is downloaded only after asking with size, source and
+  licence. "Test the best-matching profiles" checks the three best not yet
+  tested in a second round against your best (downloading also only after
+  asking).
+- For this all 273 catalog profiles were downloaded once (650 MB from
+  sofacoustics.org), converted as the program converts them and measured:
+  delay and level difference between the ears, front/back, height, the
+  deepest notch of the outer ear and the spectrum from the front, above,
+  below and behind (after the tone colour equalization, i.e. as it
+  sounds). The program contains only these figures
+  (rust/app/data/hrtf-features.json); the files were deleted afterwards.
+  Cross-check: the profile most similar to FABIAN (HUTUBS 96) is HUTUBS 1,
+  the second measurement of the same dummy head, clearly ahead of all
+  others. The figures from ARI are under CC BY-SA 3.0, those from HUTUBS
+  under CC BY 4.0 (see NOTICE and the section Licenses of the
+  documentation).
+- Licence: the program code is under the Apache License 2.0, but the
+  complete package may only be redistributed non-commercially; NOTICE,
+  documentation and README now say so clearly.
+- Checked: engine tests 39 of 39, app tests 43 of 43 (new: scoring of the
+  four parts, the ranking follows the answers, measured traits for every
+  bundled and every catalog profile), window test with what NVDA gets (26
+  checks: test types, answer lists and their names per part, the play button
+  names the part, focus in the result, ranking with reasons, downloading
+  only after asking with size, source and licence), setup in test mode (23
+  checks).
+
+
+19. Starts Without the Visual C++ Runtime, Update Check Taken Out (2026-12-25)
+------------------------------------------------------------------------------
+- The program, the setup and the uninstaller now carry the C/C++ runtime
+  themselves (linked statically), so they also start on computers without
+  the "Microsoft Visual C++ Redistributable". Before, they needed
+  MSVCP140.dll and VCRUNTIME140.dll, without which they don't start.
+- Update check taken out (decision: there is no update address): the menu
+  items "Check for updates" and "Check for updates at start" are gone, and
+  so are the settings update_check and update_url, their texts in every
+  language and their part of the documentation. The program no longer checks
+  for updates and doesn't go online for it. If the two entries are still in
+  your settings file, they are skipped without a message when loading and
+  removed at the next save. You install a new version over the old one as
+  before.
+- Checked: the program, setup, uninstaller and CLI depend on no runtime DLL
+  any more; 26 comparison mixes, WAV and MP3 are bit-identical with the same
+  version on the dynamic runtime (OGG differs only in its random stream
+  number). Engine tests 39 of 39, app tests 43 of 43 (new: an old settings
+  file with update_check and update_url loads without a message); the
+  switched-off code still builds and passes its test. Window test in German
+  and English (22 checks: no message and no backup at start, no update item
+  in the menus, the old menu numbers do nothing, the entries are gone after
+  saving, no network connection); setup in test mode (23 checks).
+
+
+20. New Reverb Recordings (1.13.2, 2026-12-27)
+----------------------------------------------
+- 13 rooms have new reverb recordings: Living Room, Bathroom, Underground
+  Car Park, Vocal Booth, Drum Room, Wooden Room, Real Studio, Club,
+  Philharmonic, Large Church, Stadium, Spring Reverb and Metal Canister. They
+  come from OpenAIR (University of York) and
+  Adventure Kid and are under CC BY 4.0; names and sources are in
+  reverb-ir-LICENSE.txt.
+- Every recording was adjusted to the reverb time and tone colour of the
+  previous room, so that the rooms change as little as possible. Not
+  every room had a suitable free recording of such a place: the stadium is
+  based on a cathedral, Underground Car Park and Metal Canister on a sports
+  hall, the bathroom on a stairwell and the living room on a council chamber.
+- Checked: all 13 rooms rendered old against new. Loudness at most 1.1 dB,
+  tone colour per octave at most 1.8 dB apart. The Vocal Booth rings
+  for a shorter time, Wooden Room and Philharmonic sound wider. Rooms
+  without a new recording are unchanged.

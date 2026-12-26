@@ -1,0 +1,1176 @@
+3D Audio Mixer – Dokumentation
+==============================
+
+Der 3D Audio Mixer lässt eine Audiodatei virtuell um deinen Kopf kreisen –
+auf Ohrhöhe, über oder unter dir, nah oder fern, auf eigenen Wegen, auf
+Wunsch in einem echten Raum. Das Ergebnis ist für Kopfhörer gedacht. Alles
+wird auf deinem Computer berechnet, nichts wird hochgeladen.
+
+
+1. Schnellstart
+---------------
+1. Strg+O drücken und eine Audiodatei wählen (WAV, MP3, OGG, FLAC, M4A,
+   AIFF). Du kannst eine Datei auch auf das Programm ziehen.
+2. Bewegung, Drehrichtung, Geschwindigkeit, Entfernung und Höhe einstellen,
+   optional „Hall aktivieren“ und einen Raum wählen.
+3. Strg+M drücken (Mix starten). Danach springt der Fokus auf „Abspielen“.
+4. Mit Leertaste anhören, mit Strg+S speichern.
+
+Installation und portable Version: siehe Abschnitt 9.
+
+
+2. Das Fenster
+--------------
+Mit Tab gehst du von oben nach unten durch:
+
+- Audiodatei auswählen: öffnet die Dateiauswahl. Nach dem Laden nennt der
+  Knopf die Datei und ihre Länge.
+- Vor dem 3D-Mix in Mono zusammenmischen: für Stereo-Aufnahmen, deren
+  eigenes Stereobild (z. B. hart links/rechts gepannte Hi-Hats) mit der
+  Drehung kollidiert.
+- Gruppe „3D-Effekt Einstellungen“:
+  - Tonquelle (Alt+O): erscheint erst, wenn der Mix mehrere Quellen hat
+    (Menü Datei, „Weitere Quelle hinzufügen“). Alle Einstellungen darunter
+    gelten für die hier gewählte Quelle, siehe Abschnitt 5, „Mehrere
+    Quellen“.
+  - Bewegung (Alt+B): Kreis, feste Position, Pendel, Spirale, Achterbahn,
+    Vorbeiflug, Kommen und Gehen, zufälliges Schweben, eigener Verlauf
+    (siehe Abschnitt 5).
+  - Richtung der Quelle (Alt+Q): nur für feste Position und Kommen und
+    Gehen, in 15-Grad-Schritten mit Uhrzeit (vorne = 12 Uhr, rechts = 3 Uhr).
+    Bei fester Position steht ganz oben „Mitte (wie Mono, im Kopf)“, siehe
+    Abschnitt 5.
+  - Drehrichtung: im oder gegen den Uhrzeigersinn (beim Pendel: zuerst nach
+    rechts oder links, beim Vorbeiflug: von links oder von rechts).
+  - Drehgeschwindigkeit: Sekunden pro Umdrehung (1 bis 30).
+  - Entfernung zum Kopf (waagerecht): Radius des Kreises. Ohne Raum 0,5 bis
+    10 m, in Räumen bis 30 m, soweit die Wände es zulassen. 1 m ist so laut
+    wie das Original, weiter weg wird es leiser.
+  - Höhe der Kreisbahn: Meter über oder unter den Ohren. Die Liste beginnt
+    oben, Pfeil nach oben heißt also höher. Ist eine Höhe zu steil für die
+    HRTF-Daten, steht das direkt im Listeneintrag.
+  Bei „Eigener Verlauf“ stehen an dieser Stelle stattdessen: Verlauf
+  (Alt+R), Verläufe bearbeiten (Alt+N), Dauer der Bewegung (Alt+G) und
+  Nach Ablauf der Zeit (Alt+Z), siehe Abschnitt 5.
+  Die Grenzen eines Raumes (Wände, Boden, Decke) liest NVDA als Beschreibung
+  der Liste vor.
+- Gruppe „Raumklang“: Hall aktivieren und Hall-Preset wählen (auch eigene
+  Räume, siehe Abschnitt 6).
+- Mix erzeugen: Während der Berechnung heißt der Knopf „Mix abbrechen“ und
+  sagt die aktuelle Stufe an; Leertaste bricht ab. Der Fortschrittsbalken
+  darunter ist ein normaler Windows-Fortschrittsbalken.
+- Gruppe „Fertiger Mix“: Abspielen/Pause, Stopp, 10 Sekunden zurück und vor,
+  der Schieberegler „Wiedergabeposition“, Position, Dateiformat und Mix
+  speichern. Die Gruppe nennt Länge und Rechenzeit des Mixes.
+- Der Schieberegler „Wiedergabeposition“ springt an jede Stelle des Mixes,
+  auch während der Wiedergabe: Pfeil rechts oder hoch 5 Sekunden vor, Pfeil
+  links oder runter 5 Sekunden zurück, Bild hoch/runter 30 Sekunden
+  vor/zurück, Pos1 an den Anfang, Ende ans Ende; mit der Maus an die
+  angeklickte Stelle. NVDA sagt die neue Stelle in Minuten und Sekunden an
+  („1 Minute 5 Sekunden von 3 Minuten 40 Sekunden“). Beim Abspielen sagt er
+  nicht jede Sekunde an; NVDA+Tab nennt die aktuelle Stelle.
+- Gruppe „Weitere Funktionen“: Lautsprecher-Emulation (Strg+B; der Knopf
+  nennt das gewählte Gerät oder „aus“), Klang (Equalizer,
+  Klangoptimierung, Strg+K), Quelle in Echtzeit bewegen (Kontrollbereich,
+  Strg+L) und Mit Kopfbewegung anhören (Head-Tracking, Strg+T) – dieselben
+  Fenster wie in den Menüs.
+
+Eine Zeile unter den Listen nennt das HRTF-Profil, den Kopfhörer-Ausgleich,
+– wenn sie vom Standard abweichen – die Effektstärken (z. B.
+„Doppler-Effekt 50 Prozent, Hall +3 dB“) und – wenn eingeschaltet –
+Equalizer und Klangoptimierung (z. B. „Equalizer: Rock, Klangoptimierung:
+Ausgewogen“).
+
+Gamepad im Hauptfenster (Xbox oder kompatibel, nur solange das
+Hauptfenster vorne ist): A spielt den fertigen Mix ab oder hält ihn an,
+B stoppt (zurück zum Anfang), Steuerkreuz links/rechts oder die linke/
+rechte Schultertaste springen 10 Sekunden zurück/vor, Y sagt die Position,
+Start öffnet den Kontrollbereich. Angesagt wird über den Knopf
+„Abspielen“, der dafür den Fokus bekommt („Pause – 0:12 von 3:40“). Ist
+noch kein Mix fertig, springt der Fokus auf „Mix erzeugen“. Die ganze
+Belegung (auch die im Kontrollbereich) zeigt Hilfe, „Gamepad-Belegung“.
+
+
+3. Menüs und Tastenkürzel
+-------------------------
+Alt öffnet die Menüleiste, die Pfeiltasten wechseln zwischen den Menüs.
+Direkt: Alt+D Datei, Alt+W Wiedergabe, Alt+P HRTF-Profile,
+Alt+E Einstellungen, Alt+H Hilfe. In den anderen Sprachen stehen die
+Buchstaben in der jeweiligen Sprachdatei (unterstrichen im Menü).
+
+Die Menüs sind nach Aufgaben gruppiert (Trennlinien dazwischen); selten
+Gebrauchtes steckt in Untermenüs.
+- Datei: Audiodatei öffnen (Strg+O), Szene öffnen, Szene speichern
+  (Abschnitt 5, „Szenen“); Mix starten (Strg+M), Mix speichern (Strg+S);
+  das Untermenü Quellen mit Weitere Quelle hinzufügen, Lautstärke und
+  Beginn der Quelle, Quelle entfernen (Abschnitt 5); Stapelverarbeitung
+  (Abschnitt 7); Beenden.
+- Wiedergabe: Abspielen/Pause (Strg+P), Stopp (Strg+Umschalt+P);
+  Lautsprecher-Mischung über Kopfhörer vorhören (Abschnitt 7), Mit
+  Kopfbewegung anhören (Head-Tracking, Strg+T, Abschnitt 5); Quelle in Echtzeit
+  bewegen (Kontrollbereich, Strg+L), Verlauf live einspielen (Abschnitt 5).
+- HRTF-Profile: alle vorhandenen Profile (das gewählte ist markiert);
+  HRTF-Einstellungen, Profile suchen und herunterladen (Strg+F), Profil
+  importieren; Hörtest: passendes Profil finden (Abschnitt 4).
+- Einstellungen:
+  - Sprache (Language): ein Untermenü mit „Automatisch – Systemsprache“
+    und 13 Sprachen, jede in ihrer eigenen Schreibweise (siehe Abschnitt 8).
+  - Kopfhörer-Ausgleich: aus, Sennheiser HD 400S, Soundcore Liberty 5,
+    EarFun Wave Pro mit ANC aus oder an, deine eigenen Kopfhörer; dazu
+    AutoEq-Datei importieren, In AutoEq suchen und herunterladen, Eigenen
+    Kopfhörer löschen (Abschnitt 5).
+  - Effektstärken (Strg+E): Doppler-Effekt und Hall-Stärke.
+  - Klang (Equalizer, Klangoptimierung) (Strg+K): Abschnitt 5, „Klang“.
+  - Lautsprecher-Emulation (Strg+B): Abschnitt 5,
+    „Lautsprecher-Emulation“.
+  - Eigene Presets: speichern (Strg+Umschalt+S), laden, löschen.
+  - Eigene Verläufe bearbeiten (Strg+Umschalt+V).
+  - Eigene Räume (Hall-Presets) bearbeiten (Strg+Umschalt+R).
+  - Teilen (Verläufe, Räume, Presets): Untermenü mit exportieren und
+    importieren (Abschnitt 5, „Teilen“).
+  - Einstellungsdatei: Untermenü mit im Editor öffnen, neu laden und
+    Einstellungsordner öffnen (siehe Abschnitt 10).
+- Hilfe: Dokumentation (F1), Changelog, Gamepad-Belegung (Abschnitt 2 und
+  5), Über 3D Audio Mixer.
+
+Im Dokumentfenster (diese Anleitung, Changelog) liest du mit den Pfeiltasten;
+Escape oder „Schließen“ beendet es.
+
+
+4. HRTF-Profile
+---------------
+Eine HRTF beschreibt, wie Kopf, Ohrmuscheln und Oberkörper den Klang je nach
+Richtung verändern. Jedes Paar Ohren ist anders. Passt die HRTF nicht zu
+deinen Ohren, wird vorne/hinten verwechselt, Quellen klingen im Kopf oder
+zu hoch. Deshalb kannst du das Profil wählen.
+
+- Standard: die HRTF-Daten, mit denen der Klang abgestimmt wurde (aus der
+  Web Audio API). Mit Höhenkorrektur und Vorne/Hinten-Verstärkung.
+- SADIE II – Neumann KU100 und SADIE II – KEMAR: zwei verbreitete
+  Kunstköpfe, sehr fein gemessen.
+- SADIE II – Person H3 bis H20: 18 echte Menschen. Probier mehrere aus –
+  oft passt eine fremde Person überraschend gut.
+
+Was die Beschreibung im Menü bedeutet (aus den Daten gemessen, SADIE II
+selbst veröffentlicht keine Angaben zu den Personen):
+- Kopf klein / mittel / groß: wie weit die Ohren auseinanderliegen
+  (größte Laufzeitdifferenz zwischen den Ohren). Klingt alles zu breit oder
+  zu eng, probiere eine andere Kopfgröße.
+- vorne/hinten schwach / mittel / deutlich: wie stark sich der Klang von
+  vorne und hinten unterscheidet. Rutscht vorne in den Kopf oder wird mit
+  hinten verwechselt, nimm „deutlich“: H16, H6, H19, H11, H20.
+- Höhe schwach / mittel / deutlich: wie stark sich oben und unten
+  unterscheiden. Für Bahnen über oder unter dem Kopf: H7, H3, H5, H4, H18,
+  H12.
+Die Kunstköpfe (KU100, KEMAR) sind sehr fein gemessen und gleichmäßig,
+H3 bis H8 alle 5 Grad, H9 bis H20 alle 10 Grad.
+
+So findest du dein Profil: einen kurzen Mix auf Ohrhöhe mit mittlerer
+Geschwindigkeit (z. B. 8 Sekunden pro Umdrehung) erzeugen und auf drei
+Dinge achten: Ist vorne wirklich vorne? Bleibt der Klang außerhalb des
+Kopfes? Ist der Kreis gleichmäßig? Dann das Profil wechseln und denselben
+Mix noch einmal erzeugen.
+
+Schneller geht es mit dem Hörtest (Menü HRTF-Profile, „Hörtest:
+passendes Profil finden“). Er spielt kurze Töne mit vier installierten
+Profilen: deinem gewählten, Standard und zwei weiteren, die sich davon am
+deutlichsten unterscheiden. Danach vergleicht er deine Antworten mit den
+Messwerten aller 294 Profile – installierte und solche aus der
+Profilsuche zum Herunterladen (SADIE II, HUTUBS, ARI) – und zeigt eine
+Rangliste. Mit Kopfhörern und angenehmer Lautstärke:
+- Testart (Alt+T): „Alles“ (empfohlen) oder ein einzelner Teil. Alles hat
+  vier Teile, je Profil:
+  1. Richtung: sechs Töne auf Ohrhöhe aus 12, 2, 4, 6, 8 und 10 Uhr, je
+     drei kurze Rauschstöße, 1,5 Meter entfernt. Du antwortest mit der
+     Uhrzeit (12 Uhr vorne, 3 Uhr rechts, 6 Uhr hinten) oder „Im Kopf, oder
+     ich kann es nicht sagen“ (zählt wie 90 Grad daneben).
+  2. Vorne oder hinten: sechs Töne, drei von vorne (geradeaus und 20 Grad
+     links und rechts davon) und ihre Spiegelbilder hinten. Antwort
+     „Vorne“, „Hinten“ oder „Im Kopf“ (zählt halb falsch).
+  3. Höhe: sechs Töne, zweimal von oben (40 Grad über den Ohren), zweimal
+     aus Ohrhöhe und zweimal von unten (35 Grad darunter), jeweils aus
+     einer anderen Richtung. Antwort „Oben“, „Auf Ohrhöhe“, „Unten“ oder
+     „Im Kopf“ (zählt wie 60 Grad daneben).
+  4. Klang: ein Rauschen fährt in 4 Sekunden einmal um deinen Kopf. Du
+     sagst, wie es klingt: „Natürlich, außerhalb des Kopfes“, „Im Kopf“,
+     „Zu hell oder scharf“, „Zu dumpf“ oder „Künstlich oder verfärbt“.
+  Zusammen 76 Töne (19 je Profil). Die Teile kommen nacheinander; in jedem
+  Teil hörst du die Töne aller Profile in zufälliger Reihenfolge.
+- „Hörtest starten“ berechnet die Töne. Danach steht der Fokus auf dem
+  Abspielknopf, z. B. „Richtung (Teil 1 von 4): Ton 1 von 76 abspielen“;
+  du kannst jeden Ton beliebig oft hören. Antwort in der Liste darunter
+  wählen, „Antwort bestätigen“ führt zum nächsten Ton. Beginnt ein neuer
+  Teil, nennt der Knopf ihn, und die Antwortliste wechselt.
+- Nach dem letzten Ton steht der Fokus im Ergebnis: zuerst die getesteten
+  Profile von gut nach schlecht (Abweichung in Grad, Verwechslungen
+  vorne/hinten und oben/unten, deine Antwort zum Klang), dann die
+  Rangliste der zehn passendsten aller Profile, jeweils mit „installiert“
+  oder „nicht installiert“ und Größe und einer kurzen Begründung:
+  Kopfgröße (Laufzeit zwischen den Ohren), wie deutlich sich vorne und
+  hinten, oben und unten unterscheiden, und die Ohrform (Kerbe im
+  Frequenzgang, Klangbild von vorne, oben, unten und hinten) im Vergleich
+  zu deinem besten Profil.
+- So entsteht die Rangliste: Gesucht wird das Profil, das deinem besten
+  getesteten am ähnlichsten ist – in Kopfgröße, Pegelunterschied zwischen
+  den Ohren, vorne/hinten, Höhe und Ohrform. Hast du vorne und hinten
+  (oder oben und unten) bei deinem besten Profil oft verwechselt, kommen
+  Profile mit deutlicherem Unterschied nach vorne; lagen seitliche Töne
+  für dich zu nah an der Mitte, ein etwas größerer Kopf (zu weit außen:
+  ein kleinerer). Ein Profil, das einem schlecht abschneidenden sehr
+  ähnlich ist, rutscht nach unten.
+- „Rangliste“ (Alt+R) wählt einen Eintrag; „Gewähltes Profil der
+  Rangliste verwenden“ (Alt+V) macht ihn zu deinem Profil. Ist er nicht
+  installiert, fragt das Programm vorher, ob es ihn herunterladen soll,
+  und nennt Größe, Quelle und Lizenz.
+- „Die passendsten Profile nachtesten“ (Alt+N) prüft die drei besten noch
+  nicht getesteten Profile der Rangliste in einer zweiten Runde gegen dein
+  bestes, mit derselben Testart. Nicht installierte werden erst nach einer
+  Rückfrage heruntergeladen (Größe, Quelle, Lizenz) und landen im Ordner
+  für importierte Profile. Das lässt sich wiederholen; die Rangliste wird
+  nach jeder Runde mit allen bisherigen Antworten neu berechnet.
+Jedes Profil verwendet dabei seine eigenen HRTF-Einstellungen (auch die
+Klangfarben-Angleichung). Die Messwerte aller Profile der Profilsuche sind
+im Programm enthalten; für die Rangliste wird nichts heruntergeladen.
+Selbst importierte Profile misst das Programm beim Vorbereiten.
+
+Vor dem Start wählst du außerdem den Klang (Alt+K): Rauschen oder eine
+eigene Audiodatei („Eigene Audiodatei …“ öffnet die Dateiauswahl). Aus der
+Datei nimmt der Test die lauteste Stelle von 1,5 Sekunden (für den Teil
+Klang: von 4 Sekunden), blendet sie weich ein und aus und bringt sie auf
+die Lautstärke der Rauschtöne. Klänge mit vielen Höhen (Stimmen, Schritte,
+Musik mit Becken) lassen sich besser orten als dumpfe oder reine Töne.
+
+HRTF-Einstellungen (Menü HRTF-Profile), gelten für das gewählte Profil:
+- Höhenkorrektur: legt die Richtung tiefer, weil fremde HRTFs oft zu hoch
+  gehört werden. Für Standard abgestimmt; bei anderen Profilen zuerst aus.
+- Klangfarbe angleichen (Diffusfeld-Entzerrung): nimmt dem Profil die
+  Klangfarbe, die es über alle Richtungen gemittelt hat, so wie SADIE II es
+  von Haus aus ist. Ohne sie klingen die HUTUBS-Profile (auch der Kunstkopf
+  FABIAN) deutlich heller, als wäre ein Equalizer mit Höhenanhebung an:
+  gemessen bis 12 dB mehr um 4 kHz. Die ARI-Dateien sind ebenfalls nicht
+  entzerrt. Was eine Richtung von der anderen unterscheidet (Ortung, oben
+  und unten), bleibt erhalten. Bei allen Profilen außer Standard zuerst
+  ein; Standard ist auf seinen eigenen Klang abgestimmt und würde damit
+  heller.
+- Vorne/Hinten-Verstärkung: aus, schwach, normal, stark. Verstärkt die
+  Klangunterschiede zwischen vorne und hinten. Hilft, wenn vorne in den Kopf
+  wandert; zu stark kann künstlich klingen.
+
+Profile suchen und herunterladen (Strg+F): ein Suchfenster über alle
+vorhandenen Profile und 273 weitere aus zwei freien Datenbanken, die erst
+beim Auswählen aus dem Internet geladen werden (1,6 bis 3 MB):
+- ARI – Akustikforschungsinstitut Wien, 177 Personen (NH2 bis NH830).
+  Gemessen nur bis 30 Grad unter den Ohren; für Bahnen weit unter dem Kopf
+  besser HUTUBS oder SADIE II.
+- HUTUBS – TU Berlin, 96 Messungen, rundum gemessen. Zwei davon (1 und
+  96) sind der Kunstkopf FABIAN und heißen so; die übrigen sind Menschen.
+Oben im Fenster stehen fünf Filter, jeder eine Liste (anfangs „alle“):
+- Kopfgröße (Alt+G): klein, mittel, groß.
+- Höhenwahrnehmung (Alt+N): deutlich, mittel, schwach – wie stark sich
+  oben und unten unterscheiden.
+- Datenbank (Alt+B): Standard, SADIE II, ARI, HUTUBS, eigene.
+- Kunstkopf oder Mensch (Alt+K): nur Kunstköpfe (KU100, KEMAR, FABIAN)
+  oder nur Menschen.
+- Messung von oben (Alt+O): mit oder ohne Messung von genau oben (siehe
+  unten).
+Jeder Eintrag sagt, wie viele Profile mit ihm und den übrigen Filtern
+übrig bleiben, z. B. „Kopf groß – 91 Treffer“. Darunter das Suchfeld
+(Alt+S): Es sucht im Namen und in der Beschreibung, jedes Wort muss passen
+– kleine Tippfehler sind erlaubt, z. B. „Kemar“, „Persn 86“ oder „Hutbs“.
+Kurz nach dem Tippen sagt das Suchfeld, wie viele Profile passen
+(„12 gefunden“). Mit Tab in die Liste, mit den Pfeiltasten wählen, Enter
+lädt das Profil (falls nötig herunter) und wählt es aus. Heruntergeladene
+Profile stehen danach auch im Menü.
+
+Messung von oben: Für die Mitte über dem Kopf (Abschnitt 5, feste
+Position) nimmt das Programm die echte Messung von genau oben – für jedes
+Ohr ihre eigene –, wenn das Profil eine hat. Die 20 SADIE-II-Profile und
+alle Profile aus ARI und HUTUBS haben eine; Standard nicht, dort dient der
+höchste gemessene Ring. Ein ARI- oder HUTUBS-Profil, das vor Version
+1.10.0 heruntergeladen wurde, hat sie noch nicht: Die Suche bietet es mit
+„Messung von oben nachladen“ an. Ein importiertes SOFA-Profil hat sie,
+wenn die Datei eine Messung höchstens etwa 10 Grad neben genau oben
+enthält.
+
+Profil importieren: Wähle eine SOFA-Datei (.sofa, AES69), zum Beispiel eine
+persönlich gemessene HRTF oder ein Profil aus einer freien Datenbank. Sie
+wird umgerechnet (dauert etwa eine Sekunde), unter
+%APPDATA%\3D Audio Mixer\profiles gespeichert (portable Version: im Ordner
+profiles neben dem Programm) und gleich ausgewählt. Unterstützt werden
+SOFA-Dateien mit zwei Ohren und Impulsantworten (SimpleFreeFieldHRIR), jede
+Abtastrate.
+
+
+5. Bewegungen
+-------------
+- Kreis um den Kopf: wie immer; Geschwindigkeit = Sekunden pro Umdrehung.
+- Feste Position: die Quelle steht still – Richtung der Quelle, Entfernung
+  und Höhe bestimmen den Platz. Ideal, um einen Raum mit großem Hall in Ruhe
+  zu hören. Auch über oder unter den Ohren bewegt sie sich nicht (die
+  kleinen Kopfbewegungen, die bei kreisenden Quellen die Höhe deutlicher
+  machen, sind hier aus).
+  Ganz oben in der Liste „Richtung der Quelle“ steht „Mitte (wie Mono, im
+  Kopf)“: Der Klang ist dann auf beiden Ohren genau gleich, wie ein
+  Mono-Signal mitten im Kopf – nicht vorne, sondern wirklich in der Mitte.
+  Die Entfernung spielt keine Rolle und ist ausgegraut; die Lautstärke
+  entspricht 1 Meter. Ein gewählter Raum hallt weiter um dich herum; seine
+  Wandreflexionen färben die Mitte dabei deutlich weniger als bis Version
+  1.9.0 (da klang sie in kleinen Räumen nicht ganz wie Mono).
+  Mit einer Höhe ist die Quelle genau über deinem Kopf, z. B. „Mitte“ und
+  „2 Meter über den Ohren“: Kein Ohr hört den Klang früher als das andere
+  – so ist es auch in Wirklichkeit, wenn etwas genau über dir ist –, aber
+  jedes Ohr bekommt die Färbung von oben aus deinem HRTF-Profil: die echte
+  Messung von genau oben, wenn das Profil eine hat (Abschnitt 4), sonst
+  den höchsten gemessenen Ring. Die Raumreflexionen kommen von dort. Die
+  Lautstärke folgt der Entfernung (bis 1 Meter Höhe wie 1 Meter, darüber
+  leiser: 2 Meter etwa 6 dB). Ab etwa 30 cm Höhe wirkt die Färbung voll,
+  darunter geht sie weich in die Kopfmitte über. Unter den Kopf geht die
+  Mitte nicht – dort ist dein Körper; die Höhenliste bietet dann nur
+  Ohrhöhe und darüber an.
+- Pendel: schwingt über vorne von ganz rechts nach ganz links und zurück.
+- Spirale: kreist und steigt dabei langsam auf und ab (einmal hoch und
+  runter in vier Umdrehungen).
+- Achterbahn: kreist mit zwei Hügeln pro Runde.
+  Bei Spirale und Achterbahn heißt Höhe „wie weit hoch und runter“; auf
+  Ohrhöhe geht es 1 Meter hoch und runter.
+- Vorbeiflug: fährt auf einer geraden Linie vor dir vorbei (bis 20 m nach
+  jeder Seite, in Räumen bis zur Wand), bremst an den Enden sanft ab und
+  kommt zurück, mit leichtem Doppler-Effekt. Entfernung = dichteste Stelle
+  vor dir.
+- Kommen und Gehen: kommt in der gewählten Richtung aus 10 Metern (in
+  Räumen höchstens bis zur Wand) bis zur eingestellten Entfernung heran und
+  entfernt sich wieder, mit leichtem Doppler-Effekt. Entfernung = dichteste
+  Stelle. In kleinen Räumen (Wohnzimmer, Bad) ist der Weg kurz und der Hall
+  überdeckt viel – ohne Raum oder in großen Räumen wirkt es am stärksten.
+- Zufälliges Schweben: wandert ruhig und ungleichmäßig um dich herum, mal
+  näher, mal weiter, etwas höher und tiefer.
+- Eigener Verlauf: die Quelle folgt Punkten, die du selbst festlegst
+  (Start, Ziel und beliebig viele Zwischenpunkte), siehe unten.
+Näher als 0,5 Meter wird es nicht lauter. In Räumen bleibt jede Bahn
+innerhalb der Wände. Keine Quelle geht in deinen Körper: Unter den Ohren
+bleibt sie mindestens 30 cm von der senkrechten Achse durch deinen Kopf
+entfernt (was knapp darunter liegt, kommt auf Ohrhöhe, sonst rückt es
+neben den Körper). Das betrifft auch eigene Verläufe; ältere Verläufe mit
+Punkten im Körper werden beim Laden so verschoben, und das Programm sagt,
+welche es waren.
+
+Eigene Verläufe
+- Im Hauptfenster: „Verlauf“ (Alt+R) wählt einen Verlauf. Sechs Beispiele
+  sind eingebaut, z. B. „Klassisch: von links über vorne nach rechts“ oder
+  „Einmal um dich herum und dabei nach oben“; darunter stehen deine eigenen
+  Verläufe mit der Zahl ihrer Punkte. Die Beschreibung der Liste nennt die
+  Länge des Weges und die Geschwindigkeit.
+- „Dauer der Bewegung“ (Alt+G): „So lang wie die Audiodatei“ (der Weg wird
+  gleichmäßig über die ganze Datei verteilt) oder eine feste Zeit von 0,5
+  bis 300 Sekunden für einen Durchgang.
+- „Nach Ablauf der Zeit“ (Alt+Z), nur bei fester Dauer: am Ziel stehen
+  bleiben, von vorne wiederholen (am Sprung zurück zum Start wird kurz
+  aus- und eingeblendet, damit es nicht knackt) oder hin und zurück
+  pendeln.
+- „Verläufe bearbeiten …“ (Alt+N oder Strg+Umschalt+V) öffnet das Fenster
+  „Eigene Verläufe“:
+  - Verlauf: „Neuer Verlauf“, deine Verläufe oder ein Beispiel als
+    Vorlage. Name: unter diesem Namen wird gespeichert.
+  - Punkte: die Liste aller Punkte, z. B. „Punkt 2: 3 Uhr, 1,5 Meter
+    entfernt, auf Ohrhöhe – um den Kopf im Uhrzeigersinn“. Für den
+    gewählten Punkt stellst du darunter ein: Richtung (15-Grad-Schritte mit
+    Uhrzeit, ganz oben „Mitte (wie Mono, im Kopf)“ – die Quelle wandert
+    dann in den Kopf hinein und beim nächsten Punkt wieder hinaus; die
+    Entfernung ist bei diesem Punkt ausgegraut, eine Höhe setzt ihn genau
+    über deinen Kopf, siehe Abschnitt 5), Entfernung (0,5
+    bis 30 Meter), Höhe und den Weg zu diesem
+    Punkt: kürzester Weg um den Kopf, um den Kopf im oder gegen den
+    Uhrzeigersinn, oder gerade Linie durch den Raum (die Quelle fliegt dann
+    wirklich geradeaus, z. B. vor dir vorbei).
+  - Punkt hinzufügen (fügt nach dem gewählten einen Punkt ein, eine
+    Vierteldrehung weiter), Punkt löschen, nach oben, nach unten.
+    Höchstens 32 Punkte.
+  - Speichern (wählt den Verlauf auch gleich im Hauptfenster aus), den
+    Verlauf löschen, Schließen. Ungespeicherte Änderungen: Rückfrage.
+  Unter den Punkten steht die Länge des Weges.
+- Tipp: Richtungswechsel klingen am natürlichsten, wenn die Wege sanft
+  ineinander übergehen. Eine harte Umkehr auf einer geraden Linie hörst du
+  mit Doppler-Effekt als kurzen Tonhöhensprung.
+
+Verlauf live einspielen (Menü Wiedergabe)
+Statt Punkte einzutippen, bewegst du die Quelle, während die geöffnete
+Audiodatei läuft, und das Programm zeichnet den Weg mit seinen Zeiten auf.
+Du hörst dabei den Direktschall mit deinem HRTF-Profil; den Raum fügt
+später der Mix hinzu – oder du hörst ihn gleich mit (siehe unten).
+- Der Fokus steht auf der „Steuerfläche“. Ihr Name sagt den Zustand und
+  die Position an, z. B. „Aufnahme läuft – 3 Uhr, 1,5 Meter entfernt, auf
+  Ohrhöhe“.
+- Leertaste oder Eingabe startet Wiedergabe und Aufnahme, ein zweiter
+  Druck (oder das Ende der Datei) beendet beides.
+- Pfeil links/rechts: 15 Grad gegen/im Uhrzeigersinn (mit Strg oder
+  Umschalt 5 Grad). Ziffern 1 bis 9 springen auf 1 bis 9 Uhr, 0 auf 10 Uhr,
+  Pos1 nach vorne, Ende nach hinten. Pfeil hoch/runter: Entfernung 0,25
+  Meter größer/kleiner (0,5 bis 10 Meter). Bild hoch/runter: Höhe 0,25
+  Meter höher/tiefer. Sprünge gleiten weich, statt zu knacken. M setzt die
+  Quelle in die Mitte – auf Ohrhöhe im Kopf (wie Mono), mit Höhe genau
+  über deinen Kopf; Bild hoch/runter (bzw. die Schultertasten) ändern dann
+  die Höhe (nach unten bis Ohrhöhe, darunter ist der Körper), jede andere
+  Bewegung holt sie wieder heraus.
+- „Mit Raumklang des gewählten Raums“ (Alt+R): Du hörst beim Einspielen
+  auch die Wandreflexionen und den Nachhall des Raums aus dem Hauptfenster.
+  Beim ersten Einschalten wird der Raum berechnet (etwa 1 bis 2 Sekunden;
+  der Name des Kontrollkästchens sagt „wird berechnet“ und dann
+  „bereit“). Berechnet wird er für 12 Richtungen mit
+  der Entfernung und Höhe des Hauptfensters; beim Drehen folgt er der
+  Quelle. Ohne gewählten Raum ist das Kästchen ausgegraut. Ohne
+  Verzögerung, weil die Datei im Voraus bekannt ist. Steht die Quelle in
+  der Mitte, kommt der Raum aus der Mitte (eine eigene, 13. Richtung).
+- Gamepad (Xbox-kompatibel): Der linke Stick zeigt die Richtung,
+  Steuerkreuz links/rechts dreht, Steuerkreuz hoch/runter und der rechte
+  Stick ändern die Entfernung, die Schultertasten die Höhe, A startet und
+  beendet.
+- „Als eigenen Verlauf speichern“ fragt nach einem Namen. Der Verlauf
+  steht dann in der Liste „Verlauf“ als „Name (eingespielt, Sekunden)“ und
+  ist mit der Dauer „Wie aufgenommen (eingespielte Zeiten)“ gewählt: Der
+  Mix folgt genau deinen Bewegungen. Mit einer anderen Dauer wird die
+  Aufnahme samt ihrem Tempo gestreckt oder gestaucht. Im Fenster „Eigene Verläufe“
+  kannst du einen eingespielten Verlauf ansehen (jeder Punkt mit seiner
+  Zeit), umbenennen und löschen, aber nicht Punkt für Punkt ändern.
+
+Quelle in Echtzeit bewegen – der Kontrollbereich (Menü Wiedergabe, Strg+L)
+Hier bewegst du die Quelle, während die Datei läuft: nach links und
+rechts, vorne und hinten, oben und unten – in dem Raum, der im Hauptfenster
+gewählt ist, mit deinem HRTF-Profil. Anders als beim Live-Einspielen
+stellst du nicht Uhrzeit und Entfernung ein, sondern gehst mit der Quelle
+wie auf einem Grundriss durch den Raum, auf Wunsch auch durch deinen Kopf
+hindurch.
+- Der Fokus steht auf dem „Kontrollbereich“. Solange er den Fokus hat,
+  nimmt er fast alle Tasten an (wie der Spielbereich in MIDI Studio); Tab
+  und Umschalt+Tab verlassen ihn, Alt, Escape und die F-Tasten wirken wie
+  gewohnt.
+- Leertaste: abspielen oder anhalten. Rücktaste: zurück zum Anfang der
+  Datei, die Aufnahme beginnt neu.
+- Pfeil links/rechts: nach links/rechts. Pfeil hoch/runter: nach
+  vorne/hinten. Bild hoch/Bild runter: nach oben/unten.
+- Kurz drücken bewegt die Quelle um 0,25 Meter. Hältst du die Taste,
+  wandert sie gleichmäßig weiter, bis du loslässt – mit dem Tempo aus der
+  Liste „Tempo beim Halten einer Taste“ (0,5, 1, 2 oder 4 Meter pro
+  Sekunde, wird gemerkt). Zwei Tasten zusammen ergeben schräge Wege, z. B.
+  Pfeil hoch und Pfeil links nach vorne links. Mit Umschalt oder Strg geht
+  es fein: 0,1 Meter pro Druck, beim Halten viermal langsamer.
+- M setzt die Quelle in die Mitte: auf Ohrhöhe in deinen Kopf, sonst genau
+  über ihn (die Höhe bleibt; unter den Ohren kommt sie auf Ohrhöhe). Pos1
+  bringt sie zurück an ihren
+  Startplatz (Richtung, Entfernung und Höhe aus dem Hauptfenster). Gehst
+  du durch die Mitte hindurch, wandert der Klang weich in den Kopf und auf
+  der anderen Seite wieder hinaus.
+- Eingabe sagt Position und Zeit, z. B. „1 Meter rechts, 2 Meter vorne,
+  auf Ohrhöhe. Position: 0:07 von 0:12“. Nach jeder Bewegung sagt der
+  Bildschirmleser die neue Position. Wände, Decke und Boden des Raums
+  halten die Quelle auf („Wand erreicht“, „Decke erreicht“, „Boden
+  erreicht“); ohne Raum geht es bis 10 Meter in jede Richtung, von 2 Meter
+  unter bis 4 Meter über den Ohren. Dein Körper hält sie ebenfalls auf
+  („Körper erreicht – unter den Kopf geht es nicht“): Unter den Ohren
+  bleibt sie mindestens 30 cm neben der Achse durch deinen Kopf.
+- Mit einem Gamepad (Xbox oder kompatibel), solange das Fenster aktiv ist:
+  Der linke Stick bewegt die Quelle stufenlos nach links, rechts, vorne und
+  hinten – je weiter du ihn drückst, desto schneller, bis zum eingestellten
+  Tempo. Der rechte Stick hoch/runter bewegt sie nach oben/unten. Das
+  Steuerkreuz wirkt wie die Pfeiltasten, RB wie Bild hoch und LB wie Bild
+  runter (kurz drücken ein Schritt, halten weiter); mit gedrücktem linken
+  oder rechten Trigger geht alles fein. A: abspielen/anhalten, B: zurück
+  zum Startplatz, X: in die Mitte, Y: Position und Zeit ansagen,
+  Ansicht-Taste (Back): zurück zum Anfang der Datei. Beim Anschließen und
+  Abziehen sagt das Programm „Gamepad verbunden“ bzw. „Gamepad getrennt“.
+  Benutzt du das Gamepad, während der Fokus woanders im Fenster steht,
+  springt er in den Kontrollbereich, damit du die Ansagen hörst.
+- Der Klang bleibt auch während der Bewegung sauber: Die Position gleitet
+  weich, ohne Knacken und ohne Tonhöhen-Wackeln, und ein Begrenzer fängt
+  Spitzen ab, wenn die Quelle sehr nah an ein Ohr kommt.
+- „Mit Raumklang des gewählten Raums“ (Alt+R) ist eingeschaltet, sobald im
+  Hauptfenster ein Raum gewählt ist. Der Raum wird beim Öffnen berechnet
+  (etwa 1 bis 2 Sekunden; das Kontrollkästchen sagt „wird berechnet“ und
+  dann „bereit“), für die Startentfernung und -höhe, und folgt der
+  Richtung der Quelle; in der Mitte kommt er aus der Mitte (eine eigene,
+  13. Richtung). Läuft ein Head-Tracker, folgt der Klang auch deiner
+  Kopfdrehung.
+- Kopfverfolgung mit der Kamera (Kontrollkästchen „Kopfverfolgung
+  (Kamera)“, Alt+K, oder Strg+T, auch im Kontrollbereich selbst): Dann
+  bleibt die Quelle im Raum stehen, wenn du den Kopf drehst. Daneben
+  wählst du die Kamera (Alt+M, wird gemerkt). „Kopf geradeaus setzen“
+  (Alt+G) nimmt deine jetzige Blickrichtung als vorne. Der Zustand
+  („Webcam startet“, „Gesicht erkannt“, „kein Gesicht im Bild“) wird
+  angesagt, sobald er etwa eine Sekunde anhält. Eine hier eingeschaltete
+  Kamera geht beim Schließen des Fensters wieder aus; lief sie schon vorher
+  (Fenster „Mit Kopfbewegung anhören“), läuft sie weiter. Für Bild und
+  Datenschutz gilt dasselbe wie dort (siehe unten).
+- Während der Wiedergabe wird die Bewegung aufgenommen; beim Anhalten
+  pausiert die Aufnahme, beim Weiterspielen geht sie weiter. Am Ende der
+  Datei sagt das Programm, wie viele Sekunden aufgenommen sind.
+- „Exportieren“ (Alt+X) berechnet die ganze Datei mit der aufgenommenen
+  Bewegung – mit Raum, HRTF-Profil, Effekten, Klang, Kopfhörer-Ausgleich
+  und Speicherformat des Hauptfensters, weitere Quellen mit ihren eigenen
+  Bewegungen – und fragt nach dem Dateinamen (Vorschlag: „… Echtzeit-Mix“).
+  Beim Export wird der Raum für jede Position genau berechnet. Solange er
+  läuft, sagt die Schaltfläche den Fortschritt; ein zweiter Druck bricht
+  ab.
+- „Als eigenen Verlauf speichern“ (Alt+V) übernimmt die Bewegung als
+  eingespielten Verlauf ins Hauptfenster (wie beim Live-Einspielen, siehe
+  oben); danach kannst du ihn mit Strg+M mixen, mit anderen Räumen oder
+  Profilen vergleichen und als Szene speichern.
+
+Mehrere Quellen (Menü Datei)
+Ein Mix kann mehrere Audiodateien enthalten, jede mit ihrer eigenen
+Bewegung – z. B. Musik, die um dich kreist, und Schritte, die
+vorbeigehen.
+- „Weitere Quelle hinzufügen“ öffnet eine Datei als zusätzliche Quelle.
+  Danach erscheint im Hauptfenster die Liste „Tonquelle“ (Alt+O), der
+  Fokus steht darauf. Bewegung, Richtung, Geschwindigkeit, Entfernung,
+  Höhe und Verlauf darunter gelten für die dort gewählte Quelle. Raum,
+  HRTF-Profil, Kopfhörer-Ausgleich, Effektstärken und Mono gelten für den
+  ganzen Mix.
+- „Lautstärke und Beginn der Quelle“: Lautstärke von −30 bis +12 dB und
+  der Zeitpunkt, an dem die Quelle einsetzt (sofort bis 10 Minuten). Die
+  geöffnete Datei ist die Hauptquelle: Sie beginnt immer sofort.
+- „Quelle entfernen“ nimmt die gewählte weitere Quelle aus dem Mix.
+- Der Mix dauert so lang wie die Quelle, die als letzte endet. Seine
+  Lautheit richtet sich nach der Summe der Originale. Weitere Quellen
+  gehören nur zur laufenden Sitzung und werden nicht in den Einstellungen
+  gespeichert – dafür gibt es Szenen.
+
+Szenen (Menü Datei, „Szene speichern“ und „Szene öffnen“)
+Eine Szene (Endung .m3dscene, eine lesbare JSON-Datei) hält einen Mix mit
+allen Quellen fest, damit du später daran weiterarbeiten oder ihn
+weitergeben kannst: jede Audiodatei mit ihrer Bewegung, Lautstärke und
+ihrem Beginn, dazu Raum, HRTF-Profil, Effektstärken, Equalizer,
+Klangoptimierung und Mono – und die eigenen Verläufe und den eigenen Raum,
+die sie benutzt. Ältere Szenen (vor Version 1.5.0) öffnen sich mit
+ausgeschaltetem Equalizer und ausgeschalteter Klangoptimierung.
+- Die Audiodateien selbst stehen nicht in der Szene, nur ihre Namen.
+  Liegen sie im selben Ordner wie die Szene (oder darunter), merkt sich die
+  Szene sie relativ: Den ganzen Ordner kannst du verschieben oder
+  weitergeben. Sonst wird der volle Pfad gespeichert; ein Dateiname wird
+  zur Not auch neben der Szene gesucht.
+- „Szene öffnen“ lädt die erste Datei wie „Audiodatei öffnen“ und danach
+  die weiteren Quellen. Fehlt eine weitere Datei, nennt das Programm sie
+  und lädt den Rest; ohne die erste Datei wird die Szene nicht geöffnet. Ein mitgebrachter Verlauf oder Raum, den du unter gleichem
+  Namen schon anders hast, wird mit einer Nummer hinzugefügt („Mein Bogen
+  (2)“); ist er gleich, wird deiner benutzt. Fehlt das HRTF-Profil, bleibt
+  dein gewähltes.
+- Eine .m3dscene-Datei kannst du auch beim Start übergeben (z. B. per
+  „Öffnen mit“).
+
+Mit Kopfbewegung anhören (Menü Wiedergabe, Head-Tracking)
+Der letzte Mix wird noch einmal als Ambisonics 3. Ordnung berechnet und
+über Kopfhörer so abgespielt, dass die Klänge im Raum stehen bleiben, wenn
+du den Kopf drehst – wie bei echten Quellen. Das hilft besonders bei
+vorne/hinten: Ein Klang, der beim Drehen nach links nach rechts wandert,
+war vorne.
+- Vorher einen Mix erzeugen. Das Vorbereiten dauert ein paar Sekunden
+  länger als der Mix; der Fokus steht auf der Schaltfläche „Kopf“, ihr Name sagt
+  Kopfhaltung und Wiedergabe an („Kopf – 30 Grad nach rechts gedreht –
+  spielt, 0:12“).
+- Leertaste: Wiedergabe starten/anhalten, Bild hoch/runter: 10 Sekunden
+  vor/zurück. Ohne Head-Tracker drehst du den Kopf mit den Pfeiltasten:
+  links/rechts 15 Grad (mit Strg oder Umschalt 5 Grad), hoch/runter nach
+  oben/unten schauen, Ende umdrehen, Pos1 wieder geradeaus.
+- Mit Head-Tracker: Das Programm empfängt die Kopfdrehung von OpenTrack
+  (kostenlos; Ausgabe „UDP over network“, IP 127.0.0.1, Port 4242).
+  OpenTrack arbeitet mit Webcams, Smartphones (über eine App) und
+  Kopfhörern mit Bewegungssensoren. Es werden nur Daten von diesem
+  Computer angenommen und nichts gesendet. Sobald Daten kommen, sagt die
+  Schaltfläche „Head-Tracker verbunden“. „Geradeaus setzen“ (Alt+G) nimmt
+  die aktuelle Kopfhaltung als vorne; dreht sich der Klang falsch herum,
+  hilft „Drehrichtung umkehren“ (Alt+D, wird gemerkt). Den Port änderst du
+  in der Einstellungsdatei (tracking_port). Läuft der Tracker, folgen auch
+  das Live-Einspielen und der Kontrollbereich deiner Kopfdrehung.
+- Mit der Webcam, ganz ohne OpenTrack: „Kopf mit der Webcam verfolgen“
+  (Alt+W) einschalten; unter „Kamera“ (Alt+K) wählst du die Kamera, wenn du
+  mehrere hast (wird gemerkt). Der Fokus springt auf die Schaltfläche
+  „Kopf“; sie sagt „Webcam startet“ und dann „Webcam: Gesicht erkannt“
+  oder „Webcam: kein Gesicht im Bild“ (erst, wenn es etwa eine Sekunde so
+  bleibt, damit nicht jedes kurze Wegdrehen angesagt wird). Setz dich vor
+  die Kamera, schau ungefähr zu ihr hin und drücke „Geradeaus setzen“
+  (Alt+G), während du geradeaus schaust – dann darf die Kamera auch
+  seitlich stehen. Erkannt werden Drehen, Nicken und Neigen des Kopfes.
+  Licht von vorne hilft, ein helles Fenster hinter dir stört.
+- Das Kamerabild wird nur im Arbeitsspeicher ausgewertet; es wird nichts
+  gespeichert oder gesendet. Die Kontrollleuchte der Kamera zeigt, wann
+  sie an ist. Das Programm schaltet die Webcam nie von selbst ein. Sie läuft
+  weiter, wenn du das Fenster schließt, damit das Live-Einspielen und der
+  Kontrollbereich deinem Kopf folgen – bis du das Kästchen ausschaltest
+  oder das Programm beendest.
+- Die Erkennung nutzt die beiden Modelle des „neuralnet“-Trackers von
+  OpenTrack (Michael Welter), eingebaut ins Programm. Sie wurden mit
+  Datensätzen trainiert, die nur nicht-kommerziell verwendet werden dürfen.
+  Nutze die Webcam-Kopfverfolgung deshalb nur nicht-kommerziell
+  (webcam-models-LICENSE.txt im Programmordner).
+- Ambisonics 3. Ordnung ist etwas unschärfer als der normale Kopfhörer-Mix
+  (gemessen: in den Höhen bis 5 bis 8 dB andere Klangfarbe, Richtungen
+  unter den Ohren etwas zu breit); gespeichert wird weiterhin der normale
+  Mix.
+
+Effektstärken (Menü Einstellungen, Strg+E)
+- Doppler-Effekt: wie stark sich die Tonhöhe ändert, wenn sich die Quelle
+  auf dich zu oder von dir weg bewegt (Vorbeiflug, Kommen und Gehen,
+  eigene Verläufe). Aus, 10, 20, 35 (Standard), 50, 75 oder 100 Prozent
+  (physikalisch echt, sehr deutlich). Kreis, Pendel, Spirale und
+  Achterbahn haben keinen Doppler-Effekt.
+- Hall-Stärke: -12 bis +12 dB in 3-dB-Schritten, 0 dB = wie berechnet
+  (Standard). Gilt für Wandreflexionen und Nachhall aller Räume, auch der
+  eigenen. Der Direktschall bleibt gleich laut.
+
+Klang: Equalizer und Klangoptimierung (Menü Einstellungen, Strg+K)
+Beides ist ausgeschaltet, bis du es in diesem Fenster einschaltest – es
+verändert also nichts ungefragt. Es wirkt auf den fertigen Mix, auch auf
+die gespeicherte Datei (alle Formate), die Stapelverarbeitung und das
+Anhören mit Kopfbewegung, und zwar vor der Lautheitsanpassung: Die
+Lautstärke bleibt gleich, nichts übersteuert. Änderungen gelten ab der
+nächsten Berechnung. Die Live-Aufnahme bleibt ohne Equalizer und
+Klangoptimierung.
+
+Gruppe „Equalizer“:
+- „Equalizer einschalten“ (Alt+E).
+- Equalizer-Preset (Alt+Q): Linear, Bass verstärken, Bass reduzieren,
+  Höhen verstärken, Höhen reduzieren, Stimme, Loudness (für leises Hören),
+  Pop, Rock, Jazz, Klassik, Elektronisch, Hip-Hop, Akustisch, Warm, Hell,
+  Hörbuch und Podcast, Kino, Räumliche Details (3D) und deine eigenen
+  Presets.
+- Zehn Bänder von 31 Hz (Tiefbass) bis 16 kHz (Luft), jedes von 12 dB
+  lauter bis 12 dB leiser in 1-dB-Schritten. Änderst du ein Band, heißt
+  das Preset „Eigene Einstellung“.
+- „Equalizer-Preset speichern“ (Alt+S) fragt nach einem Namen,
+  „Equalizer-Preset löschen“ (Alt+L) entfernt das gewählte eigene Preset
+  (mit Rückfrage).
+Solange der Equalizer aus ist, sagen die Listen das dazu.
+
+Gruppe „Automatische Klangoptimierung“: Das Programm misst die Audiodatei
+und den gewählten Raum und gleicht aus – ähnlich der Klangoptimierung
+mancher Lautsprecher, aber für den simulierten Raum, ohne Mikrofon.
+- „Automatische Klangoptimierung einschalten“ (Alt+A).
+- Optimierungs-Preset (Alt+P): Dezent, Ausgewogen, Kräftig, Sprache und
+  Hörbuch, Klarer Raum, Leise hören und deine eigenen.
+- Vier Stärken, jede von „aus“ bis 100 Prozent in 10-Prozent-Schritten:
+  - Audiodatei ausgleichen (Alt+G): misst die Klangbalance der Datei in
+    Terzbändern und gleicht sie zu einer ausgewogenen Kurve hin aus –
+    dröhnender Bass wird leiser, dumpfe Höhen lauter (bis 8 dB leiser,
+    bis 6 dB lauter). Abweichungen unter 2 dB bleiben, wie sie sind;
+    Frequenzen, die in der Datei fast fehlen, werden nicht hochgezogen.
+  - Hall-Klang an den Raum anpassen (Alt+R): vergleicht den Klang von
+    Reflexionen und Nachhall mit dem Direktschall und nimmt zu viel Hall
+    zurück, vor allem dröhnenden Bass (bis 10 dB). Zu dunklen Hall hebt es
+    höchstens um 2 dB an und nur bis 4 kHz – ein großer Raum klingt nun
+    einmal dunkel. Wirkt nur auf den Hall, die Richtungen bleiben, wie sie
+    sind.
+  - Klarheit (Alt+K): Der Hall wird leiser, solange die Quelle laut spielt,
+    und kommt in den Pausen zurück – je halliger der Raum, desto mehr (bis
+    8 dB).
+  - Lautstärke angleichen (Alt+N): hebt leise Stellen an und nimmt laute
+    etwas zurück, langsam über Sekunden, sodass der Lautheitsumfang kleiner
+    wird. Pausen bleiben leise.
+- Klangfarbe (Alt+F): sehr warm, warm, neutral, hell, sehr hell (neigt den
+  Klang um 1 kHz herum, bis 1,2 dB pro Oktave). Die Presets lassen die
+  Klangfarbe, wie sie ist.
+- Inhalt (Alt+T): Musik oder Sprache (Hörbuch, Podcast). Sprache wird zu
+  einer anderen Kurve hin ausgeglichen (wenig Bass, deutliche Mitten).
+- „Optimierungs-Preset speichern“ (Alt+C) und „Optimierungs-Preset
+  löschen“ (Alt+H).
+Hall-Anpassung und Klarheit wirken nur, wenn ein Raum eingeschaltet ist.
+
+„Bericht der letzten Berechnung“ (Alt+B) sagt, was beim letzten Mix
+geändert wurde, z. B. „Audiodatei (Musik): 125 Hz 3 dB leiser, 4 kHz 2 dB
+lauter.“ oder „Lautstärke: Lautheitsumfang von 15,1 auf 8,3 LU
+verringert.“ Die Zeile unter den Listen im Hauptfenster nennt Equalizer und
+Klangoptimierung, solange sie eingeschaltet sind. Eigene Presets liegen in
+settings.json; Szenen merken sich Equalizer und Klangoptimierung mit.
+
+Lautsprecher-Emulation (Menü Einstellungen oder Gruppe „Weitere
+Funktionen“, Strg+B): Die Quelle klingt, als käme sie aus einem
+bestimmten Gerät. Die Geräte sind Nachbildungen ihrer Bauart aus
+typischen Eigenschaften, keine Messungen einzelner Produkte; „klingt
+ähnlich wie“ ist eine Annäherung.
+- „Lautsprecher-Emulation einschalten“ (Alt+E); ausgeschaltet (Standard)
+  bleibt der Klang unverändert.
+- Gerät (Alt+G): kleine Bluetooth-Box (ähnlich JBL Flip), große
+  Stereo-Bluetooth-Box (ähnlich Soundcore Motion Boom), Mini-Bluetooth-Box
+  (ähnlich JBL Go), Smartphone, Laptop, Flachbild-Fernseher, Küchenradio,
+  Telefon, kleiner Studiomonitor (fast neutral, zum Vergleich), deine
+  eigenen Geräte und „Eigene Einstellung“.
+- „Eigenen Frequenzgang laden …“ (Alt+F): siehe unten.
+- Gruppe „Eigenschaften des Geräts“ (ändern macht daraus eine eigene
+  Einstellung): Tiefster Ton (Alt+T, 40 bis 500 Hz), Bass-Anhebung des
+  Geräts (Alt+B, 0 bis 10 dB), Höchster Ton (Alt+H, 3,4 bis 20 kHz),
+  Klangfarbe (Alt+K: neutral, präsent, mittig, hohl, dumpf, hell), Gehäuse
+  (Alt+U: ruhig, leichte oder deutliche Resonanzen), Wie laut das Gerät
+  spielt (Alt+W: leise, normal, laut, am Anschlag – laut wird komprimiert
+  und verzerrt etwas), Kanäle (Alt+N: Mono, schmales Stereo, Stereo),
+  Abstrahlung in den Raum (Alt+A: rundum, nach vorne, gebündelt).
+- „Als eigenes Gerät speichern“ (Alt+S) fragt nach einem Namen; „Eigenes
+  Gerät löschen“ (Alt+L).
+
+Eigener Frequenzgang: „Eigenen Frequenzgang laden …“ (Alt+F) macht aus
+einer Textdatei ein eigenes Gerät, zum Beispiel aus der Messung deiner
+eigenen Box. Nichts wird heruntergeladen; die Datei wählst du selbst.
+- Je Zeile eine Frequenz in Hz und ein Pegel in dB, getrennt durch
+  Leerzeichen, Tabulator, Komma oder Semikolon, auch mit Dezimalkomma
+  („1000;-2,5“) und mit Einheiten („1 kHz 0 dB“). Kommentarzeilen mit *, #
+  oder ; und Kopfzeilen werden übersprungen. Nennt die Kopfzeile die
+  Spalten (z. B. „Freq(Hz) SPL(dB) Phase(degrees)“), nimmt das Programm die
+  Pegel-Spalte, sonst die zweite; weitere Spalten (Phase) zählen nicht.
+- So lassen sich laden: Exporte aus REW („Export measurement as text“),
+  FRD-Dateien, CSV-Tabellen (auch aus Excel, auch UTF-16), AutoEq-Messungen
+  („frequency,raw,…“: die Spalte raw) und AutoEq- bzw. Equalizer-APO-Dateien
+  (GraphicEQ, ParametricEQ). Eine Filterdatei beschreibt einen Entzerrer:
+  geladen wird die Kurve ihrer Filter, so wie sie in der Datei steht.
+- Werte außerhalb von 1 Hz bis 24 kHz fallen weg. Eine dichte Messung wird
+  auf 1/24 Oktave gemittelt. Die Pegel werden auf den Mittelwert von 300 Hz
+  bis 3 kHz bezogen; ob die Datei absolute Pegel (85 dB) oder relative
+  enthält, ist egal, die Lautstärke gleicht das Programm ohnehin an.
+  Unterhalb und oberhalb der Datei gilt der Wert am Rand.
+- Danach sagt ein Fenster, was gelesen wurde: Zahl der Einträge,
+  übersprungene Zeilen (mit der ersten), weggelassene Werte, Bereich,
+  tiefster Ton (wo die Kurve 6 dB unter die Mitten fällt), stärkste
+  Anhebung und stärkste Absenkung. Es fragt nach dem Namen (Alt+M,
+  vorgeschlagen: der Dateiname), den Kanälen (Alt+N, Standard Mono) und der
+  Abstrahlung in den Raum (Alt+A, Standard nach vorne). Mit OK wird die
+  Kurve ein eigenes Gerät und ausgewählt; bei gleichem Namen fragt das
+  Programm vor dem Ersetzen. Ist die Emulation noch ausgeschaltet, sagt die
+  Meldung das.
+- Bei einem Gerät mit geladener Kurve ersetzt die Kurve Tiefster Ton,
+  Bass-Anhebung, Höchster Ton, Klangfarbe und Gehäuse: Diese Listen
+  verschwinden, an ihrer Stelle beschreibt das Feld „Geladene Kurve“
+  (Alt+D, nur lesen) die Kurve. „Wie laut das Gerät spielt“ (Standard bei
+  einer geladenen Kurve: leise, also genau die Kurve), Kanäle und
+  Abstrahlung bleiben einstellbar; geändert und erneut gespeichert wird es
+  wie jedes eigene Gerät.
+- Eine Datei, die kein Frequenzgang ist, ergibt eine Meldung, was nicht
+  stimmt: keine Textdatei, kein einziges Zahlenpaar (mit der ersten
+  unlesbaren Zeile), weniger als 3 verschiedene Frequenzen, weniger als
+  eine Oktave oder größer als 20 MB. Dann wird nichts gespeichert.
+Die Emulation wirkt auf den Direktschall und auf das, was das Gerät in
+den Raum abstrahlt, ab der nächsten Berechnung – auch im Kontrollbereich
+und beim Live-Einspielen. Die Lautstärke bleibt gleich. Szenen merken sie
+sich mit; eigene Geräte liegen in settings.json.
+
+Kopfhörer-Ausgleich (Menü Einstellungen): gleicht die Klangfärbung des
+Kopfhörers aus – Resonanzen zwischen 2 und 10 kHz verwischen die Hinweise
+für vorne/hinten und oben/unten. Verfügbar: Sennheiser HD 400S (Messung
+crinacle), Soundcore Liberty 5 (Messung DHRME), EarFun Wave Pro mit ANC
+aus und mit ANC an (Messung Regan Cipher) – Filter aus dem AutoEq-Projekt,
+MIT-Lizenz. Bei Bluetooth-Kopfhörern den Equalizer der Hersteller-App auf
+Standard/aus stellen, sonst wird doppelt korrigiert. Beim Wave Pro den
+Eintrag wählen, der zum ANC-Schalter passt. Bei In-Ears (Liberty 5) zählt
+guter Sitz der Ohrstöpsel, sonst fehlt Bass. Der
+Ausgleich wird in den Mix eingerechnet, auch in die gespeicherte Datei –
+sie klingt dann auf genau diesem Kopfhörer richtig. Die Lautstärke bleibt
+gleich. Das Profil-Etikett im Fenster nennt den aktiven Ausgleich.
+
+Eigene Kopfhörer aus AutoEq (Menü Einstellungen, Kopfhörer-Ausgleich):
+- „In AutoEq suchen und herunterladen“ lädt die Liste des AutoEq-Projekts
+  (rund 8800 Messungen). Ins Suchfeld tippen filtert sofort, z. B.
+  „Sennheiser HD 600“; jeder Eintrag nennt, wer gemessen hat. Mit Tab in
+  die Liste, „Herunterladen und verwenden“ lädt den Ausgleich und schaltet
+  ihn ein.
+- „AutoEq-Datei importieren“ übernimmt eine heruntergeladene Datei
+  („… ParametricEQ.txt“ oder „… GraphicEQ.txt“). Der Name wird aus dem
+  Dateinamen vorgeschlagen.
+- Eigene Kopfhörer stehen danach im Menü Kopfhörer-Ausgleich, liegen in
+  settings.json und reisen in Presets und geteilten Dateien nicht mit.
+  „Eigenen Kopfhörer löschen“ entfernt einen (mit Rückfrage).
+
+Teilen (Menü Einstellungen, „Verläufe, Räume, Presets exportieren“ und
+„… importieren“): Beim Export wählst du mit Kontrollkästchen, welche
+eigenen Verläufe, Räume und Presets in die Datei kommen (Endung
+.m3dshare, eine lesbare JSON-Datei). Beim Import zeigt das Programm, was
+die Datei enthält, und übernimmt das Gewählte. Nichts wird
+überschrieben: Ist ein Name schon vergeben, bekommt der neue Eintrag eine
+Nummer, z. B. „Mein Bogen (2)“, und ein mitgebrachtes Preset verweist
+dann auf den umbenannten Verlauf oder Raum. Ungültige Werte werden wie in
+der Einstellungsdatei begrenzt.
+
+Eigene Presets: Menü Einstellungen, Eigene Presets, „Preset speichern“
+(Strg+Umschalt+S) fragt nach einem Namen und merkt sich Bewegung, Verlauf
+(mit Dauer und „Nach Ablauf der Zeit“), Richtung, Geschwindigkeit,
+Entfernung, Höhe, Raum, Effektstärken, Mono und HRTF-Profil samt
+Einstellungen. „Preset laden“ stellt alles wieder ein, „Preset löschen“
+entfernt es (mit Rückfrage). Gleicher Name: Rückfrage, ob überschrieben
+werden soll. Die Presets liegen in settings.json und bleiben bei Updates
+erhalten.
+
+
+6. Räume und Hall
+-----------------
+26 Presets, von Vocal Booth über Wohnzimmer, Badezimmer und Auto bis zu
+Kathedrale, Taj Mahal, Stadion und riesiger Höhle, dazu fünf Effekte (Plate,
+Spring, Blechkanister, Ambient, Black Hole). In echten Räumen werden die
+Wandreflexionen einzeln berechnet und bewegen sich mit der Quelle; der
+Nachhall stammt aus einer Aufnahme oder wird aus der Raumgeometrie erzeugt.
+
+Tipp: Große Räume klingen erst aus der Ferne groß. In der Höhle oder Halle
+die Entfernung auf 10 bis 20 m stellen.
+
+Eigene Räume (Menü Einstellungen, „Eigene Räume (Hall-Presets) bearbeiten“,
+Strg+Umschalt+R): Du baust einen Raum aus wenigen Angaben, das Programm
+berechnet daraus Wandreflexionen und Nachhall wie bei den eingebauten
+Räumen.
+- Raum: „Neuer Raum“ oder ein eigener Raum zum Ändern. Name.
+- Breite (links bis rechts) und Länge (vorne bis hinten): 1,5 bis 200 Meter.
+  Höhe: 2 bis 50 Meter. Du stehst ungefähr in der Mitte des Raumes, die
+  Ohren 1,6 Meter über dem Boden.
+- Nachhallzeit: 0,1 bis 10 Sekunden. Ein kleiner Raum kann nicht beliebig
+  lange nachhallen – dann nennt die Zusammenfassung die Zeit, die er
+  höchstens erreicht.
+- Klang der Wände: sehr dumpf (Teppich, Vorhänge, Polster), warm (Holz,
+  Möbel), neutral (Putz, Mauerwerk), hell (Beton, Glas), sehr hell
+  (Fliesen, Metall).
+- Wandoberfläche: glatt (deutliche Echos), etwas uneben, uneben (Möbel,
+  Regale), stark zerklüftet (Fels, Höhle).
+- Speichern wählt den Raum auch gleich als Hall-Preset aus; Raum entfernen
+  löscht ihn (mit Rückfrage).
+Eigene Räume stehen am Ende der Liste „Hall-Preset“ als „Eigener Raum:
+Name (Breite × Länge × Höhe Meter, Nachhall)“. Die Liste „Entfernung“
+beachtet ihre Wände wie bei den eingebauten Räumen.
+
+
+7. Speichern
+------------
+- WAV: verlustfrei, 16 Bit, 48 kHz (empfohlen).
+- MP3: 192 kbit/s.
+- OGG Vorbis: kleiner, gute Qualität.
+Vorgeschlagen wird „Dateiname 3D-Mix.wav“ im Ordner der Originaldatei.
+
+Für Lautsprecher statt Kopfhörer bietet die Liste „Dateiformat“ außerdem
+(alle als WAV, 24 Bit, 48 kHz):
+- 5.1 Surround (6 Kanäle), 7.1 Surround (8 Kanäle), 7.1.4 mit vier
+  Deckenlautsprechern (12 Kanäle), in der üblichen Windows-Kanalfolge
+  (vorne links, vorne rechts, Mitte, LFE, hinten links, hinten rechts,
+  seitlich links, seitlich rechts, oben vorne links, oben vorne rechts,
+  oben hinten links, oben hinten rechts). Der LFE-Kanal bleibt still.
+- Ambisonics 1. Ordnung (4 Kanäle) und 3. Ordnung (16 Kanäle) im
+  AmbiX-Format (ACN-Reihenfolge, SN3D) – für Kopfhörer-Decoder, VR und
+  Lautsprecherkuppeln.
+Bewegung, Raum, Reflexionen und Lautheit sind dieselben wie beim
+Kopfhörer-Mix; nur der letzte Schritt verteilt den Klang auf die
+Lautsprecher (bzw. Ambisonics-Kanäle), statt ihn mit der HRTF zu filtern.
+HRTF-Profil und Kopfhörer-Ausgleich spielen dafür keine Rolle. Abspielen
+im Programm bleibt der Kopfhörer-Mix; der Lautsprecher-Mix wird beim
+Speichern berechnet (die Ansage nennt das).
+
+Lautsprecher-Mischung über Kopfhörer vorhören (Menü Wiedergabe, zum
+Abhaken): Ist ein Lautsprecherformat gewählt, berechnet „Mix erzeugen“ den
+Lautsprecher-Mix gleich mit und spielt ihn über virtuelle Lautsprecher ab:
+Jeder Lautsprecher wird mit deinem HRTF-Profil aus seiner Richtung
+gerendert (Ambisonics über einen Decoder mit 240 virtuellen Richtungen).
+So hörst du über Kopfhörer, was die Lautsprecher-Datei enthält. Die
+Gruppe „Fertiger Mix“ sagt dazu „Du hörst die 7.1.4-Mischung über
+virtuelle Lautsprecher“. „Mix speichern“ speichert dann ohne neue
+Berechnung die Lautsprecher-Datei. Der Mix dauert dabei etwa doppelt so
+lang, bei Ambisonics etwas länger. Gemessen: Eine Quelle genau an einem Lautsprecher klingt über die
+virtuellen Lautsprecher wie im normalen Kopfhörer-Mix.
+
+Stapelverarbeitung (Menü Datei): mischt viele Dateien nacheinander mit
+den Einstellungen des Hauptfensters (Bewegung der geöffneten Datei, Raum,
+HRTF-Profil, Kopfhörer-Ausgleich, Effektstärken, Mono). Weitere Quellen
+werden dabei nicht verwendet.
+- „Dateien hinzufügen“ (mehrere auf einmal möglich), „Datei entfernen“.
+- Dateiformat: alle Formate von oben.
+- Speicherort: neben der jeweiligen Originaldatei oder ein fester Ordner
+  („Anderen Ordner wählen …“; er wird gemerkt).
+- „Alle mixen und speichern“: Der Knopf heißt währenddessen „Stapel
+  abbrechen“ und sagt an, welche Datei gerade dran ist und wie weit sie
+  ist. Jede Datei bekommt „3D-Mix“ im Namen; gibt es den Namen schon,
+  kommt eine Nummer dazu – nichts wird überschrieben. Am Ende meldet das
+  Programm, wie viele Dateien gespeichert wurden; Dateien, die sich nicht
+  lesen ließen, werden genannt.
+
+
+8. Sprachen
+-----------
+Das Programm spricht Deutsch, Englisch, Französisch, Spanisch, Italienisch,
+Polnisch, Tschechisch, Isländisch, Russisch, Ukrainisch, Japanisch,
+Chinesisch (vereinfacht) und Koreanisch. Beim ersten Start nimmt es die
+Sprache von Windows (gibt es die nicht, Englisch). Im Menü Einstellungen,
+Sprache (Language) wählst du eine Sprache fest oder „Automatisch –
+Systemsprache“; jede Sprache steht in ihrer eigenen Schreibweise mit dem
+englischen Namen in Klammern (z. B. „Français (French)“), damit du sie
+auch aus einer fremden Sprache heraus wiederfindest. Der Wechsel wirkt
+sofort.
+
+Hinweise:
+- Die Übersetzungen außer Deutsch und Englisch wurden maschinell erstellt
+  („Über“ sagt das auch). Verbesserungen sind willkommen: Die Texte stehen
+  in rust/app/lang/<Sprache>.lang.
+- Diese Dokumentation und das Changelog gibt es auf Deutsch und Englisch;
+  in den anderen Sprachen erscheint die englische Fassung mit einem
+  Hinweis.
+- Die Alt-Buchstaben der Menüs und Steuerelemente unterscheiden sich je
+  nach Sprache; im Chinesischen, Japanischen und Koreanischen stehen sie in
+  Klammern hinter dem Text, z. B. „(N)“.
+
+
+9. Installation und portable Version
+------------------------------------
+Weitergegeben wird das Programm als eine einzige Datei:
+3d-audio-mixer-installer.exe. Sie enthält das Programm, die Lizenzen und
+die 20 SADIE-II-Profile. Der Installer ist wie das Programm für
+Screenreader gebaut: Jede Seite ist eine benannte Gruppe, der Fokus springt
+auf das erste Element jeder Seite, Erklärungen sind als Beschreibung
+hinterlegt.
+
+1. Sprache: Liste mit 13 Sprachen, vorgewählt ist die von Windows. Sie gilt
+   für den Installer und wird für das Programm übernommen.
+2. Art der Installation:
+   - Normal installieren (empfohlen): nach
+     %LOCALAPPDATA%\Programs\3D Audio Mixer (keine Administratorrechte
+     nötig), mit Eintrag im Startmenü, auf Wunsch Desktop-Verknüpfung und
+     einem Eintrag unter Windows-Einstellungen, Apps, über den du das
+     Programm wieder deinstallierst. Einstellungen liegen in
+     %APPDATA%\3D Audio Mixer.
+   - Portabel: alles in einem Ordner (vorgeschlagen: neben der
+     Installer-Datei, also z. B. auf dem USB-Stick). Die Einstellungen und
+     importierte Profile liegen in demselben Ordner; Windows merkt nichts
+     davon. Entfernen = Ordner löschen.
+3. Zielordner und Optionen: Ordner (eintippen oder „Durchsuchen“),
+   Verknüpfung auf dem Desktop, Eintrag im Startmenü (nur bei normaler
+   Installation), HRTF-Profile SADIE II mitinstallieren (71 MB; ohne sie
+   gibt es nur das Standardprofil und die herunterladbaren). „Installieren“
+   startet. Braucht der Ordner Administratorrechte (z. B. C:\Programme),
+   fragt der Installer zuerst; Windows zeigt dann seine
+   Bestätigungsabfrage.
+4. Fortschritt: Der Fokus steht auf „Abbrechen“; der Fortschrittsbalken
+   nennt den Stand in Prozent. Abbrechen entfernt einen neu angelegten
+   Ordner wieder.
+5. Fertig: „3D Audio Mixer jetzt starten“ (Kontrollkästchen) und
+   „Fertigstellen“.
+
+Ein Update installierst du einfach über die alte Version (gleicher Ordner);
+deine Einstellungen, Presets, Verläufe und Räume bleiben erhalten. Läuft
+das Programm noch, bittet der Installer, es zu schließen.
+
+Deinstallieren: Windows-Einstellungen, Apps, „3D Audio Mixer“,
+Deinstallieren (oder Uninstall.exe im Programmordner). Es fragt, ob auch
+deine Einstellungen, Presets, Verläufe, Räume und importierten Profile
+gelöscht werden sollen (Standard: Nein, sie bleiben für später). Fremde
+Dateien im Programmordner bleiben liegen.
+
+Für Administratoren (ohne Fenster, Rückgabewert 0 = in Ordnung):
+  3d-audio-mixer-installer.exe --silent [--mode install|portable]
+      [--dir Ordner] [--lang de] [--desktop 0|1] [--start-menu 0|1]
+      [--profiles 0|1] [--log Datei]
+  Uninstall.exe --silent [--remove-settings]
+Rückgabewerte: 1 Fehler, 2 Programm läuft noch, 3 Installationsdatei
+beschädigt, 5 Administratorrechte nötig.
+Ohne --silent geben --lang, --mode und --dir nur die Vorauswahl der
+Seiten des Assistenten vor.
+
+
+10. Die Einstellungsdatei
+-------------------------
+Alle Einstellungen stehen in einer Textdatei im JSON-Format:
+%APPDATA%\3D Audio Mixer\settings.json, in der portablen Version
+settings.json neben dem Programm (eine settings.json neben dem Programm
+macht es portabel). Du kannst sie mit einem Texteditor ändern:
+
+- Menü Einstellungen, „Einstellungsdatei im Editor öffnen“ öffnet sie im
+  Windows-Editor. Nach dem Speichern übernimmt das Programm die Änderungen,
+  sobald sein Fenster wieder aktiv ist, oder sofort über
+  „Einstellungsdatei neu laden“. „Einstellungsordner öffnen“ zeigt den
+  Ordner im Explorer.
+- Ist die Datei kein gültiges JSON mehr, wird sie als settings.broken-1.json
+  (bzw. -2, -3 …) gesichert und die bisherigen Einstellungen bleiben (beim
+  Start: die Standardeinstellungen). Ungültige oder
+  unbekannte Einträge werden einzeln durch Standardwerte ersetzt; das
+  Programm nennt sie und sichert die ursprüngliche Datei ebenfalls.
+- Zu große oder zu kleine Zahlen werden auf den erlaubten Bereich
+  begrenzt. In der Datei sind auch Werte möglich, die die Listen nicht
+  anbieten (z. B. eine Entfernung von 2,3 m); die Liste zeigt dann den
+  nächstgelegenen Eintrag.
+
+Die Einträge (Zahlen mit Punkt als Dezimalzeichen):
+- _info: Erklärung, die das Programm oben hineinschreibt (wird beim Lesen
+  übergangen).
+- lang: Sprache, "de", "en", "fr", "es", "it", "pl", "cs", "is", "ru",
+  "uk", "ja", "zh", "ko"; null oder "auto" = Sprache von Windows.
+- hrtf_profile: gewähltes Profil: "standard" oder der Dateiname eines
+  Profils ohne .m3dhrtf, z. B. "sadie2-h16".
+- hrtf_options: je Profil { "height_correction": true/false,
+  "front_back": 0 bis 2, "diffuse_field": true/false } (aus 0, schwach
+  0.4, normal 0.75, stark 1.25; diffuse_field = Klangfarbe angleichen,
+  fehlt es: bei Standard aus, sonst ein).
+- headphone: Kopfhörer-Ausgleich: "" (aus), "sennheiser-hd400s",
+  "soundcore-liberty5", "earfun-wavepro-ancoff", "earfun-wavepro-ancon"
+  oder "own:<Name>" für einen eigenen Kopfhörer (siehe user_headphones).
+- shape: Bewegung: "circle", "fixed", "pendulum", "spiral", "coaster",
+  "flyby", "approach", "wander", "custom" (eigener Verlauf).
+- angle: Richtung der Quelle in Grad (0 vorne, 90 rechts, 180 hinten,
+  270 links).
+- centre: true = feste Position in der Mitte (wie Mono, im Kopf); angle
+  und distance gelten dann nicht, height setzt die Quelle genau über den
+  Kopf (unter den Ohren gilt Ohrhöhe, dort ist der Körper).
+- clockwise: true = im Uhrzeigersinn (bzw. zuerst nach rechts, von links
+  nach rechts).
+- speed: Sekunden pro Umdrehung bzw. Durchgang (0,5 bis 600).
+- distance: Entfernung in Metern (0,1 bis 100).
+- height: Höhe in Metern über (positiv) oder unter (negativ) den Ohren
+  (-20 bis 20).
+- path: gewählter Verlauf: "ex:<Beispiel>" (fl-br, l-r, r-l, fr-fl,
+  ufr-dfc, around) oder "own:<Name>".
+- path_duration: Dauer eines Durchgangs in Sekunden (0,5 bis 3600),
+  0 = so lang wie die Audiodatei, -1 = wie aufgenommen (nur bei live
+  eingespielten Verläufen).
+- path_after: "stay" (stehen bleiben), "repeat" (wiederholen),
+  "pingpong" (hin und zurück).
+- reverb_enabled: Hall an (true) oder aus (false).
+- reverb_preset: Raum: "wohnzimmer", "schlafzimmer", "flur",
+  "badezimmer", "kleinehalle", "car", "workshop", "tiefgarage", "booth",
+  "binaural", "drumroom", "wood", "studio", "club", "chamber", "hall",
+  "philharmonic", "cathedral", "tajmahal", "volkspark", "cave", "plate",
+  "spring", "metal", "ambient", "blackhole" oder "own:<Name>" für einen
+  eigenen Raum.
+- doppler: Doppler-Effekt als Anteil des physikalischen (0 bis 1,
+  Standard 0.35).
+- reverb_gain_db: Hall-Stärke in dB (-24 bis 24, Standard 0).
+- mono_downmix: vor dem Mix in Mono zusammenmischen (true/false).
+- eq_enabled: Equalizer eingeschaltet (true/false, Standard false).
+- eq_gains: zehn Werte in dB für 31, 63, 125, 250, 500 Hz, 1, 2, 4, 8 und
+  16 kHz (-12 bis 12, Standard alle 0).
+- auto_tone_enabled: automatische Klangoptimierung eingeschaltet
+  (true/false, Standard false).
+- auto_tone: { "file", "room", "clarity", "dynamics" (Stärken 0 bis 1:
+  Audiodatei ausgleichen, Hall-Klang an den Raum anpassen, Klarheit,
+  Lautstärke angleichen), "character" (Klangfarbe in dB pro Oktave, -2 bis
+  2; die Liste bietet -1.2, -0.6, 0, 0.6, 1.2), "speech" (true = Sprache) };
+  Standard = Preset „Ausgewogen“ (0.6, 0.6, 0.5, 0.2, 0, false).
+- format: "wav", "mp3", "ogg", "5.1", "7.1", "7.1.4", "foa" (Ambisonics
+  1. Ordnung) oder "hoa3" (Ambisonics 3. Ordnung).
+- last_dir: zuletzt benutzter Ordner der Dateiauswahl.
+- batch_dir: Speicherort der Stapelverarbeitung; "" = neben der
+  jeweiligen Originaldatei.
+- speaker_preview: Lautsprecher-Mischung über Kopfhörer vorhören
+  (true/false, Standard false).
+- speaker_enabled: Lautsprecher-Emulation eingeschaltet (true/false,
+  Standard false).
+- speaker: das emulierte Gerät, { "low_hz" (tiefster Ton, 20 bis 2000;
+  die Liste bietet 40 bis 500), "bass_boost_db" (0 bis 12; die Liste
+  bietet 0 bis 10), "high_hz" (höchster Ton, 1000 bis 24000; die Liste
+  bietet 3400 bis 20000), "character" ("neutral", "present", "mid",
+  "hollow", "dull", "bright"), "body" ("calm", "slight", "strong"),
+  "volume" ("quiet", "normal", "loud", "max"), "channels" ("mono",
+  "narrow", "stereo"), "radiation" ("around", "forward", "beam"),
+  "response" (nur bei einem geladenen Frequenzgang: Liste von [Frequenz in
+  Hz, Pegel in dB bezogen auf die Mitten], aufsteigend, 1 bis 24000 Hz,
+  Pegel −60 bis 30 dB, höchstens 2000 Punkte; dann gelten low_hz bis body
+  nicht. Eine unbrauchbare Liste – weniger als 3 Frequenzen oder weniger
+  als eine Oktave – wird weggelassen) }; Standard = die kleine
+  Bluetooth-Box. Ein Gerät aus der Liste erkennt das Programm an seinen
+  Werten.
+- tracking_port: UDP-Port für OpenTrack (1024 bis 65535, Standard 4242).
+- tracking_invert: Drehrichtung des Head-Trackers umkehren (true/false).
+- webcam_camera: Name der zuletzt gewählten Kamera für die
+  Webcam-Kopfverfolgung ("" = die erste). Die Webcam selbst wird beim
+  Programmstart nie eingeschaltet.
+- control_speed: Tempo im Kontrollbereich, solange eine Taste gehalten
+  wird, in Metern pro Sekunde (0,1 bis 10, Standard 1).
+- user_headphones: eigene Kopfhörer, je { "name": "…", "eq": "<Inhalt der
+  AutoEq-Datei>" } (ParametricEQ oder GraphicEQ). Ungültige werden
+  weggelassen.
+- user_presets: eigene Presets, je { "name", dazu dieselben Einträge wie
+  oben: shape, angle, centre, clockwise, speed, distance, height, path,
+  path_duration, path_after, reverb_enabled, reverb_preset, doppler,
+  reverb_gain_db, mono_downmix, hrtf_profile, hrtf_options }.
+- user_paths: eigene Verläufe, je { "name": "…", "points": [ … ] }; jeder
+  Punkt { "angle": Grad, "distance": Meter, "height": Meter, "route":
+  "shortest" | "cw" | "ccw" | "straight" } (Weg zu diesem Punkt; beim
+  ersten Punkt ohne Bedeutung), bei einem Mitte-Punkt zusätzlich
+  "centre": true (dann zählt nur "height": 0 = im Kopf, darüber genau
+  über dem Kopf). Punkte im Körper (unter den Ohren und näher als 0,3
+  Meter an der Achse durch den Kopf, auch Mitte-Punkte unter den Ohren)
+  werden beim Laden auf Ohrhöhe bzw. neben den Körper gesetzt. Höchstens
+  32 Punkte. Live eingespielte
+  Verläufe haben bei jedem Punkt zusätzlich "time" (Sekunden ab Beginn)
+  und bis zu 5000 Punkte.
+- user_rooms: eigene Räume, je { "name", "width", "length", "height"
+  (Meter, 1 bis 500 bzw. Höhe 1 bis 200), "reverb_time" (Sekunden, 0,05
+  bis 20), "brightness_hz" (ab dieser Frequenz schlucken die Wände: 2500
+  sehr dumpf, 4500 warm, 7000 neutral, 10000 hell, 14000 sehr hell; 500
+  bis 20000), "scatter" (Wandoberfläche 0 glatt bis 1 zerklüftet; die
+  Liste bietet 0.15, 0.35, 0.5, 0.7) }.
+- user_eq_presets: eigene Equalizer-Presets, je { "name", "gains": [zehn
+  Werte wie eq_gains] }.
+- user_auto_tone_presets: eigene Optimierungs-Presets, je { "name", dazu
+  die Einträge von auto_tone }.
+- user_speaker_presets: eigene Geräte der Lautsprecher-Emulation, je
+  { "name", dazu die Einträge von speaker }.
+
+Beispiel für einen eigenen Verlauf (von links hinten über vorne nach rechts
+oben):
+  "user_paths": [
+    { "name": "Mein Bogen", "points": [
+      { "angle": 225, "distance": 2, "height": 0, "route": "shortest" },
+      { "angle": 0, "distance": 1.5, "height": 0.5, "route": "cw" },
+      { "angle": 90, "distance": 2, "height": 1, "route": "cw" } ] } ]
+
+
+11. Hinweise
+------------
+- Schnelle Drehungen (unter etwa 4 Sekunden pro Umdrehung) verwischen
+  vorne und hinten leichter – das liegt am Hören, nicht an der Berechnung.
+- Die Lautheit entspricht bei 1 m dem Original; sehr laute Master werden
+  höchstens um 6 dB begrenzt und können etwas leiser herauskommen.
+- Einstellungen werden in %APPDATA%\3D Audio Mixer\settings.json gemerkt
+  (portable Version: neben dem Programm), siehe Abschnitt 10.
+
+
+12. Lizenzen
+------------
+- Programm: Copyright 2026 the-soundlab, Apache-Lizenz 2.0 (Datei LICENSE).
+  Wer das Programm oder eine veränderte Fassung weitergibt, muss den
+  Inhalt der Datei NOTICE mitliefern und damit the-soundlab als Urheber
+  nennen. Die Lizenztexte aller eingebauten Bibliotheken (Rust-Crates,
+  wxWidgets, LAME für MP3, Vorbis) stehen in THIRD-PARTY-LICENSES.txt.
+- Nur nicht-kommerzielle Weitergabe: Der Programmcode steht unter der
+  Apache-Lizenz 2.0, das Gesamtpaket (Programm, Setup, Programmordner)
+  darf aber nur nicht-kommerziell weitergegeben werden. Grund sind die
+  eingebauten Webcam-Modelle (trainiert mit Daten nur für
+  nicht-kommerzielle Nutzung; die Webcam-Kopfverfolgung darf auch nur
+  nicht-kommerziell genutzt werden). Wer das Programm kommerziell
+  weitergeben will, muss diese Modelle vorher entfernen oder ersetzen. Näheres
+  in der Datei NOTICE.
+- Hallaufnahmen: OpenAIR (Audiolab, University of York, und andere,
+  www.openairlib.net) und AKIR Dual Springer (Adventure Kid), beide
+  CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) und für das
+  Programm bearbeitet, sowie EMT-140-Plate (Greg Hopkins, CC BY). Namen,
+  Quellen und Änderungen stehen in reverb-ir-LICENSE.txt.
+- SADIE-II-Profile: Copyright 2018 University of York, Apache License 2.0
+  (https://www.york.ac.uk/sadie-project/), siehe profiles\LICENSE-SADIE-II.txt.
+- Standard-HRTF: aus der Web Audio API. Die Messdaten gehen auf die
+  Listen-HRTF-Datenbank des IRCAM zurück; der SONICOM-Katalog
+  (https://ecosystem.sonicom.eu/databases/78) führt sie unter CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Beim IRCAM selbst ließ
+  sich das nicht bestätigen. Für das Programm auf 48 kHz und das
+  Richtungsraster der Engine gebracht.
+- Herunterladbare Profile: ARI HRTF Database, Acoustics Research Institute,
+  Austrian Academy of Sciences, Creative Commons Attribution-ShareAlike 3.0
+  (https://www.oeaw.ac.at/isf/hrtf); HUTUBS, TU Berlin, CC BY 4.0
+  (DOI 10.14279/depositonce-8487). Bezogen über sofacoustics.org; Name,
+  Quelle und Lizenz stehen in jeder umgerechneten Profildatei.
+- Messwerte der Profile: Profilsuche und Hörtest vergleichen die Profile
+  mit Kennzahlen (Kopfgröße, vorne/hinten, Höhe, Ohrform), die einmal aus
+  den Dateien dieser Datenbanken berechnet wurden und im Programm
+  enthalten sind (rust/app/data/hrtf-catalog.json und hrtf-features.json;
+  die Dateien selbst sind nicht enthalten). Die Kennzahlen aus ARI stammen
+  aus der ARI HRTF Database (Acoustics Research Institute, Austrian Academy
+  of Sciences), verändert: auf wenige Zahlen je Profil verdichtet; sie
+  stehen wie ihre Quelle unter CC BY-SA 3.0
+  (https://creativecommons.org/licenses/by-sa/3.0/). Die Kennzahlen aus
+  HUTUBS stammen aus der HUTUBS HRTF Database (Fabian Brinkmann u. a.,
+  TU Berlin, DOI 10.14279/depositonce-8487), ebenso verändert, unter
+  CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Diese Lizenzen
+  gelten nur für die Kennzahlen, nicht für den Programmcode.
+- Kopfhörer-Ausgleich: AutoEq (Jaakko Pasanen, MIT-Lizenz, siehe
+  rust/data/headphones/LICENSE-AutoEq.txt); Messungen: HD 400S crinacle
+  (GRAS 43AG-7), Liberty 5 DHRME, Wave Pro Regan Cipher. Über die Suche
+  geladene Ausgleiche stammen ebenfalls aus AutoEq (MIT-Lizenz); wer
+  gemessen hat, steht in der Liste.
+- Webcam-Kopfverfolgung: die Modelle head-localizer und head-pose-0.5-small
+  des neuralnet-Trackers von OpenTrack (Michael Welter,
+  https://github.com/opentrack/opentrack, Trainingscode
+  https://github.com/opentrack/neuralnet-tracker-traincode, ISC-Lizenz).
+  Trainiert mit Datensätzen nur für nicht-kommerzielle Nutzung (CC BY-NC
+  4.0 u. a.) – deshalb nur nicht-kommerziell verwenden, siehe
+  webcam-models-LICENSE.txt. Ausgeführt mit tract (Sonos, MIT/Apache 2.0).

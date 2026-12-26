@@ -1,0 +1,22 @@
+﻿[package]
+name = "mixer3d-engine"
+version = "1.0.0"
+edition = "2021"
+description = "Binaural 3D audio engine of the 3D Audio Mixer"
+license = "Apache-2.0"
+
+[lib]
+name = "engine"
+
+[[bin]]
+name = "mixer3d-cli"
+path = "src/bin/cli.rs"
+
+[dependencies]
+rustfft = "6.4"
+rayon = "1.12"
+symphonia = { version = "0.6", features = ["all"] }
+rubato = "5"
+mp3lame-encoder = "0.3"
+vorbis_rs = "0.5"
+sofar = "0.4"

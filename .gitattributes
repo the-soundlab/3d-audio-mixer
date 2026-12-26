@@ -1,0 +1,7 @@
+# Keep every file byte for byte (texts are embedded into the program)
+* -text
+
+*.bin binary
+*.m3dhrtf binary
+*.onnx binary
+*.wav binary

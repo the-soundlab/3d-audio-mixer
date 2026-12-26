@@ -1,0 +1,179 @@
+# Texts of the update check (ui/update.rs), taken out of the language files
+# in 1.13.1 when the update check was switched off (Cargo feature "update",
+# off by default; user decision 2026-12-25: no update address exists).
+# To switch it on again:
+# - put each language's lines back into app/lang/<code>.lang,
+# - add "menu-update-check" and "menu-update-auto" to the "help menu" group
+#   of the mnemonic test in i18n.rs,
+# - document the menu items and the settings update_check/update_url again,
+# - build with --features mixer3d/update (build.ps1 does that, and writes
+#   3d-audio-mixer-update.json, when MIXER3D_UPDATE_URL is set).
+
+[de]
+menu-update-check = Nach &Updates suchen
+menu-update-auto = Beim Start &automatisch nach Updates suchen
+update-no-url = Für diese Version ist keine Update-Adresse eingetragen. Du kannst sie in der Einstellungsdatei unter „update_url“ eintragen (siehe Dokumentation, Abschnitt „Die Einstellungsdatei“).
+update-checking = Suche nach Updates …
+update-none = Du hast die neueste Version ({version}).
+update-available = Version {version} ist verfügbar (du hast {current}).
+update-question = Jetzt herunterladen und installieren? Der Mixer schließt sich, wenn die Installation startet.
+update-downloading = Lade Version {version} herunter …
+update-bad-file = Die heruntergeladene Datei ist beschädigt oder passt nicht zu ihrer Prüfsumme. Sie wurde nicht gestartet.
+update-ready = Das Update ist heruntergeladen und geprüft. Jetzt installieren? Der Mixer wird dafür geschlossen.
+update-error = Die Update-Prüfung ist fehlgeschlagen: {error}
+
+[en]
+menu-update-check = Check for &updates
+menu-update-auto = Check for updates at &start
+update-no-url = No update address is set for this version. You can enter one in the settings file under "update_url" (see the documentation, section "The settings file").
+update-checking = Checking for updates …
+update-none = You have the latest version ({version}).
+update-available = Version {version} is available (you have {current}).
+update-question = Download and install it now? The mixer closes when the installation starts.
+update-downloading = Downloading version {version} …
+update-bad-file = The downloaded file is damaged or does not match its checksum. It was not started.
+update-ready = The update has been downloaded and checked. Install it now? The mixer will close for that.
+update-error = The update check failed: {error}
+
+[fr]
+menu-update-check = Rechercher des mises à &jour
+menu-update-auto = Rechercher les mises à jour au dé&marrage
+update-no-url = Aucune adresse de mise à jour n'est définie pour cette version. Vous pouvez l'indiquer dans le fichier de paramètres sous « update_url » (voir la documentation, section sur le fichier de paramètres).
+update-checking = Recherche de mises à jour …
+update-none = Vous avez la version la plus récente ({version}).
+update-available = La version {version} est disponible (vous avez la {current}).
+update-question = La télécharger et l'installer maintenant ? Le mixeur se ferme au démarrage de l'installation.
+update-downloading = Téléchargement de la version {version} …
+update-bad-file = Le fichier téléchargé est endommagé ou ne correspond pas à sa somme de contrôle. Il n'a pas été lancé.
+update-ready = La mise à jour a été téléchargée et vérifiée. L'installer maintenant ? Le mixeur va se fermer pour cela.
+update-error = La recherche de mises à jour a échoué : {error}
+
+[es]
+menu-update-check = Buscar act&ualizaciones
+menu-update-auto = Buscar actualizaciones al &iniciar
+update-no-url = Esta versión no tiene ninguna dirección de actualización. Puedes indicarla en el archivo de configuración en «update_url» (consulta la documentación, sección sobre el archivo de configuración).
+update-checking = Buscando actualizaciones …
+update-none = Tienes la versión más reciente ({version}).
+update-available = Está disponible la versión {version} (tienes la {current}).
+update-question = ¿Descargarla e instalarla ahora? El mezclador se cierra cuando empieza la instalación.
+update-downloading = Descargando la versión {version} …
+update-bad-file = El archivo descargado está dañado o no coincide con su suma de comprobación. No se ha ejecutado.
+update-ready = La actualización se ha descargado y comprobado. ¿Instalarla ahora? El mezclador se cerrará para ello.
+update-error = La búsqueda de actualizaciones ha fallado: {error}
+
+[it]
+menu-update-check = Cerca &aggiornamenti
+menu-update-auto = Cerca aggiornamenti all'a&vvio
+update-no-url = Per questa versione non è impostato alcun indirizzo di aggiornamento. Puoi indicarlo nel file delle impostazioni alla voce «update_url» (vedi la documentazione, sezione sul file delle impostazioni).
+update-checking = Ricerca di aggiornamenti …
+update-none = Hai la versione più recente ({version}).
+update-available = È disponibile la versione {version} (hai la {current}).
+update-question = Scaricarla e installarla adesso? Il mixer si chiude quando inizia l'installazione.
+update-downloading = Download della versione {version} …
+update-bad-file = Il file scaricato è danneggiato o non corrisponde al suo checksum. Non è stato avviato.
+update-ready = L'aggiornamento è stato scaricato e verificato. Installarlo adesso? Il mixer verrà chiuso per farlo.
+update-error = La ricerca di aggiornamenti non è riuscita: {error}
+
+[pl]
+menu-update-check = Sprawdź &aktualizacje
+menu-update-auto = Sprawdzaj aktualizacje przy &starcie
+update-no-url = Dla tej wersji nie ustawiono adresu aktualizacji. Możesz go wpisać w pliku ustawień pod „update_url” (zobacz dokumentację, część o pliku ustawień).
+update-checking = Szukanie aktualizacji …
+update-none = Masz najnowszą wersję ({version}).
+update-available = Dostępna jest wersja {version} (masz {current}).
+update-question = Pobrać i zainstalować ją teraz? Mikser zamknie się, gdy rozpocznie się instalacja.
+update-downloading = Pobieranie wersji {version} …
+update-bad-file = Pobrany plik jest uszkodzony lub nie zgadza się z sumą kontrolną. Nie został uruchomiony.
+update-ready = Aktualizacja została pobrana i sprawdzona. Zainstalować ją teraz? Mikser zostanie w tym celu zamknięty.
+update-error = Sprawdzanie aktualizacji nie powiodło się: {error}
+
+[cs]
+menu-update-check = Zkontrolovat &aktualizace
+menu-update-auto = Kontrolovat aktualizace při &spuštění
+update-no-url = Pro tuto verzi není zadána adresa aktualizací. Můžete ji zadat v souboru nastavení pod „update_url“ (viz dokumentace, oddíl o souboru nastavení).
+update-checking = Hledají se aktualizace …
+update-none = Máte nejnovější verzi ({version}).
+update-available = Je k dispozici verze {version} (máte {current}).
+update-question = Stáhnout a nainstalovat ji nyní? Mixer se při spuštění instalace zavře.
+update-downloading = Stahuje se verze {version} …
+update-bad-file = Stažený soubor je poškozený nebo neodpovídá kontrolnímu součtu. Nebyl spuštěn.
+update-ready = Aktualizace je stažena a zkontrolována. Nainstalovat ji nyní? Mixer se kvůli tomu zavře.
+update-error = Kontrola aktualizací selhala: {error}
+
+[is]
+menu-update-check = Leita að uppf&ærslum
+menu-update-auto = Leita sjálfvirkt að uppfærslum við &ræsingu
+update-no-url = Engin uppfærsluslóð er skráð fyrir þessa útgáfu. Þú getur skráð hana í stillingaskránni undir „update_url“ (sjá leiðbeiningar, kaflann um stillingaskrána).
+update-checking = Leita að uppfærslum …
+update-none = Þú ert með nýjustu útgáfuna ({version}).
+update-available = Útgáfa {version} er fáanleg (þú ert með {current}).
+update-question = Sækja hana og setja upp núna? Blandarinn lokast þegar uppsetningin hefst.
+update-downloading = Sæki útgáfu {version} …
+update-bad-file = Sótta skráin er skemmd eða passar ekki við gátsummuna. Hún var ekki ræst.
+update-ready = Uppfærslan hefur verið sótt og yfirfarin. Setja hana upp núna? Blandarinn lokast til þess.
+update-error = Leit að uppfærslum mistókst: {error}
+
+[ru]
+menu-update-check = Проверить о&бновления
+menu-update-auto = Проверять обновления при &запуске
+update-no-url = Для этой версии не задан адрес обновлений. Его можно указать в файле настроек в «update_url» (см. документацию, раздел о файле настроек).
+update-checking = Поиск обновлений …
+update-none = У вас последняя версия ({version}).
+update-available = Доступна версия {version} (у вас {current}).
+update-question = Загрузить и установить её сейчас? Микшер закроется, когда начнётся установка.
+update-downloading = Загрузка версии {version} …
+update-bad-file = Загруженный файл повреждён или не совпадает с контрольной суммой. Он не был запущен.
+update-ready = Обновление загружено и проверено. Установить его сейчас? Для этого микшер будет закрыт.
+update-error = Не удалось проверить обновления: {error}
+
+[uk]
+menu-update-check = Перевірити &оновлення
+menu-update-auto = Перевіряти оновлення під час &запуску
+update-no-url = Для цієї версії не задано адресу оновлень. Її можна вказати у файлі налаштувань в «update_url» (див. документацію, розділ про файл налаштувань).
+update-checking = Пошук оновлень …
+update-none = У вас найновіша версія ({version}).
+update-available = Доступна версія {version} (у вас {current}).
+update-question = Завантажити й установити її зараз? Мікшер закриється, коли почнеться встановлення.
+update-downloading = Завантаження версії {version} …
+update-bad-file = Завантажений файл пошкоджено або він не збігається з контрольною сумою. Його не запущено.
+update-ready = Оновлення завантажено й перевірено. Установити його зараз? Для цього мікшер буде закрито.
+update-error = Не вдалося перевірити оновлення: {error}
+
+[ja]
+menu-update-check = 更新を確認(&U)
+menu-update-auto = 起動時に更新を確認(&S)
+update-no-url = このバージョンには更新先のアドレスが設定されていません。設定ファイルの「update_url」に入力できます（ドキュメントの設定ファイルの節を参照）。
+update-checking = 更新を確認しています…
+update-none = 最新バージョン（{version}）を使っています。
+update-available = バージョン {version} が利用できます（現在は {current}）。
+update-question = 今すぐダウンロードしてインストールしますか？ インストールが始まるとミキサーは終了します。
+update-downloading = バージョン {version} をダウンロードしています…
+update-bad-file = ダウンロードしたファイルは壊れているか、チェックサムと一致しません。起動しませんでした。
+update-ready = 更新をダウンロードして確認しました。今すぐインストールしますか？ そのためにミキサーを終了します。
+update-error = 更新の確認に失敗しました: {error}
+
+[zh]
+menu-update-check = 检查更新(&U)
+menu-update-auto = 启动时检查更新(&S)
+update-no-url = 此版本没有设置更新地址。你可以在设置文件的“update_url”中填写（参见文档中关于设置文件的部分）。
+update-checking = 正在检查更新…
+update-none = 你使用的是最新版本（{version}）。
+update-available = 有新版本 {version} 可用（你的版本是 {current}）。
+update-question = 现在下载并安装吗？安装开始时混音器会关闭。
+update-downloading = 正在下载版本 {version}…
+update-bad-file = 下载的文件已损坏或与校验和不符，未运行。
+update-ready = 更新已下载并校验。现在安装吗？为此混音器将关闭。
+update-error = 检查更新失败：{error}
+
+[ko]
+menu-update-check = 업데이트 확인(&U)
+menu-update-auto = 시작할 때 업데이트 확인(&S)
+update-no-url = 이 버전에는 업데이트 주소가 설정되어 있지 않습니다. 설정 파일의 "update_url"에 입력할 수 있습니다 (설명서의 설정 파일 부분 참고).
+update-checking = 업데이트를 확인하는 중…
+update-none = 최신 버전({version})을 쓰고 있습니다.
+update-available = 버전 {version}을(를) 쓸 수 있습니다 (현재 {current}).
+update-question = 지금 다운로드하여 설치할까요? 설치가 시작되면 믹서가 닫힙니다.
+update-downloading = 버전 {version}을(를) 다운로드하는 중…
+update-bad-file = 다운로드한 파일이 손상되었거나 체크섬과 맞지 않습니다. 실행하지 않았습니다.
+update-ready = 업데이트를 다운로드하고 확인했습니다. 지금 설치할까요? 이를 위해 믹서가 닫힙니다.
+update-error = 업데이트 확인에 실패했습니다: {error}

@@ -1,0 +1,809 @@
+Änderungsprotokoll – 3D Audio Mixer
+====================================
+
+1. Erste Version (06.11.2026)
+-----------------------------
+- Windows-Programm, das eine Audiodatei um den Kopf kreisen lässt: Richtung,
+  Geschwindigkeit, Entfernung und Höhe einstellbar, mit eigener binauraler
+  Berechnung (Laufzeit und Filter getrennt, ohne Knackser).
+- Räume mit echter Raumakustik: Wandreflexionen und Nachhall, aus Aufnahmen
+  oder aus der Geometrie des Raums berechnet.
+- Lautheit wie im Original, Limiter, höchstens -1 dBTP.
+- Oberfläche mit nativen Windows-Steuerelementen für Screenreader: jedes
+  Element benannt, Werte als ganzer Text in Listen, Raumgrenzen als
+  Beschreibung, Status über den fokussierten Knopf, Menüleiste mit
+  Tastenkürzeln.
+- Vorhören im Programm, Abbrechen eines laufenden Mixes, Speichern als WAV,
+  MP3 und OGG Vorbis, Öffnen einer auf das Programm gezogenen Datei.
+
+2. HRTF-Profile, neues Menü, Dokumente in zwei Sprachen (07.11.2026)
+--------------------------------------------------------------------
+- HRTF-Profile: Neben dem eingebauten „Standard“ (aus der Web Audio API) bietet das
+  Menü „HRTF-Profile“ 20 Profile der SADIE-II-Datenbank (University of York,
+  Apache 2.0): die Kunstköpfe Neumann KU100 und KEMAR sowie 18 Menschen
+  (H3–H20). Eigene SOFA-Dateien (AES69, z. B. eine persönlich gemessene
+  HRTF) lassen sich importieren. Eine SOFA-Datei wird auf das Raster der
+  Engine umgerechnet (192 Richtungen auf den Ringen -45..+45 Grad,
+  18 Reflexionsrichtungen, 48 kHz), mit zeitlich ausgerichteter
+  Interpolation zwischen den nächsten gemessenen Richtungen, und im Pegel
+  an das Standardprofil angeglichen, damit Räume ihre Balance behalten.
+- HRTF-Einstellungen je Profil: Höhenkorrektur ein/aus und
+  Vorne/Hinten-Verstärkung aus/schwach/normal/stark. Standard: ein/normal
+  (Klang unverändert); andere Profile: aus/aus, weil die Korrekturen auf
+  die Standarddaten abgestimmt sind.
+- Geprüft: Umgerechnete Profile haben glatte
+  Laufzeitdifferenzen (höchstens 25–41 Samples), keine Knackser
+  (schlechtestes 10-ms-Fenster über 6 kHz -57 bis -65 dB), Räume und Höhen
+  ohne Fehler.
+- Menü: Datei (öffnen, Mix starten, speichern, beenden), Wiedergabe,
+  HRTF-Profile, Einstellungen (Sprache), Hilfe (Dokumentation, Changelog,
+  Über). Alt öffnet die Menüleiste; Deutsch Alt+D/W/P/E/H, Englisch
+  Alt+F/B/P/S/H.
+- Dokumentation und Changelog auf Deutsch und Englisch im Programm.
+
+3. Wabbeln, Stadion-Hall, Profilbeschreibungen, Prüfung (07.11.2026)
+--------------------------------------------------------------------
+- Meldung: Bei größerer Entfernung klingt es „wabbelig / wie Vibrato“.
+  Ursache: Auf einem großen Kreis bewegt sich die Quelle schnell (10 m
+  Radius bei 10 s pro Umdrehung = 6 m/s); jede der 62 Wandreflexionen bekam
+  ihren eigenen Doppler-Effekt. Gemessen an einem 1-kHz-Ton: 64 Cent
+  Tonhöhenschwankung in der Konzerthalle bei 8 m, 69 Cent in der Kathedrale
+  bei 10 m (ohne Raum: 2 Cent). Jetzt bleiben die Laufzeiten der Reflexionen
+  auf ihrem Mittelwert über eine Umdrehung; Richtung, Pegel und
+  Laufzeitdifferenz zwischen den Ohren wandern weiter mit. Danach: 1–4 Cent,
+  im Extremfall (Höhle, 20 m, 5 s pro Umdrehung) 8 Cent. Keine neuen
+  Knackser; ohne Raum bitgleich wie vorher.
+- Meldung: „Was ist mit Volkspark passiert? Wo ist der Hall?“ Ursache: Im
+  Stadion (190 x 230 m, offenes Dach) kommt die erste Reflexion 4. Ordnung
+  erst nach ~1,2 s an. Bis dahin wurde die Aufnahme ausgeblendet – genau ihr
+  „großes Delay“ – und der Rest nach der Diffusfeldtheorie ~26 dB abgesenkt.
+  Jetzt übernimmt der Nachhall spätestens nach 0,2 s (alle anderen Räume
+  lagen schon darunter), und der Nachhall des Stadions ist mindestens so laut
+  wie die Aufnahme als reines Hall-Preset. Nachhall 1 s nach Ende: 2 m -44 ->
+  -17 dB, 10 m -27 -> -4 dB.
+- HRTF-Profile tragen jetzt eine gemessene Kurzbeschreibung im Menü, z. B.
+  „SADIE II – Person H16 (Kopf groß, vorne/hinten deutlich, Höhe mittel)“:
+  Kopfgröße aus der größten Laufzeitdifferenz zwischen den Ohren,
+  Vorne/Hinten- und Höhenunterschied aus den Spektren. Auch importierte
+  Profile bekommen sie. (SADIE II selbst veröffentlicht keine Angaben zu den
+  Personen.)
+- Fenster: Der Inhalt war höher als das Fenster, der Knopf „Mix speichern“
+  lag außerhalb (für Sehende unsichtbar, für Windows verdeckt). Der Inhalt
+  ist jetzt scrollbar und folgt dem Fokus.
+- Geprüft: alle 26 Presets in zwei Einstellungen (keine ungültigen Werte,
+  Spitzen unter -1 dB), Eingangsdateien WAV 8/16/24 Bit und Gleitkomma,
+  22/44,1/48/96 kHz, Mono, 5.1, MP3, OGG, 50 ms, 1 Sample, Stille, sehr leise,
+  leere und kaputte Dateien (Fehlermeldung); Oberfläche: Mix ohne Datei,
+  Öffnen, Dokumentation, Changelog, Über, Sprachwechsel, kaputter Import,
+  Profilwechsel und -einstellungen, Mix, Abspielen, Vorspulen, Stopp,
+  Speichern als WAV, MP3 und OGG.
+
+4. Bewegungsformen, feste Position, eigene Presets, Profilsuche (07.11.2026)
+----------------------------------------------------------------------------
+- Neue Liste „Bewegung“ (Alt+B): Kreis (wie bisher, bitgleich), feste
+  Position, Pendel (schwingt über vorne von Seite zu Seite), Spirale (kreist
+  und steigt langsam auf und ab), Achterbahn (zwei Hügel pro Runde),
+  Vorbeiflug (gerade vorne vorbei, mit Doppler-Effekt), Kommen und Gehen
+  (von der eingestellten Entfernung bis 0,5 m heran und zurück) und
+  zufälliges Schweben. Für feste Position und Kommen und Gehen gibt es
+  „Richtung der Quelle“ (Alt+Q) in 15-Grad-Schritten mit Uhrzeit-Angabe
+  (rechts = 3 Uhr). Beschriftungen und Listen passen sich der Bewegung an;
+  Listen ohne Wirkung sind gesperrt.
+- Technik: eigene Direktschall-Berechnung für beliebige Bahnen – Richtung,
+  Höhe (überblendet zwischen HRTF-Sätzen alle 3 Grad) und Entfernung (Pegel,
+  beim Vorbeiflug und Kommen und Gehen auch die Laufzeit) ändern sich
+  laufend; in Räumen bleiben Bahnen innerhalb der Wände. Die Reflexionen
+  behalten wie beim Kreis eine feste mittlere Laufzeit: mit über eine
+  Sekunde geglätteten Laufzeiten blieben beim Pendel in der Kathedrale noch
+  85 Cent „Vibrato“, jetzt 4–7 Cent (Spirale, Achterbahn, feste Position
+  1–5 Cent). Der Doppler-Effekt beim Vorbeiflug und beim Kommen und Gehen
+  ist gewollt (bei 6–7 m/s etwa ±30 Cent, wie in echt).
+- Eigene Presets (Menü Einstellungen): „Eigenes Preset speichern“
+  (Strg+Umschalt+S) speichert Bewegung, Richtung, Geschwindigkeit,
+  Entfernung, Höhe, Raum, Mono und HRTF-Profil samt Einstellungen unter
+  einem Namen; laden und löschen über Untermenüs. Sie liegen in
+  settings.json und überstehen Updates.
+- Profilsuche (Menü HRTF-Profile, Strg+F): ein Suchfenster über alle
+  Profile – die vorhandenen und 273 weitere zum Herunterladen aus zwei
+  freien Datenbanken: ARI (Akustikforschungsinstitut Wien, 177 Personen,
+  CC BY-SA 3.0) und HUTUBS (TU Berlin, 96 Personen, CC BY 4.0). Jeder
+  Eintrag nennt Kopfgröße, Vorne/Hinten und Höhe (vorab aus allen Dateien
+  gemessen), danach kann gesucht werden („Kopf groß deutlich“). Ein Profil
+  wird erst beim Auswählen geladen (1,6–3 MB, braucht Internet),
+  umgerechnet und in %APPDATA%\3D Audio Mixer\profiles gespeichert.
+- Kopfhörer-Ausgleich (Menü Einstellungen) für den Sennheiser HD 400S:
+  minimalphasiges Filter aus dem AutoEq-Projekt (Messung crinacle,
+  Ziel Harman over-ear 2018), vor der Lautheitsanpassung eingerechnet.
+  Gemessen an rosa Rauschen: 500 Hz–2 kHz -4 dB, Resonanz bei 5–6,5 kHz
+  -2 dB, 8–12 kHz +2 dB, Lautheit unverändert.
+- Meldung: Vorbeiflug – Doppler-Effekt sehr stark und ein Vibrato, auch
+  wenn die Quelle nicht vorne ist. Ursache: Die Quelle kehrte an den Enden
+  schlagartig um; die Tonhöhe sprang dort bei 5 s pro Vorbeiflug von -40
+  auf +40 Cent, bei jedem Durchgang wieder. Jetzt bremst sie an den Enden
+  sanft, und der Doppler-Effekt ist auf 35 % des physikalischen reduziert:
+  10 s pro Vorbeiflug ±10 Cent, 5 s ±21 Cent, ohne Sprünge.
+- Meldung: Kommen und Gehen klingt wie feste Position. Ursache: Die
+  Entfernung war der weiteste Punkt; bei 1 m bewegte sich die Quelle nur
+  zwischen 0,5 und 1 m. Jetzt kommt sie aus 10 m (in Räumen von der Wand)
+  bis zur eingestellten Entfernung als dichtester Stelle: ohne Raum bei 1 m
+  20 dB Pegelunterschied (vorher 6 dB).
+- Weitere Kopfhörer: Soundcore Liberty 5 (Messung DHRME), EarFun Wave Pro
+  mit ANC aus und an (Messung Regan Cipher), ebenfalls aus AutoEq.
+
+5. Sprachen, eigene Verläufe, Effektstärken, eigene Räume, Einstellungsdatei, Installer (07.12.2026)
+----------------------------------------------------------------------------------------------------
+- Menü Einstellungen aufgeräumt: Sprache (Language) ist ein Untermenü,
+  dazu Kopfhörer-Ausgleich, Effektstärken (Strg+E), Eigene Presets
+  (Untermenü speichern/laden/löschen), Eigene Verläufe bearbeiten
+  (Strg+Umschalt+V), Eigene Räume bearbeiten (Strg+Umschalt+R) und drei
+  Einträge zur Einstellungsdatei.
+- 11 neue Sprachen: Französisch, Spanisch, Italienisch, Polnisch,
+  Tschechisch, Isländisch, Russisch, Ukrainisch, Japanisch, Chinesisch
+  (vereinfacht), Koreanisch. Beim ersten Start gilt die Sprache von Windows;
+  „Automatisch – Systemsprache“ folgt ihr dauerhaft. Alle Texte liegen in
+  rust/app/lang/*.lang (eine Datei je Sprache). Ein automatischer Test
+  prüft, dass jede Sprache alle Texte mit denselben Platzhaltern hat und
+  dass sich die Alt-Buchstaben in keinem Fenster und keinem Menü
+  überschneiden und nie einen Buchstaben der Menüleiste benutzen. Die neuen
+  Übersetzungen sind maschinell erstellt („Über“ sagt das); Dokumentation
+  und Changelog gibt es weiter auf Deutsch und Englisch.
+- Eigener Verlauf (neue Bewegung): Die Quelle folgt beliebig vielen Punkten
+  (bis 32) mit Richtung, Entfernung und Höhe; der Weg zu jedem Punkt ist
+  der kürzeste um den Kopf, im oder gegen den Uhrzeigersinn um den Kopf
+  oder eine gerade Linie durch den Raum. Sechs Beispiele (z. B. „Klassisch:
+  von links über vorne nach rechts“, „Von oben vorne rechts nach unten
+  vorne Mitte“). Dauer: so lang wie die Audiodatei oder 0,5 bis 300
+  Sekunden; danach stehen bleiben, wiederholen (der Sprung zum Start wird
+  kurz ausgeblendet) oder hin und zurück. Ein eigenes Fenster bearbeitet
+  die Verläufe, alle Werte als Listen mit ganzem Text.
+- Effektstärken: Doppler-Effekt aus bis 100 % (Standard 35 %) und
+  Hall-Stärke -12 bis +12 dB. Gemessen an einem 1-kHz-Ton, gerade Linie
+  vorne rechts nach vorne links, 2 s hin und zurück: Doppler 0 % 3,3 Cent
+  (Grundschwankung bei bewegter Quelle), 35 % 4,6 Cent, 100 % 11,1 Cent
+  Spitze-Spitze. Hall-Stärke in der Kathedrale, Nachhall 0,3–1,3 s nach dem
+  Ende: -6 dB → -48,7 dBFS, 0 dB → -42,3, +6 dB → -35,7 (je etwa 6 dB);
+  Plate -6 dB: 5,5 dB leiser.
+- Eigene Räume: Breite, Länge, Höhe, Nachhallzeit, Klang der Wände und
+  Wandoberfläche; Wandreflexionen und Nachhall werden daraus wie bei den
+  eingebauten Räumen berechnet. Gemessene Nachhallzeit (Rauschimpuls):
+  gewünscht 0,5 s → 0,53 s, 2 s → 1,89 s, 4 s → 3,69 s. Ein kleiner Raum
+  (3 × 3 × 2,5 m) mit gewünschten 8 s erreicht 3,5 s – das Fenster sagt
+  dann, wie lange ein Raum dieser Größe höchstens nachhallt.
+- Eigene Presets speichern jetzt auch Verlauf, Dauer, „Nach Ablauf der
+  Zeit“ und Effektstärken. Alte Einstellungsdateien werden ohne Meldung
+  gelesen.
+- Einstellungsdatei: im Editor öffnen, neu laden, Ordner öffnen. Wird die
+  Datei geändert, übernimmt das Programm sie, sobald sein Fenster wieder
+  aktiv ist. Ungültige oder unbekannte Einträge werden einzeln durch
+  Standardwerte ersetzt und genannt, eine kaputte Datei wird gesichert
+  (settings.broken-N.json). Oben in der Datei steht eine Erklärung in der
+  Sprache des Programms; die Dokumentation erklärt jeden Eintrag.
+- Portable Version: Liegt eine settings.json neben dem Programm, stehen
+  Einstellungen und importierte Profile in diesem Ordner.
+- Installer: eine einzige Datei 3d-audio-mixer-installer.exe (84 MB) mit
+  Programm, Lizenzen und den 20 SADIE-II-Profilen, selbst gebaut in Rust
+  mit denselben barrierefreien Steuerelementen wie das Programm. Seiten:
+  Sprache (13, vorgewählt die von Windows), Art (normal installieren oder
+  portabel), Zielordner mit Optionen (Desktop, Startmenü, Profile),
+  Fortschritt, Fertig (jetzt starten). Normal installiert nach
+  %LOCALAPPDATA%\Programs ohne Administratorrechte, mit Startmenü, Eintrag
+  unter Einstellungen > Apps und Deinstallation (fragt, ob die eigenen
+  Einstellungen bleiben sollen). Ordner, die Administratorrechte brauchen,
+  gehen nach Rückfrage über die Windows-Bestätigung. Die Daten werden vor
+  dem Entpacken vollständig geprüft (Prüfsumme), eine beschädigte oder
+  abgebrochen heruntergeladene Datei ändert nichts. Läuft das Programm,
+  wird nichts überschrieben. Auch ohne Fenster nutzbar (--silent).
+- Behoben: Die Vorne/Hinten-Verstärkung „stark“ (1,25) wäre durch die neue
+  Prüfung der Einstellungsdatei auf 1,0 begrenzt worden; jetzt bleibt jeder
+  Wert, den die Menüs anbieten, unverändert (Test).
+- Geprüft: Engine unverändert – 12 Einstellungen (Kreis, Höhe, Kathedrale,
+  gegen den Uhrzeigersinn mit Mono, feste Position, Vorbeiflug, Pendel,
+  Spirale, Schweben, Kommen und Gehen, Achterbahn) bitgleich mit der
+  vorigen Version. Eigene Verläufe ohne Knackser (schlechtestes
+  10-ms-Fenster über 6 kHz -66 bis -70 dB, auch beim Wiederholen in der
+  Kathedrale); links → rechts über vorne: Pegeldifferenz rechts−links
+  -6,1 → +0,1 → +6,2 dB. Oberfläche in allen 13 Sprachen (alle Texte
+  übersetzt, Fenstergröße gleich), Verlauf- und Raumfenster auf Deutsch,
+  Französisch, Isländisch, Russisch und Japanisch. Installer in
+  allen 13 Sprachen auf allen Seiten (Fokus, nichts abgeschnitten),
+  Installation, portable Version, Update, laufendes Programm, beschädigte
+  und abgeschnittene Datei, Deinstallation mit und ohne Einstellungen –
+  alles in einem Testordner, ohne das echte System zu verändern.
+
+6. Hörtest, live einspielen, mehrere Quellen, Stapel, Lautsprecher, Teilen, AutoEq, Updates (08.12.2026)
+--------------------------------------------------------------------------------------------------------
+- Hörtest (Menü HRTF-Profile): 24 kurze Rauschtöne aus sechs Richtungen,
+  berechnet mit vier Profilen (das gewählte, Standard und die beiden, die
+  sich am deutlichsten unterscheiden) in zufälliger Reihenfolge. Du sagst
+  per Uhrzeit, wo du den Ton hörst; das Ergebnis ordnet die Profile nach
+  mittlerer Abweichung und Vorne/Hinten-Verwechslungen. „Ähnliche Profile
+  testen“ lädt die drei ähnlichsten aus ARI/HUTUBS und vergleicht sie in
+  einer zweiten Runde.
+- Verlauf live einspielen (Menü Wiedergabe): Die Datei läuft, du bewegst
+  die Quelle mit Pfeiltasten, Ziffern, Pos1/Ende, Bild auf/ab oder einem
+  Xbox-kompatiblen Gamepad; die Steuerfläche sagt die Position an. Der Weg
+  wird mit seinen Zeiten als eigener Verlauf gespeichert (Dauer „Wie
+  aufgenommen“) und kann umbenannt und gelöscht werden.
+- Mehrere Quellen in einem Mix (Menü Datei): weitere Dateien mit eigener
+  Bewegung, Lautstärke (−30 bis +12 dB) und Beginn (bis 10 Minuten).
+- Stapelverarbeitung (Menü Datei): viele Dateien mit den Einstellungen
+  des Hauptfensters, neben die Originale oder in einen Ordner, nie
+  überschreibend, jederzeit abbrechbar (im Test nach 1 Sekunde).
+- Lautsprecher-Ausgabe: 5.1, 7.1, 7.1.4 und Ambisonics 1. und 3. Ordnung
+  (AmbiX) als 24-Bit-WAV. Bewegung, Raum und Lautheit wie beim
+  Kopfhörer-Mix; statt der HRTF verteilt VBAP auf die Lautsprecher bzw.
+  kodieren Kugelflächenfunktionen. Gemessen: 30 Grad landet nur rechts
+  vorne, 90 Grad zwischen rechts vorne (−8 dB) und rechts hinten, 180 Grad
+  hinten links und rechts gleich, 45 Grad oben rechts vorne nur im
+  Deckenlautsprecher; Ambisonics-Vorzeichen stimmen (rechts = Y negativ,
+  45 Grad oben: Z = X = 0,71). Lautheit −11,3 dB gegenüber −11,5 dB beim
+  Kopfhörer-Mix.
+- Teilen: eigene Verläufe, Räume und Presets als .m3dshare exportieren
+  und importieren; nichts wird überschrieben, gleiche Namen bekommen eine
+  Nummer und mitgebrachte Presets folgen den umbenannten Einträgen.
+- Kopfhörer-Ausgleich aus AutoEq: Datei importieren oder in rund 8800
+  Messungen suchen und herunterladen; eigene Kopfhörer stehen im Menü und
+  lassen sich löschen.
+- Updates (Menü Hilfe): „Nach Updates suchen“ und auf Wunsch beim Start.
+  Download wird per SHA-256 geprüft, danach startet der Installer mit
+  Sprache, Art und Ordner vorausgewählt. Nur https; ohne eingetragene
+  Adresse sagt das Programm das.
+- Installer: kann digital signiert werden (build.ps1 mit Zertifikat); die
+  eigene Prüfung des Installers funktioniert mit Signatur, eine veränderte
+  Datei wird weiter abgelehnt. --lang, --mode und --dir wählen im
+  Assistenten vor.
+- Behoben (beim Testen gefunden): AutoEq-Einträge mit Klammern im Namen
+  (z. B. „Sennheiser HD600 (2020)“) wurden falsch gelesen.
+- Geprüft: Kopfhörer-Mix einer Quelle bitgleich mit der Vorversion (12
+  Einstellungen). Alle neuen Fenster über die Bedienungshilfen-Schnittstelle
+  (alle Elemente benannt, Fokus und Ansagen), Speichern in allen 8
+  Formaten (Kanalzahlen), Stapel, Live-Einspielen, kompletter Hörtest,
+  Teilen, AutoEq, Update-Prüfung mit lokalem Testserver (richtige und
+  falsche Prüfsumme), Installer-Regressionstest (19 von 19). Nicht mit
+  echter Hardware geprüft: Gamepad.
+
+7. Mitte, Szenen, Kopfbewegung, Lautsprecher vorhören, Live mit Raum, Höhen-Hörtest (08.12.2026)
+------------------------------------------------------------------------------------------------
+- Behoben: Die feste Position bewegte sich über oder unter den Ohren
+  leicht. Ursache: kleine Kopfbewegungen (±6 Grad alle 2,6 Sekunden), die
+  bei kreisenden Quellen die Höhe deutlicher machen, liefen auch bei fester
+  Position, eigenen Verläufen und „Kommen und Gehen“ mit. Jetzt nur noch bei
+  Kreis, Pendel, Spirale, Achterbahn, Vorbeiflug und Schweben. Gemessen mit
+  Rauschen (30 Grad, 0,5 m über den Ohren, 100-ms-Fenster): Die
+  Laufzeitdifferenz schwankt nur noch um 3 statt 78 Mikrosekunden, die
+  Pegeldifferenz um 1,1 statt 2,3 dB (der Rest ist das Rauschen selbst).
+- Neu: Richtung „Mitte (wie Mono, im Kopf)“ bei fester Position und als
+  Punkt in eigenen Verläufen (Fenster „Eigene Verläufe“ und Taste M beim
+  Live-Einspielen). Der Klang ist auf beiden Ohren gleich – gemessen:
+  linker und rechter Kanal bitgleich. Er setzt mit der Laufzeit und dem
+  Pegel einer Quelle vorne ein, sodass der Weg von vorne in die Mitte
+  weder springt noch knackt; Verläufe blenden innerhalb von 30 cm um den
+  Kopf weich in die Mitte über.
+- Behoben: Live-Einspielen mit der Tastatur. Die Leertaste startete die
+  Aufnahme und beendete sie sofort wieder („0 Sekunden“), die Pfeiltasten
+  bewegten den Fokus statt der Quelle. Ursache: Jeder Tastendruck wurde
+  vom Fenster und zusätzlich von der Steuerfläche verarbeitet und danach
+  noch an die Fensternavigation weitergegeben. Jetzt verbraucht eine
+  verarbeitete Taste den Tastendruck. Außerdem schlich der aufgenommene
+  Weg zwischen zwei Tastendrücken langsam zur neuen Position, statt dort
+  zu stehen; jetzt wird die Position bis zum Tastendruck gehalten und
+  gleitet dann in 0,1 Sekunden weiter, wie beim Hören.
+- Menüs aufgeräumt: Trennlinien nach Aufgaben, Quellen, Teilen und
+  Einstellungsdatei als Untermenüs, der Hörtest abgesetzt. Alle
+  Menü-Nummern sind gleich geblieben.
+- Szenen (Menü Datei): Quellen mit Bewegung, Lautstärke und Beginn, dazu
+  Raum, Profil, Effektstärken und die benutzten eigenen Verläufe und Räume
+  als .m3dscene speichern und wieder öffnen; Dateien im Szenenordner
+  werden relativ gespeichert, der Ordner kann also verschoben werden.
+- Live-Einspielen mit Raumklang: Wandreflexionen und Nachhall des
+  gewählten Raums schon beim Einspielen, ohne Verzögerung. Gemessen:
+  gleicher Raumklang wie im fertigen Mix (Wohnzimmer und Kathedrale, Pegel
+  auf 0,1 dB gleich); 3 Sekunden Audio werden in rund 0,1 Sekunden
+  berechnet.
+- Mit Kopfbewegung anhören (Menü Wiedergabe): Der Mix wird als Ambisonics
+  3. Ordnung über Kopfhörer abgespielt und bleibt im Raum stehen, wenn du
+  den Kopf drehst – mit OpenTrack als Head-Tracker (UDP, nur 127.0.0.1)
+  oder mit den Pfeiltasten. Decoder: 240 virtuelle Richtungen, unterhalb
+  von etwa 1,6 kHz phasengenau, oberhalb von etwa 2,2 kHz betragsgenau
+  (MagLS), mit Diffusfeld-Entzerrung. Gemessen gegen den normalen Mix: tiefe Frequenzen
+  auf 2 bis 4 dB, Laufzeitdifferenz auf 50 Mikrosekunden gleich, in den
+  Höhen 5 bis 8 dB Abweichung, Richtungen unter den Ohren etwas zu breit.
+- Lautsprecher-Mischung über Kopfhörer vorhören (Menü Wiedergabe): spielt
+  den 5.1-/7.1-/7.1.4- oder Ambisonics-Mix über virtuelle Lautsprecher;
+  „Mix speichern“ speichert ihn dann ohne neue Berechnung. Gemessen: eine
+  Quelle genau an einem Lautsprecher (vorne, links) klingt wie im normalen
+  Kopfhörer-Mix.
+- Hörtest: neue Testart „Höhe“ (oben, Ohrhöhe, unten) und eigene
+  Audiodatei als Testklang (die lauteste Stelle von 1,5 Sekunden).
+- Kommandozeile: --angle centre, --virtual (Lautsprecher-Mix über
+  virtuelle Lautsprecher), live (Live-Renderer mit Raum), hoa-check
+  (Decoder-Messung).
+- Geprüft: 14 von 17 Vergleichs-Mixen (Kopfhörer und Lautsprecher)
+  bitgleich mit Version 1.2.0; die drei anderen – feste Position bzw.
+  eigener Verlauf mit Höhe – weichen gewollt ab (siehe oben). Oberflächentest mit 40
+  Prüfungen (Menüs, Mitte, Szene speichern, verschieben und öffnen,
+  Vorhören und Speichern als 12 Kanäle, Head-Tracking mit Testdaten,
+  Live-Einspielen mit Raum und Mitte, Höhen-Hörtest mit eigener Datei),
+  alle Sprachdateien und Tastenkürzel. Nicht mit echter Hardware geprüft:
+  Head-Tracker (nur mit Testpaketen) und Tastendrücke auf der
+  Steuerfläche (die Tests schicken keine globalen Tastendrücke).
+
+8. Mitte über oder unter dem Kopf (08.12.2026)
+----------------------------------------------
+- Neu: „Mitte“ mit einer Höhe – die Quelle ist dann genau über oder unter
+  deinem Kopf, z. B. „Mitte“ und „2 Meter über den Ohren“ (Wunsch). Bei
+  fester Position bleibt die Höhe jetzt einstellbar (nur die Entfernung
+  ist ausgegraut), in eigenen Verläufen ebenso für Mitte-Punkte, und beim
+  Live-Einspielen ändert Bild hoch/runter in der Mitte die Höhe.
+- Klang: Beide Ohren hören weiter genau das Gleiche (gemessen: linker und
+  rechter Kanal bitgleich) – genau über dem Kopf ist es auch in
+  Wirklichkeit so. Was „oben“ hörbar macht, ist die Färbung durch die
+  Ohrmuscheln: Sie wird aus deinem HRTF-Profil berechnet (seine steilsten
+  Richtungen vorne und hinten, beide Ohren, verglichen mit vorne auf
+  Ohrhöhe). Gemessen mit vier Profilen: oben mehr Klang um 6 bis 8 kHz
+  (+2 bis +9 dB), weniger um 2 bis 5 kHz und über 10 kHz – das entspricht
+  den bekannten Richtungsbändern für „oben“. Die Raumreflexionen kommen
+  von der echten Position über dir. Lautstärke wie in dieser Entfernung
+  (2 Meter: −6 dB, 4 Meter: −12 dB, bis 1 Meter wie 1 Meter).
+- Übergänge: Ab 30 cm Höhe wirkt die Färbung voll, darunter blendet sie
+  weich in die Kopfmitte über; ein Verlauf von vorne genau über den Kopf
+  und nach hinten hat keine Pegelsprünge (größter Schritt 0,14 dB je
+  10 ms).
+- Auch für Lautsprecher: 7.1.4 und Ambisonics geben die Mitte über dem Kopf
+  aus den Deckenlautsprechern bzw. von oben wieder; 5.1 und 7.1 ohne
+  Deckenlautsprecher behalten die Mitte.
+- Kommandozeile: --angle centre --height 2, in --path ein Mitte-Punkt mit
+  Höhe, z. B. „c:1:2“.
+- Geprüft: Alle 24 Vergleichs-Mixe ohne Höhe in der Mitte (auch Mitte auf
+  Ohrhöhe, Mitte-Verläufe, 7.1.4, Ambisonics) sind bitgleich mit Version
+  1.3.0.
+
+9. Equalizer und automatische Klangoptimierung (22.12.2026)
+-----------------------------------------------------------
+- Neu: Menü Einstellungen, „Klang (Equalizer, Klangoptimierung)“ (Strg+K,
+  Wunsch). Beides ist ausgeschaltet, bis du es dort einschaltest, und
+  wirkt auf den fertigen Mix vor der Lautheitsanpassung – die Lautstärke
+  bleibt gleich.
+- Equalizer: zehn Bänder von 31 Hz bis 16 kHz, je ±12 dB in 1-dB-Schritten,
+  19 fertige Presets (Linear, Bass, Höhen, Stimme, Loudness, Pop, Rock,
+  Jazz, Klassik, Elektronisch, Hip-Hop, Akustisch, Warm, Hell, Hörbuch und
+  Podcast, Kino, Räumliche Details) und eigene Presets. Gemessen: Die
+  eingestellten Werte werden getroffen (über eine Oktave gemittelt auf
+  etwa 1 dB genau).
+- Automatische Klangoptimierung, angepasst an die Audiodatei und an den
+  simulierten Raum (ohne Mikrofon), mit sechs Presets (Dezent,
+  Ausgewogen, Kräftig, Sprache und Hörbuch, Klarer Raum, Leise hören),
+  eigenen Presets und frei einstellbaren Stärken:
+  - Audiodatei ausgleichen (Musik oder Sprache): Gemessen an einer
+    dumpfen, dröhnenden Testdatei: Bass um 125 Hz 6 dB leiser, Höhen um
+    4 bis 8 kHz rund 7 dB lauter.
+  - Hall-Klang an den Raum anpassen: nimmt dröhnenden Hall im Bass zurück
+    (Kathedrale: 31 bis 125 Hz um 3 bis 5 dB), nur im Hall, die
+    Richtungen bleiben.
+  - Klarheit: Hall bis zu 8 dB leiser, solange die Quelle spielt
+    (Kathedrale: 4,6 dB), in den Pausen kommt er zurück.
+  - Lautstärke angleichen: Testdatei mit leiser Passage, Lautheitsumfang
+    von 15,1 auf 8,3 LU.
+  - Klangfarbe von sehr warm bis sehr hell (±1,2 dB pro Oktave, gemessen
+    genau so).
+- Ein Bericht im Fenster sagt, was beim letzten Mix geändert wurde; die
+  Zeile unter den Listen nennt das Aktive. Szenen merken sich beides.
+- Kommandozeile: --eq "g31,…,g16k" und --auto
+  "datei,raum,klarheit,lautstärke[,klangfarbe[,speech]]".
+- Geprüft: Mit ausgeschaltetem Equalizer und ausgeschalteter
+  Klangoptimierung sind alle 26 Vergleichs-Mixe bitgleich mit Version
+  1.4.0.
+- Behoben: Nach einem Update von Visual Studio ließ sich das Programm
+  nicht mehr bauen (veralteter Linker-Pfad im wxWidgets-Zwischenspeicher).
+
+10. Quelle in Echtzeit bewegen: der Kontrollbereich (22.12.2026)
+----------------------------------------------------------------
+- Neu: Menü Wiedergabe, „Quelle in Echtzeit bewegen (Kontrollbereich)“
+  (Strg+L, Wunsch). Du bewegst die Quelle, während die Datei läuft, nach
+  links, rechts, vorne, hinten, oben und unten – im Raum des Hauptfensters,
+  mit deinem HRTF-Profil, auf Wunsch durch deinen Kopf hindurch.
+- Der Kontrollbereich nimmt fast alle Tasten an, solange er den Fokus hat
+  (nach dem Vorbild des Spielbereichs in MIDI Studio); Tab verlässt ihn.
+  Pfeiltasten und Bild hoch/runter bewegen die Quelle: kurz drücken = 0,25
+  Meter, halten = gleichmäßig weiter (0,5 bis 4 Meter pro Sekunde
+  einstellbar), mit Umschalt oder Strg fein. Leertaste spielt und hält an,
+  Rücktaste springt zum Anfang, M in die Mitte, Pos1 zum Startplatz,
+  Eingabe sagt Position und Zeit. Wände, Decke und Boden halten die Quelle
+  auf und werden angesagt.
+- Der Bildschirmleser sagt nach jeder Bewegung die neue Position. Geprüft
+  so, wie NVDA sie empfängt: Der Kontrollbereich meldet sie als
+  Wertänderung des fokussierten Elements, auch zweimal dieselbe Ansage
+  kommt an.
+- Klang während der Bewegung: Die Position gleitet, ohne Knacken und ohne
+  Tonhöhen-Wackeln. Durch die Mitte wird der Klang weich in den Kopf und
+  wieder hinaus geblendet; ein Begrenzer fängt Spitzen ganz nah am Ohr ab.
+  Gemessen mit einem Sinuston, der von 2 Meter links durch den Kopf nach 2
+  Meter rechts wandert: höchstens 0,89 (−1 dB), kein Sprung zwischen zwei
+  Abtastwerten über 0,04, und links/rechts kommen richtig an.
+- Raumklang des gewählten Raums (wird beim Öffnen berechnet) und
+  Head-Tracker wirken auch hier.
+- Die Bewegung wird während der Wiedergabe aufgenommen. „Exportieren“
+  berechnet daraus die ganze Datei mit Raum, Klang und Format des
+  Hauptfensters; „Als eigenen Verlauf speichern“ übernimmt sie als
+  eingespielten Verlauf ins Hauptfenster.
+- Einstellungsdatei: neuer Schlüssel control_speed (Tempo beim Halten).
+- Behoben: Im Fenster „Verlauf live einspielen“ fehlte im Namen des
+  Raum-Kontrollkästchens das „&“ von Raumnamen wie „Wohnzimmer (Warm &
+  Gedämpft)“ (es wurde als Tastenkürzel-Zeichen verschluckt).
+- Geprüft: Alle 26 Vergleichs-Mixe und fünf Mixe des Live-Renderers sind
+  bitgleich mit Version 1.4.0 bzw. 1.5.0 – am bisherigen Klang hat sich
+  nichts geändert.
+
+11. Kopfverfolgung mit der Webcam, ohne OpenTrack (22.12.2026)
+--------------------------------------------------------------
+- Neu (Wunsch): Im Fenster „Mit Kopfbewegung anhören“ (Menü Wiedergabe)
+  gibt es „Kopf mit der Webcam verfolgen“ und die Auswahl der Kamera. Das
+  Programm erkennt dein Gesicht im Kamerabild und folgt dem Drehen, Nicken
+  und Neigen deines Kopfes – kein Zusatzprogramm nötig. Live-Einspielen
+  und Kontrollbereich folgen der Webcam ebenfalls.
+- Die Schaltfläche „Kopf“ sagt an, ob die Webcam startet, ein Gesicht sieht
+  oder keins findet; kurzes Wegdrehen wird nicht jedes Mal angesagt.
+- Datenschutz: Das Kamerabild wird nur im Arbeitsspeicher ausgewertet,
+  nichts gespeichert oder gesendet. Die Webcam wird nie von selbst
+  eingeschaltet; gemerkt wird nur der Name der gewählten Kamera
+  (Einstellungsdatei: webcam_camera).
+- Technik: die beiden Modelle des „neuralnet“-Trackers von OpenTrack, im
+  Programm ausgeführt (tract), Bilder über Windows Media Foundation, dazu
+  wie in OpenTrack die Korrektur für ein Gesicht am Bildrand und ein Filter,
+  der das Zittern bei ruhigem Kopf unterdrückt. Anders als OpenTrack merkt
+  das Programm, wenn kein Gesicht mehr im Bild ist (aus der Unsicherheit,
+  die das Modell selbst angibt: bei Gesichtern höchstens 9 Grad, bei einem
+  leeren Bild mindestens 39 Grad), und sucht dann neu. Rechenzeit auf
+  diesem Computer etwa 20 Millisekunden pro Kamerabild.
+- Lizenz: Die Modelle sind mit Daten nur für nicht-kommerzielle Nutzung
+  trainiert; der Lizenztext liegt als webcam-models-LICENSE.txt bei.
+- Geprüft, ohne die echte Kamera einzuschalten: mit 16 Gesichtsfotos aus
+  dem Testsatz der Modelle (Richtung im Mittel 8 Grad neben der Vorgabe,
+  Drehrichtungen links/rechts, oben, Neigen und Spiegeln stimmen) und mit
+  einem daraus erzeugten Video, das wie ein Kamerabild durch Windows
+  gelesen wird (gleiche Winkel wie bei den Fotos).
+- Behoben: In den Fenstern „Mit Kopfbewegung anhören“ und „Verlauf live
+  einspielen“ sprang Alt+B (Bedienung) nicht in den Hilfetext, sondern auf
+  die Schaltfläche danach.
+- Die Mixe selbst sind unverändert (alle Vergleichs-Mixe bitgleich).
+
+12. Gamepad im Kontrollbereich (22.12.2026)
+-------------------------------------------
+- Neu (Wunsch): Im Kontrollbereich (Strg+L) steuert jetzt auch ein Gamepad
+  (Xbox oder kompatibel) die Quelle, solange das Fenster aktiv ist.
+- Linker Stick: stufenlos nach links, rechts, vorne und hinten – je weiter
+  gedrückt, desto schneller (bis zum eingestellten Tempo; um die Mitte
+  herum ein kleiner Ruhebereich, damit ein locker gehaltener Stick nichts
+  bewegt). Rechter Stick hoch/runter: nach oben/unten.
+- Steuerkreuz wie die Pfeiltasten, RB/LB wie Bild hoch/runter (kurz
+  drücken ein Schritt, halten weiter), ein Trigger gedrückt = fein.
+- A abspielen/anhalten (wie beim Live-Einspielen), B zurück zum Startplatz,
+  X in die Mitte, Y Position und Zeit, Ansicht-Taste (Back) zum Anfang der
+  Datei.
+- „Gamepad verbunden“ / „Gamepad getrennt“ wird angesagt. Benutzt du das
+  Gamepad, springt der Fokus in den Kontrollbereich, damit die Ansagen
+  kommen. Läuft ein anderes Programm im Vordergrund, reagiert das Fenster
+  nicht auf das Gamepad.
+- Geprüft mit einem simulierten Gamepad (ohne echtes Gerät): Sticks,
+  Steuerkreuz, Schultertasten, Trigger, alle Knöpfe, Ansagen, Fokus und
+  An-/Abstecken. Die Mixe sind unverändert (alle Vergleichs-Mixe
+  bitgleich).
+
+13. Kein Zischen mehr, wenn die Mitte auf und ab geht (22.12.2026)
+------------------------------------------------------------------
+- Fehler (Rückmeldung): Stand die Quelle in der Mitte (M) und ging mit
+  Bild hoch/runter über oder unter den Kopf, entstanden im Song seltsame
+  „Frequenz-Zischgeräusche“.
+- Ursache (gemessen): Auf dem Weg aus der Mitte des Kopfes nach oben oder
+  unten (die ersten 30 cm) wurde die ungefärbte Mitte in die voll gefärbte
+  „über/unter dem Kopf“ übergeblendet. Wo der Höhenfilter die Phase dreht,
+  löschten sich die beiden teilweise aus: unter dem Kopf eine Kerbe von
+  bis zu 10 dB, die um 6 kHz wanderte – genau im Bereich von Becken und
+  S-Lauten. Bei manchen SADIE-Profilen über dem Kopf ähnlich (bis 10,6 dB
+  um 10 kHz).
+- Behoben: Statt zu überblenden wächst jetzt die Färbung selbst stufenlos
+  (acht vorberechnete Zwischenstufen, dazwischen gemischt, wie bei den
+  HRTF-Richtungen). Die größte Abweichung von der gewollten Färbung liegt
+  über alle 21 Profile jetzt bei 0,11 dB statt 10,6 dB.
+- Gilt für den Kontrollbereich, das Live-Einspielen und fertige Mixe mit
+  Pfaden durch die Mitte (auch den Export aus dem Kontrollbereich).
+- Unverändert: die Mitte auf Ohrhöhe und ganz über/unter dem Kopf (ab
+  30 cm). 25 der 26 Vergleichs-Mixe sind bitgleich; beim Pfad durch die
+  Mitte in 1,5 m Höhe weichen 32 Samples um höchstens -153 dB ab (ein
+  Block genau am Rand der Mitte, nicht hörbar).
+
+14. Lautsprecher-Emulation, kein Echo mehr beim Anhören mit Kopfbewegung, Tab im Kontrollbereich (22.12.2026)
+-------------------------------------------------------------------------------------------------------------
+- Neu: Lautsprecher-Emulation (Menü Einstellungen, Strg+B). Der Mix
+  klingt wie über ein Gerät abgespielt: kleiner und Mini-Bluetooth-
+  Lautsprecher, Smartphone, Laptop, Fernseher, Küchenradio, Telefon oder
+  Studiomonitor – oder eigene Werte (tiefster und höchster Ton, Bass-
+  Anhebung, Klangcharakter, Gehäuse, Lautstärke mit Begrenzer und
+  Verzerrung, Kanäle, Abstrahlung). Eigene Geräte lassen sich speichern.
+  Die Emulation wirkt auf den Direktschall und auf das, was das Gerät in
+  den Raum abstrahlt; Szenen speichern sie mit. Ausgeschaltet (Standard)
+  bleibt der Klang bitgleich: 26 von 26 Vergleichs-Mixen gleich wie 1.8.1.
+- Fehler (Rückmeldung): Beim Anhören mit Kopfbewegung (Webcam) klang die
+  Musik doppelt, wie mit einem Echo – auch bei verdeckter Kamera.
+  Ursache (gemessen): Der Ambisonics-Decoder dieser Wiedergabe hatte einen
+  Teil seiner Antwort 80 ms hinter dem Schall, nur 1,6 dB leiser. Behoben:
+  Dieser Teil liegt jetzt dort, wo er hingehört (10,7 ms mehr Verzögerung,
+  nicht hörbar). Betrifft auch die Lautsprecher-Vorschau mit Ambisonics.
+- Webcam: Ein stillgehaltener Kopf zittert nicht mehr. Winkeländerungen
+  unter 2° werden festgehalten, die Kopfdrehung wird im Kontrollbereich und
+  beim Live-Einspielen geglättet, und der Raum wechselt seine Richtung erst
+  5° nach der Grenze. Vorher sprang der Pegel eines Tons an solchen Grenzen
+  um bis zu 12 dB, jetzt um 0,3 dB.
+- Fehler (Rückmeldung): Tab verließ den Kontrollbereich nicht – mit NVDA
+  eine Tastaturfalle. Behoben: Tab und Umschalt+Tab gehen weiter zum
+  nächsten bzw. vorigen Element, Escape schließt das Fenster.
+
+15. Nicht mehr in den Körper, echte Messung von oben, Kopfverfolgung im Kontrollbereich, Gamepad im Hauptfenster, Profilsuche mit Filtern (24.12.2026)
+------------------------------------------------------------------------------------------------------------------------------------------------------
+- Neu (Wunsch): Keine Quelle geht mehr in den Körper. Unter den Ohren
+  bleibt jede Quelle mindestens 30 cm neben der senkrechten Achse durch
+  den Kopf: im Kontrollbereich (Pfeile, Bild ab, Gamepad; angesagt wird
+  „Körper erreicht – unter den Kopf geht es nicht“), beim Live-Einspielen,
+  in der Höhenliste bei „Mitte“ (nur noch ab Ohrhöhe), im Fenster „Eigene
+  Verläufe“ und in der Berechnung selbst. Gespeicherte eigene Verläufe,
+  geteilte Dateien (.m3dshare) und Szenen mit Punkten im Körper werden
+  beim Laden herausgeschoben; das Programm sagt, welche es waren.
+- Fehler (Rückmeldung): „Im Kopf klingt nicht wie Mono.“ Ursache
+  (gemessen): Ohne Raum war die Mitte exakt Mono. Im Raum (Club) legten
+  sich aber die frühen Reflexionen phasenstarr auf das Mono-Signal – eine
+  Kammfilter-Kerbe von 4 dB um 250 Hz –, und im Kontrollbereich nahm die
+  Mitte den Raum der letzten Richtung außerhalb des Kopfes mit
+  (Reflexionen schräg von einer Seite). Behoben: Die frühen Reflexionen
+  der Mitte laufen durch drei Allpässe (gleiche Energie, über wenige
+  Millisekunden verteilt), der Nachhall bleibt. Kontrollbereich und
+  Live-Einspielen haben einen eigenen, symmetrischen Raum für die Mitte
+  (13. Richtung); links und rechts sind in den ersten 40 ms gleich laut
+  (unter 1 dB). Gemessen im Club mit dem Standard-Profil: tiefste Senke
+  vorher -18,8 dB, jetzt -11,5 dB, live vorher -11,0 dB, jetzt -5,9 dB.
+  Mit SADIE II H3 etwa -4,8 dB – so viel wie bei einer gewöhnlichen
+  Quelle 1 m vor dir im Club (-4,5 bis -9,6 dB).
+- Fehler (Rückmeldung): „Über dem Kopf klingt nicht wie in echt.“ Ursache
+  (gemessen): Die Färbung war nur der Unterschied zwischen dem höchsten
+  Ring (+45 Grad) und vorne, gelegt auf das flache Mono und für beide
+  Ohren gleich – bis zu 14 dB neben der echten Messung von oben (SADIE II
+  H3: +14,4 dB bei 1 kHz, -9,7 dB bei 12,5 kHz; HUTUBS 86: bis 12,8 dB).
+  Behoben: Ein Profil kann jetzt die echte Messung von genau oben
+  mitspeichern, und die Mitte über dem Kopf bekommt sie für jedes Ohr
+  einzeln (ohne Laufzeitunterschied). Abweichung jetzt höchstens 1 dB (H3
+  0,3 dB, HUTUBS 86 1,0 dB). Die 20 SADIE-II-Profile wurden dafür neu
+  umgewandelt (sonst byte-identisch); ARI- und HUTUBS-Profile bringen die
+  Messung beim Herunterladen mit, ältere Downloads lassen sich in der
+  Profilsuche nachladen. Profile ohne Messung von oben (Standard) nehmen
+  ihren höchsten Ring auf dieselbe Weise.
+- Neu: Gruppe „Weitere Funktionen“ am Ende des Hauptfensters:
+  Lautsprecher-Emulation (der Knopf nennt das gewählte Gerät), Klang,
+  Kontrollbereich und Mit Kopfbewegung anhören, neu mit Strg+T. Der
+  Menüeintrag der Lautsprecher-Emulation nennt jetzt Bluetooth-Box und
+  Smartphone, damit man sie findet.
+- Neu (Wunsch): Kopfverfolgung im Kontrollbereich: Kontrollkästchen
+  „Kopfverfolgung (Kamera) – Strg+T“, Auswahl der Kamera und „Kopf
+  geradeaus setzen“. Strg+T wirkt auch im Kontrollbereich selbst. Eine
+  dort eingeschaltete Kamera geht beim Schließen des Fensters wieder aus.
+  Die Hilfe des Kontrollbereichs nennt jetzt auch Strg+T, Tab,
+  Umschalt+Tab und Escape.
+- Neu (Wunsch): Gamepad im Hauptfenster: A abspielen/anhalten, B Stopp,
+  Steuerkreuz links/rechts oder Schultertasten 10 Sekunden zurück/vor,
+  Y Position, Start öffnet den Kontrollbereich. Angesagt wird über den
+  Knopf „Abspielen“. Menü Hilfe, „Gamepad-Belegung“ zeigt alle Tasten für
+  Hauptfenster und Kontrollbereich (in allen 13 Sprachen).
+- Neu: ein 9. Gerät in der Lautsprecher-Emulation: große
+  Stereo-Bluetooth-Box (klingt ähnlich wie eine Soundcore Motion Boom).
+  Gemessen mit rosa Rauschen gegenüber 1 kHz: 62 und 125 Hz +8,6 dB,
+  31 Hz -11,4 dB, Stereo – die kleine Box (ähnlich JBL Flip) ist mono und
+  reicht weniger tief.
+- Neu (Wunsch): Profilsuche (Strg+F) mit fünf Filtern – Kopfgröße,
+  Höhenwahrnehmung, Datenbank, Kunstkopf oder Mensch, Messung von oben –,
+  jeder Eintrag mit der Zahl seiner Treffer. Die Textsuche verzeiht
+  Tippfehler („Kemar“, „Persn 86“) und sagt kurz nach dem Tippen, wie
+  viele Profile passen. HUTUBS 1 und 96 heißen jetzt „FABIAN“ (aus den
+  Daten gemessen: beides ist der Kunstkopf FABIAN).
+- Geprüft: Unit-Tests (App 39, Engine 31) grün. GUI-Tests, stumm:
+  Kopfverfolgung im Kontrollbereich 25/25 (mit Testvideo statt Kamera),
+  Gamepad im Hauptfenster 14/14 (simuliertes Gamepad), Profilsuche 18/18,
+  NVDA-Ansage der Trefferzahl genau einmal, dazu die bisherigen GUI-Tests.
+  Vergleichs-Mixe gegen 1.8.1: 19 bitgleich; anders, wie gewollt: Mitte
+  mit Raum (4), Mitte über dem Kopf (2) und die Achterbahn im Auto – die
+  engen Wände drückten sie unter den Ohren dicht an die Achse durch den
+  Kopf, also in den Körper; mit abgeschalteter Sperre ist dieser Mix
+  bitgleich.
+
+16. Eigene Frequenzgänge für die Lautsprecher-Emulation (24.12.2026)
+--------------------------------------------------------------------
+- Neu (Wunsch): In der Lautsprecher-Emulation (Strg+B) lädt „Eigenen
+  Frequenzgang laden …“ (Alt+F) eine Textdatei als eigenes Gerät: je Zeile
+  eine Frequenz in Hz und ein Pegel in dB, getrennt durch Leerzeichen,
+  Tabulator, Komma oder Semikolon, auch mit Dezimalkomma. Das Programm
+  liest Exporte aus REW, FRD-Dateien, CSV-Tabellen (auch aus Excel und als
+  UTF-16), AutoEq-Messungen und AutoEq- bzw. Equalizer-APO-Dateien
+  (GraphicEQ, ParametricEQ). Nichts wird heruntergeladen; du wählst die
+  Datei selbst.
+- Vor dem Speichern sagt ein Fenster, was gelesen wurde (Einträge,
+  übersprungene Zeilen, Bereich, tiefster Ton, stärkste Anhebung und
+  Absenkung), und fragt nach Name, Kanälen (Standard Mono) und Abstrahlung
+  in den Raum (Standard nach vorne). Eine Datei, die kein Frequenzgang ist,
+  ergibt eine klare Meldung: keine Textdatei, kein Zahlenpaar (mit der
+  ersten unlesbaren Zeile), weniger als 3 Frequenzen, weniger als eine
+  Oktave oder größer als 20 MB.
+- Bei einem Gerät mit geladener Kurve ersetzt die Kurve tiefsten und
+  höchsten Ton, Bass-Anhebung, Klangfarbe und Gehäuse. Diese Listen
+  verschwinden; das Feld „Geladene Kurve“ beschreibt sie. „Wie laut das
+  Gerät spielt“ (Standard: leise, also genau die Kurve), Kanäle und
+  Abstrahlung bleiben einstellbar. settings.json und Szenen speichern die
+  Kurve mit (Eintrag "response").
+- Gemessen mit weißem Rauschen (Ausgabe gegen dieselbe Berechnung ohne
+  Emulation): Ein REW-Export in 1/48 Oktave (Box mit Bass-Anhebung bei
+  80 Hz und Senke bei 2,5 kHz) weicht zwischen 30 Hz und 16 kHz höchstens
+  0,16 dB von der Kurve ab. Eine deutsche Tabelle mit nur 25 Terzpunkten
+  (Semikolon, Dezimalkomma, Windows-1252) weicht höchstens 0,49 dB ab; das
+  ist die Interpolation zwischen den Terzpunkten.
+- Ohne geladene Kurve bleibt der Klang wie in 1.10.0: 14 Vergleichs-Mixe
+  mit allen neun Geräten und 26 weitere Vergleichs-Mixe sind bitgleich.
+- Geprüft: Engine-Tests 38/38 (7 neue: REW-Export, deutsche und
+  AutoEq-Tabellen, GraphicEQ und ParametricEQ, UTF-16, Ablehnungen, die
+  Kurve im Klang), Programm-Tests 40/40 (Texte in allen 13 Sprachen,
+  Alt-Buchstaben, Einstellungsdatei), Fenster-Test des neuen Dialogs mit
+  NVDA-Namen und -Beschreibungen, Fehlermeldungen, Ersetzen, Abbrechen,
+  Löschen und einer Berechnung mit geladener Kurve, Setup im Testmodus.
+
+17. Kein Flanger mehr bei Bewegung, Klangfarbe angleichen, Positionsregler (24.12.2026)
+---------------------------------------------------------------------------------------
+- Behoben (Meldung: „wie so ein ganz, ganz, ganz mini leichter Flanger“,
+  während sich der Klang bewegt, bei Musik mit etwas Rauschen): Die Filter
+  der einzelnen Richtungen waren nur auf ganze Samples genau
+  zurechtgeschnitten. Zwei benachbarte Richtungen lagen dadurch bis zu
+  1,4 Samples (im Mittel 0,3 bis 0,4) gegeneinander versetzt, und beim
+  Überblenden zwischen ihnen löschten sich die Höhen teilweise aus: bei
+  16 kHz im Mittel 1,2 bis 2,2 dB, bei einzelnen Richtungspaaren bis
+  14 dB. Bewegt sich die Quelle, wandert diese Senke viele Male in der
+  Sekunde – das war der Flanger. Die Laufzeit zwischen den Ohren war
+  schon vorher eine eigene, gleitend verschobene Verzögerung; jetzt
+  werden auch die Filter auf Bruchteile eines Samples genau ausgerichtet,
+  zwischen den Richtungen und zwischen den Höhenstufen.
+- Gemessen: Versatz benachbarter Richtungen jetzt im Mittel 0,01 bis
+  0,03 Samples (höchstens 0,08), Verlust bei 16 kHz 0,06 bis 0,17 dB.
+  Rauschen im Kreis, Schwankung des Pegels bei 16 kHz: FABIAN 0,62 statt
+  1,63 dB (im Club 0,29 statt 0,94 dB), SADIE II 0,67 statt 1,62 dB – so
+  viel unterscheiden sich die Messungen selbst von Richtung zu Richtung
+  (0,61 dB). Beim Profil Standard schwanken schon seine Messdaten so stark
+  (2,2 dB), dass sich fast nichts ändert (2,17 statt 2,36 dB). Feste
+  Quellen klingen gleich: Terzpegel meist weniger als 0,1 dB anders,
+  zwischen zwei Höhenstufen höchstens 0,8 dB, Laufzeit zwischen den Ohren
+  höchstens 18 Mikrosekunden.
+- Neu (Rückmeldung zum Profiltest: FABIAN klingt „wie, als würdest du
+  einen Equalizer anmachen und dann Höhenboost anmachen“): Menü
+  HRTF-Profile, HRTF-Einstellungen, „Klangfarbe angleichen
+  (Diffusfeld-Entzerrung)“, je Profil. Gemessen über alle Richtungen
+  gemittelt (bezogen auf 200 Hz bis 1 kHz): FABIAN (HUTUBS 96) +9,6 dB bei
+  3,15 kHz, +11,7 dB bei 4 kHz, +9,6 dB bei 5 kHz; HUTUBS 86 +10,6 dB bei
+  4 kHz; SADIE II (H3 und die anderen) innerhalb ±0,4 dB – SADIE II ist
+  schon so entzerrt, HUTUBS und ARI nicht. Die Angleichung teilt das
+  Profil durch diesen Mittelwert (auf Terzbreite geglättet, höchstens ±12 dB,
+  unter 50 Hz und über 16 kHz gehalten). Danach sind alle gemessenen
+  Profile im Mittel bis 16 kHz auf ±0,4 dB flach; was eine Richtung von
+  der anderen unterscheidet (Ortung, oben und unten), bleibt.
+- Die Angleichung ist bei allen Profilen außer Standard zuerst ein. Der
+  Klang des Programms ist auf Standard abgestimmt; mit Angleichung würde
+  er heller. In settings.json heißt der Eintrag "diffuse_field" (in
+  hrtf_options), auf der Kommandozeile --diffuse-field on|off.
+- Neu (Wunsch: „dass du Positionsregler hast, so ein Schieberegler
+  halt“): Schieberegler „Wiedergabeposition“ in der Gruppe „Fertiger Mix“,
+  nach „10 Sekunden vor“. Pfeil rechts oder hoch 5 Sekunden vor, Pfeil
+  links oder runter 5 Sekunden zurück, Bild hoch/runter 30 Sekunden
+  vor/zurück, Pos1 an den Anfang, Ende ans Ende, mit der Maus an die
+  angeklickte Stelle; geht auch während der Wiedergabe. NVDA sagt die
+  Stelle in Worten an („1 Minute 5 Sekunden von 3 Minuten 40 Sekunden“),
+  weil manche Stimmen „1:05“ als Uhrzeit lesen. Beim Abspielen sagt der
+  Regler nicht jede Sekunde an; NVDA+Tab nennt die aktuelle Stelle.
+- Weil die Filter jetzt anders ausgerichtet sind und die Angleichung
+  eingeschaltet ist, sind Mixe nicht mehr bitgleich mit 1.11.0.
+- Lizenz (Wunsch): Das Programm steht jetzt unter der Apache-Lizenz 2.0
+  mit „Copyright 2026 the-soundlab“ (vorher MIT). Neu liegen bei: NOTICE
+  (wer das Programm weitergibt, muss the-soundlab als Urheber nennen) und
+  THIRD-PARTY-LICENSES.txt mit den Lizenztexten aller eingebauten
+  Bibliotheken. „Über 3D Audio Mixer“ nennt Copyright und Lizenz.
+- Geprüft: Engine-Tests 39 von 39 (neu: die Angleichung macht das Mittel
+  aller Profile flach und lässt den Unterschied zwischen den Ohren gleich),
+  App-Tests 41 von 41 (neu: Zeitangaben in Worten), Fenstertest mit dem,
+  was NVDA bekommt (22 Prüfungen: Name und Rolle des Reglers, jede Taste,
+  Maus, Ansage nur nach den eigenen Tasten, eine Taste während der
+  Wiedergabe springt von der laufenden Stelle aus, der Menüpunkt
+  „Klangfarbe angleichen“ wird je Profil gespeichert), Setup im Testmodus
+  (23 Prüfungen, NOTICE und Lizenzdateien werden installiert). Tonhöhe
+  eines 1-kHz-Tons im Kreis ohne Raum: Schwankung 0,16 statt 0,40 Cent
+  (FABIAN), in der Spirale 0,11 statt 0,27 Cent (Standard).
+
+18. Hörtest mit vier Teilen und Rangliste über alle Profile (24.12.2026)
+------------------------------------------------------------------------
+- Neu (Wunsch: mehr und gezieltere Prüfungen, vor allem für vorne/hinten,
+  oben/unten und die Klangfarbe; Ergebnis gegen die ganze Datenbank): Der
+  Hörtest hat vier Teile – Richtung (sechs Uhrzeiten), Vorne oder hinten
+  (geradeaus und 20 Grad daneben und ihre Spiegelbilder hinten), Höhe
+  (oben, Ohrhöhe, unten) und Klang (ein Rauschen fährt einmal um den Kopf;
+  Antwort natürlich, im Kopf, zu hell, zu dumpf oder künstlich). „Alles“
+  macht alle vier Teile (76 Töne mit vier Profilen), jeder Teil geht auch
+  allein. Der Abspielknopf nennt den Teil, die Antwortliste wechselt mit.
+- Neu: Rangliste über alle 294 Profile, installierte und die der
+  Profilsuche (SADIE II, HUTUBS, ARI), mit kurzer Begründung je Profil:
+  Kopfgröße, wie deutlich vorne/hinten und oben/unten, Ohrform. Gesucht
+  wird das Profil, das deinem besten getesteten am ähnlichsten ist; häufige
+  Verwechslungen vorne/hinten oder oben/unten bevorzugen Profile mit
+  deutlicherem Unterschied, seitliche Töne zu nah an der Mitte einen etwas
+  größeren Kopf. Profile, die einem schlecht abschneidenden sehr ähnlich
+  sind, rutschen nach unten.
+- „Gewähltes Profil der Rangliste verwenden“ wählt einen Eintrag; ist er
+  nicht installiert, wird er erst nach einer Rückfrage mit Größe, Quelle und
+  Lizenz heruntergeladen. „Die passendsten Profile nachtesten“ prüft die
+  drei besten noch nicht getesteten in einer zweiten Runde gegen dein
+  bestes (Herunterladen ebenfalls erst nach Rückfrage).
+- Dafür wurden alle 273 Katalog-Profile einmal heruntergeladen (650 MB von
+  sofacoustics.org), so umgerechnet wie im Programm und vermessen:
+  Laufzeit und Pegelunterschied zwischen den Ohren, vorne/hinten, Höhe, die
+  tiefste Kerbe der Ohrmuschel und das Klangbild von vorne, oben, unten und
+  hinten (nach der Klangfarben-Angleichung, also wie es klingt). Im
+  Programm stehen nur diese Zahlen (rust/app/data/hrtf-features.json), die
+  Dateien wurden danach gelöscht. Gegenprobe: das ähnlichste Profil zu
+  FABIAN (HUTUBS 96) ist HUTUBS 1, die zweite Messung desselben
+  Kunstkopfs, mit deutlichem Abstand vor allen anderen. Die Kennzahlen aus
+  ARI stehen unter CC BY-SA 3.0, die aus HUTUBS unter CC BY 4.0 (siehe
+  NOTICE und den Abschnitt Lizenzen der Dokumentation).
+- Lizenz: Der Programmcode steht unter der Apache-Lizenz 2.0, das
+  Gesamtpaket darf aber nur nicht-kommerziell weitergegeben werden;
+  NOTICE, Dokumentation und README sagen das jetzt deutlich.
+- Geprüft: Engine-Tests 39 von 39, App-Tests 43 von 43 (neu: Wertung der
+  vier Teile, die Rangliste folgt den Antworten, Messwerte für jedes
+  mitgelieferte und jedes Katalog-Profil), Fenstertest mit dem, was NVDA
+  bekommt (26 Prüfungen: Testarten, Antwortlisten und ihre Namen je Teil,
+  der Abspielknopf nennt den Teil, Fokus im Ergebnis, Rangliste mit
+  Begründungen, Herunterladen nur nach Rückfrage mit Größe, Quelle und
+  Lizenz), Setup im Testmodus (23 Prüfungen).
+
+
+19. Start ohne Visual-C++-Laufzeit, Update-Prüfung ausgebaut (25.12.2026)
+-------------------------------------------------------------------------
+- Programm, Setup und Deinstallation bringen die C/C++-Laufzeit jetzt
+  selbst mit (statisch gelinkt) und starten so auch auf Rechnern ohne
+  „Microsoft Visual C++ Redistributable“. Vorher brauchten sie dafür
+  MSVCP140.dll und VCRUNTIME140.dll, ohne die sie nicht starten.
+- Update-Prüfung ausgebaut (Entscheidung: es gibt keine Update-Adresse): Die
+  Menüpunkte „Nach Updates suchen“ und „Beim Start automatisch nach Updates
+  suchen“ sind weg, ebenso die Einstellungen update_check und update_url,
+  ihre Texte in allen Sprachen und ihr Teil der Dokumentation. Das Programm
+  sucht nicht mehr nach Updates und geht dafür nicht ins Netz. Stehen die
+  beiden Einträge noch in deiner Einstellungsdatei, werden sie beim Laden
+  ohne Meldung übergangen und beim nächsten Speichern entfernt. Eine neue
+  Version installierst du wie bisher über die alte.
+- Geprüft: Programm, Setup, Deinstallation und CLI hängen von keiner
+  Laufzeit-DLL mehr ab; 26 Vergleichs-Mixe, WAV und MP3 sind bitgleich mit
+  derselben Version mit dynamischer Laufzeit (OGG unterscheidet sich nur in
+  der zufälligen Stream-Nummer). Engine-Tests 39 von 39, App-Tests 43 von 43
+  (neu: eine alte Einstellungsdatei mit update_check und update_url lädt
+  ohne Meldung); der abgeschaltete Code lässt sich weiter bauen und besteht
+  seinen Test. Fenstertest auf Deutsch und Englisch (22 Prüfungen: keine
+  Meldung und keine Sicherungskopie beim Start, kein Update-Eintrag in den
+  Menüs, die alten Menünummern tun nichts, die Einträge sind nach dem
+  Speichern weg, keine Netzwerkverbindung); Setup im Testmodus (23
+  Prüfungen).
+
+
+20. Neue Hallaufnahmen (1.13.2, 27.12.2026)
+-------------------------------------------
+- 13 Räume haben neue Hallaufnahmen: Wohnzimmer, Badezimmer, Tiefgarage,
+  Vocal Booth, Drum Room, Holzraum, Echtes Studio, Club, Philharmonie,
+  Große Kirche, Stadion, Spring Reverb und Blechkanister. Sie
+  stammen von OpenAIR (University of York) und Adventure Kid und stehen
+  unter CC BY 4.0; Namen und Quellen stehen in reverb-ir-LICENSE.txt.
+- Jede Aufnahme ist an die Nachhallzeit und die Klangfarbe des bisherigen
+  Raums angepasst, damit sich die Räume möglichst wenig ändern. Nicht
+  für jeden Raum gab es eine passende freie Aufnahme eines solchen Ortes:
+  Das Stadion beruht auf einer Kathedrale, Tiefgarage und Blechkanister auf
+  einer Sporthalle, das Badezimmer auf einem Treppenhaus und das Wohnzimmer
+  auf einem Ratssaal.
+- Geprüft: alle 13 Räume alt gegen neu gerendert. Lautstärke höchstens
+  1,1 dB, Klangfarbe je Oktave höchstens 1,8 dB auseinander. Die
+  Vocal Booth klingt kürzer nach, Holzraum und Philharmonie klingen
+  breiter. Räume ohne neue Aufnahme sind unverändert.

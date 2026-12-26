@@ -1,0 +1,20 @@
+[package]
+name = "mixer3d-facetrack"
+version = "1.0.0"
+edition = "2021"
+description = "Head tracking with a webcam: OpenTrack's neuralnet models (tract) and Media Foundation capture"
+license = "Apache-2.0"
+
+[lib]
+name = "facetrack"
+
+[dependencies]
+anyhow = "1"
+tract-onnx = "=0.23.11"
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_Media_MediaFoundation",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+] }

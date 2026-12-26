@@ -1,0 +1,42 @@
+# Build output
+/rust/target/
+/*.exe
+/*.exe.part
+/3d-audio-mixer-update.json
+__pycache__/
+*.pyc
+
+# Release files (attached to the GitHub release, not part of the source)
+/release/
+
+# Portable installation and settings (personal)
+/3D Audio Mixer/
+settings.json
+settings.broken-*.json
+
+# Measurement files used while developing (own licences, not needed to build)
+/sofas/
+*.sofa
+
+# Working notes, not part of the program
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+/PUBLISH.md
+/Bericht*.txt
+/promt.txt
+/private/
+
+# Certificates and keys
+*.pfx
+*.p12
+*.pem
+*.key
+.env
+
+# Editors, Windows
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

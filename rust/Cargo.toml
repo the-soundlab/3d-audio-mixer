@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = ["engine", "app", "installer", "facetrack"]
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+debug = false
+
+# Tests and the comparison tool run the engine at full speed even in debug
+# builds (an unoptimized 3-minute mix would take minutes).
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.dev]
+opt-level = 2

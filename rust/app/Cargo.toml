@@ -1,0 +1,32 @@
+[package]
+name = "mixer3d"
+version = "1.13.2"
+edition = "2021"
+description = "3D Audio Mixer - native Windows version"
+license = "Apache-2.0"
+
+[[bin]]
+name = "3D-Audio-Mixer"
+path = "src/main.rs"
+
+[dependencies]
+mixer3d-engine = { path = "../engine" }
+mixer3d-facetrack = { path = "../facetrack" }
+wxdragon = "0.9"
+cpal = "0.18"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rayon = "1.12"
+ureq = "2"
+sha2 = { version = "0.11", optional = true }
+windows-sys = { version = "0.61", features = ["Win32_System_Threading", "Win32_Globalization", "Win32_UI_WindowsAndMessaging", "Win32_Foundation", "Win32_UI_Input_XboxController", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell"] }
+
+[features]
+# The update check (src/ui/update.rs: Help menu items, check at start, the
+# settings update_check/update_url). Off: switched off in 1.13.1 by the user's
+# decision (no update address); without it nothing of it is built, shown or
+# sent. How to switch it on again: see src/ui/update-texts.txt.
+update = ["dep:sha2"]
+
+[build-dependencies]
+embed-manifest = "1.4"

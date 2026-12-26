@@ -1,0 +1,1117 @@
+3D Audio Mixer – Documentation
+==============================
+
+The 3D Audio Mixer lets an audio file circle virtually around your head – at
+ear level, above or below you, near or far, along your own paths,
+optionally inside a real room. The result is meant for headphones.
+Everything is computed on your computer, nothing is uploaded.
+
+
+1. Quick start
+--------------
+1. Press Ctrl+O and choose an audio file (WAV, MP3, OGG, FLAC, M4A, AIFF).
+   You can also drop a file onto the program.
+2. Set movement, rotation direction, speed, distance and height; optionally
+   enable reverb and choose a room.
+3. Press Ctrl+M (start mix). Afterwards the focus moves to "Play".
+4. Listen with Space, save with Ctrl+S.
+
+Installation and portable version: see section 9.
+
+
+2. The window
+-------------
+Tab moves from top to bottom:
+
+- Select audio file: opens the file dialog. After loading, the button names
+  the file and its length.
+- Downmix to mono before 3D mixing: for stereo recordings whose own stereo
+  image (e.g. hi-hats panned hard left/right) collides with the rotation.
+- Group "3D effect settings":
+  - Sound source to adjust (Alt+J): only appears when the mix has several
+    sources (File menu, "Add another source"). All settings below apply to
+    the source chosen here, see section 5, "Several sources".
+  - Movement pattern (Alt+N): circle, fixed position, pendulum, spiral,
+    roller coaster, fly-by, come and go, random floating, own path (see
+    section 5).
+  - Source angle (Alt+G): only for fixed position and come and go, in 15
+    degree steps with clock positions (front = 12, right = 3 o'clock).
+    With fixed position the first entry is "Center (like mono, inside the
+    head)", see section 5.
+  - Rotation direction: clockwise or counter-clockwise (pendulum: right or
+    left first; fly-by: from the left or from the right).
+  - Rotation speed: seconds per revolution (1 to 30).
+  - Distance to the head (horizontal): radius of the circle. Without a room
+    0.5 to 10 m, in rooms up to 30 m as far as the walls allow. 1 m is as
+    loud as the original, farther away gets quieter.
+  - Height of the circle: meters above or below the ears. The list starts
+    at the top, so arrow up means higher. If a height is too steep for the
+    HRTF data, the list entry says so.
+  With "Own path" these are replaced by: Route (Alt+R), Change paths
+  (Alt+G), Duration of the movement (Alt+D) and When the time is up
+  (Alt+I), see section 5.
+  NVDA reads a room's limits (walls, floor, ceiling) as the list's
+  description.
+- Group "Room sound": enable reverb and choose the reverb preset (also own
+  rooms, see section 6).
+- Create mix: while computing, the button is called "Cancel mix" and
+  announces the current stage; Space cancels. The progress bar below is a
+  normal Windows progress bar.
+- Group "Finished mix": play/pause, stop, 10 seconds back and forward,
+  the slider "Playback position", position, output format and save mix.
+  The group names the mix's length and computing time.
+- The slider "Playback position" jumps to any point of the mix, also while
+  it plays: right or up arrow 5 seconds forward, left or down arrow
+  5 seconds back, Page up/down 30 seconds forward/back, Home to the start,
+  End to the end; with the mouse to the point clicked. NVDA says the new
+  point in minutes and seconds ("1 minute 5 seconds of 3 minutes
+  40 seconds"). While playing it does not announce every second; NVDA+Tab
+  says the current point.
+- Group "More features": loudspeaker emulation (Ctrl+B; the button names
+  the chosen device or "off"), sound (equalizer, sound optimization,
+  Ctrl+K), move the source in real time (control area, Ctrl+L) and listen
+  with head tracking (Ctrl+T) – the same windows as in the menus.
+
+A line below the lists names the HRTF profile, the headphone correction,
+– if they differ from the default – the effect strengths (e.g. "Doppler
+effect 50 percent, reverb +3 dB") and – when switched on – equalizer and
+sound optimization (e.g. "equalizer: Rock, sound optimization:
+Balanced").
+
+Gamepad in the main window (Xbox or compatible, only while the main window
+is in front): A plays or pauses the finished mix, B stops (back to the
+start), d-pad left/right or the left/right shoulder button jump 10 seconds
+back/forward, Y says the position, Start opens the control area. The
+announcement comes from the "Play" button, which gets the focus for it
+("Pause – 0:12 of 3:40"). If no mix is ready yet, the focus moves to
+"Create mix". Help, "Gamepad buttons" shows the whole layout (also the
+one in the control area).
+
+
+3. Menus and shortcuts
+----------------------
+Alt opens the menu bar, the arrow keys switch between menus. Directly:
+Alt+F File, Alt+B Playback, Alt+P HRTF profiles, Alt+S Settings, Alt+H Help.
+In the other languages the letters are those of the language file
+(underlined in the menu).
+
+The menus are grouped by task (separators in between); things used less
+often sit in submenus.
+- File: open audio file (Ctrl+O), open scene, save scene (section 5,
+  "Scenes"); start mix (Ctrl+M), save mix (Ctrl+S); the submenu Sources
+  with add another source, source level and start, remove source
+  (section 5); batch processing (section 7); exit.
+- Playback: play/pause (Ctrl+P), stop (Ctrl+Shift+P); preview loudspeaker
+  mix on headphones (section 7), listen with head tracking (Ctrl+T,
+  section 5);
+  move the source in real time (control area, Ctrl+L), record a path live
+  (section 5).
+- HRTF profiles: all installed profiles (the selected one is checked);
+  HRTF settings, find and download profiles (Ctrl+F), import profile;
+  listening test: find a matching profile (section 4).
+- Settings:
+  - Language: a submenu with "Automatic – system language" and 13
+    languages, each written in its own script (see section 8).
+  - Headphone correction: off, Sennheiser HD 400S, Soundcore Liberty 5,
+    EarFun Wave Pro with ANC off or on, your own headphones; plus import
+    AutoEq file, search and download from AutoEq, delete own headphone
+    (section 5).
+  - Effect strengths (Ctrl+E): Doppler effect and reverb strength.
+  - Sound (equalizer, sound optimization) (Ctrl+K): section 5, "Sound".
+  - Loudspeaker emulation (Ctrl+B): section 5, "Loudspeaker emulation".
+  - Own presets: save (Ctrl+Shift+S), load, delete.
+  - Edit own paths (Ctrl+Shift+V).
+  - Edit own rooms (reverb presets) (Ctrl+Shift+R).
+  - Share (paths, rooms, presets): submenu with export and import
+    (section 5, "Sharing").
+  - Settings file: submenu with open in the editor, reload and open
+    settings folder (see section 10).
+- Help: documentation (F1), changelog, gamepad buttons (sections 2 and
+  5), about.
+
+In the document window (these instructions, changelog) read with the arrow
+keys; Escape or "Close" closes it.
+
+
+4. HRTF profiles
+----------------
+An HRTF describes how head, outer ears and torso change the sound depending
+on its direction. Every pair of ears is different. If the HRTF doesn't fit
+your ears, front and back get confused, sources sound inside the head or
+too high. That's why you can choose the profile.
+
+- Standard: the HRTF data the sound was tuned with (from the Web
+  Audio API). With height correction and front/back enhancement.
+- SADIE II – Neumann KU100 and SADIE II – KEMAR: two widely used dummy
+  heads, measured very finely.
+- SADIE II – Person H3 to H20: 18 real people. Try several – another
+  person's ears often fit surprisingly well.
+
+What the description in the menu means (measured from the data; SADIE II
+itself publishes no information about the subjects):
+- small / medium / large head: how far apart the ears are (largest
+  interaural time difference). If everything sounds too wide or too narrow,
+  try another head size.
+- front/back weak / medium / clear: how much front and back differ in
+  timbre. If the front moves into the head or is confused with the back,
+  choose "clear": H16, H6, H19, H11, H20.
+- height weak / medium / clear: how much above and below differ. For
+  circles above or below the head: H7, H3, H5, H4, H18, H12.
+The dummy heads (KU100, KEMAR) are measured very finely and evenly, H3 to
+H8 every 5 degrees, H9 to H20 every 10 degrees.
+
+Finding your profile: create a short mix at ear level with medium speed
+(e.g. 8 seconds per revolution) and listen for three things: Is front
+really in front? Does the sound stay outside the head? Is the circle even?
+Then switch the profile and create the same mix again.
+
+The listening test is quicker (HRTF profiles menu, "Listening test: find
+a matching profile"). It plays short sounds with four installed profiles:
+your selected one, Standard and two more that differ most from them.
+Afterwards it compares your answers with the measured traits of all
+294 profiles - installed ones and those of the profile search that can
+be downloaded (SADIE II, HUTUBS, ARI) - and shows a ranking. With
+headphones at a comfortable volume:
+- Test type (Alt+T): "Everything" (recommended) or a single part.
+  Everything has four parts, per profile:
+  1. Direction: six sounds at ear level from 12, 2, 4, 6, 8 and 10
+     o'clock, three short noise bursts each, 1.5 meters away. You answer
+     with the clock position (12 o'clock in front, 3 o'clock right,
+     6 o'clock behind) or "Inside my head, or I can't tell" (counts as
+     90 degrees off).
+  2. Front or back: six sounds, three from in front (straight ahead and
+     20 degrees left and right of it) and their mirror images behind.
+     Answer "In front", "Behind" or "Inside the head" (counts half wrong).
+  3. Height: six sounds, twice from above (40 degrees above the ears),
+     twice from ear level and twice from below (35 degrees below), each
+     from another direction. Answer "Above", "At ear level", "Below" or
+     "Inside my head" (counts as 60 degrees off).
+  4. Sound: a noise goes once around your head in 4 seconds. You say how
+     it sounds: "Natural, outside the head", "Inside the head", "Too bright
+     or sharp", "Too dull" or "Artificial or coloured".
+  76 sounds in all (19 per profile). The parts come one after the other;
+  in each part you hear the sounds of all profiles in random order.
+- "Start listening test" computes the sounds. Then the focus is on the
+  play button, e.g. "Direction (part 1 of 4): play sound 1 of 76"; you can
+  play each sound as often as you like. Choose the answer in the list
+  below, "Confirm answer" moves to the next sound. When a new part begins,
+  the button names it and the answer list changes.
+- After the last sound the focus is in the result: first the tested
+  profiles from best to worst (error in degrees, front/back and
+  above/below confusions, your answer about the sound), then the ranking
+  of the ten best-matching of all profiles, each with "installed" or "not
+  installed" and its size, and a short reason: head size (delay between
+  the ears), how clearly front and back, above and below differ, and the
+  ear shape (notch in the frequency response, spectrum from the front,
+  above, below and behind) compared with your best profile.
+- How the ranking is made: it looks for the profile most similar to your
+  best tested one - in head size, level difference between the ears,
+  front/back, height and ear shape. If you often confused front and back
+  (or above and below) with your best profile, profiles with a clearer
+  difference move up; if sounds at the side were too near the middle for
+  you, a somewhat bigger head (too far out: a smaller one). A profile very
+  similar to one that did badly moves down.
+- "Ranking" (Alt+K) chooses an entry; "Use the profile chosen in the
+  ranking" (Alt+U) makes it your profile. If it is not installed, the
+  program first asks whether to download it and names size, source and
+  licence.
+- "Test the best-matching profiles" (Alt+M) checks the three best
+  profiles of the ranking not tested yet in a second round against your
+  best, with the same test type. Profiles that are not installed are
+  downloaded only after asking (size, source, licence) and go into the
+  folder for imported profiles. This can be repeated; after every round
+  the ranking is computed again from all answers so far.
+Every profile uses its own HRTF settings (including the tone colour
+equalization). The measured traits of every profile of the profile search
+are built into the program; nothing is downloaded for the ranking.
+Profiles you imported yourself are measured while the test is prepared.
+
+Before starting you also choose the sound (Alt+D): noise or an own audio
+file ("Own audio file …" opens the file dialog). From the file the test
+takes the loudest 1.5 seconds (for the part Sound: 4 seconds), fades them
+in and out smoothly and brings them to the level of the noise bursts.
+Sounds with lots of treble (voices, footsteps, music with cymbals) are
+easier to locate than dull sounds or pure tones.
+
+HRTF settings (menu HRTF profiles), for the selected profile:
+- Height correction: places the direction lower, because foreign HRTFs are
+  often heard too high. Tuned for Standard; off at first for other profiles.
+- Even out the tone colour (diffuse-field equalization): removes the tone
+  colour the profile has on average over all directions, as SADIE II
+  already is out of the box. Without it the HUTUBS profiles (also the
+  dummy head FABIAN) sound clearly brighter, as if an equalizer with a
+  treble boost were on: measured up to 12 dB more around 4 kHz. The ARI
+  files are not equalized either. What makes one direction differ from
+  another (localization, above and below) stays. On at first for every
+  profile except Standard; Standard is tuned to its own sound and would
+  get brighter with it.
+- Front/back enhancement: off, weak, normal, strong. Amplifies the timbre
+  differences between front and back. Helps when the front moves into the
+  head; too strong can sound artificial.
+
+Find and download profiles (Ctrl+F): a search window over all installed
+profiles and 273 more from two free databases, which are only fetched from
+the internet when chosen (1.6 to 3 MB):
+- ARI - Acoustics Research Institute Vienna, 177 people (NH2 to NH830).
+  Measured only down to 30 degrees below the ears; for paths far below the
+  head HUTUBS or SADIE II are better.
+- HUTUBS - TU Berlin, 96 measurements, measured all around. Two of them
+  (1 and 96) are the dummy head FABIAN and are called so; the others are
+  people.
+At the top of the window are five filters, each a list (at first "all"):
+- Head size (Alt+Z): small, medium, large.
+- Height perception (Alt+G): clear, medium, weak – how much above and
+  below differ.
+- Database (Alt+D): Standard, SADIE II, ARI, HUTUBS, own.
+- Dummy head or human (Alt+U): only dummy heads (KU100, KEMAR, FABIAN) or
+  only people.
+- Measured from above (Alt+O): with or without a measurement from straight
+  above (see below).
+Every entry says how many profiles are left with it and the other
+filters, e.g. "large head – 91 hits". Below is the search field (Alt+S):
+it searches the names and descriptions, every word must fit – small typing
+errors are fine, e.g. "Kemar", "Persn 86" or "Hutbs". Shortly after you
+stop typing the search field says how many profiles fit ("12 found"). Tab
+into the list, choose with the arrow keys, Enter loads the profile
+(downloading it if needed) and selects it. Downloaded profiles then also
+appear in the menu.
+
+Measured from above: for the center above the head (section 5, fixed
+position) the program takes the real measurement from straight above – its
+own for each ear – if the profile has one. The 20 SADIE II profiles and all
+profiles from ARI and HUTUBS have one; Standard doesn't, there the highest
+measured ring is used. An ARI or HUTUBS profile downloaded before version
+1.10.0 doesn't have it yet: the search offers it with "download the
+measurement from above". An imported SOFA profile has it if the file
+contains a measurement at most about 10 degrees from straight above.
+
+Import profile: choose a SOFA file (.sofa, AES69), e.g. a personally
+measured HRTF or a profile from a free database. It is converted (takes
+about a second), stored in %APPDATA%\3D Audio Mixer\profiles (portable
+version: in the profiles folder next to the program) and selected right
+away. Supported: SOFA files with two ears and impulse responses
+(SimpleFreeFieldHRIR), any sample rate.
+
+
+5. Movements
+------------
+- Circle around the head: as always; speed = seconds per revolution.
+- Fixed position: the source stands still - source angle, distance and
+  height set its place. Ideal for listening to a big reverberant room in
+  peace. Even above or below the ears it does not move (the small head
+  movements that make the height clearer for circling sources are off
+  here).
+  The first entry of the list "Source angle" is "Center (like mono, inside
+  the head)": the sound is then exactly the same on both ears, like a mono
+  signal in the middle of the head – not in front, really in the middle.
+  The distance doesn't apply and is grayed out; the level is that of 1
+  meter. A selected room still reverberates around you; its wall
+  reflections color the center much less than up to version 1.9.0 (then it
+  didn't sound quite like mono in small rooms).
+  With a height the source is straight above your head, e.g. "Center" and
+  "2 meters above the ears": neither ear hears the sound earlier than the
+  other – as in reality when something is right above you – but each ear
+  gets the coloring of above from your HRTF profile: the real measurement
+  from straight above if the profile has one (section 4), otherwise the
+  highest measured ring. The room reflections come from there. The level
+  follows the distance (up to 1 meter of height as at 1 meter, above that
+  quieter: 2 meters about 6 dB). From about 30 cm of height the coloring
+  is complete, below that it fades smoothly into the middle of the head.
+  The center can't go below the head – that is where your body is; the
+  height list then only offers ear level and above.
+- Pendulum: swings via the front from far right to far left and back.
+- Spiral: circles while slowly rising and falling (up and down once in
+  four revolutions).
+- Roller coaster: circles with two hills per round.
+  For spiral and roller coaster, height means "how far up and down"; at ear
+  level it goes 1 meter up and down.
+- Fly-by: travels on a straight line in front of you (up to 20 m to each
+  side, in rooms up to the wall), slows down gently at the ends and comes
+  back, with a slight Doppler effect. Distance = closest point in front of
+  you.
+- Come and go: comes in the chosen direction from 10 meters (in rooms at
+  most from the wall) up to the set distance and moves away again, with a
+  slight Doppler effect. Distance = closest point. In small rooms (living
+  room, bathroom) the way is short and the reverb covers a lot - without a
+  room or in big rooms the effect is strongest.
+- Random floating: wanders calmly and irregularly around you, sometimes
+  closer, sometimes farther, a bit higher and lower.
+- Own path: the source follows points you set yourself (start, end and any
+  number of points in between), see below.
+Closer than 0.5 meters does not get louder. In rooms every path stays
+inside the walls. No source goes into your body: below the ears it stays
+at least 30 cm away from the vertical axis through your head (what lies
+just below comes to ear level, otherwise it moves beside the body). This
+also applies to own paths; older paths with points inside the body are
+moved like this when they are loaded, and the program says which ones.
+
+Own paths
+- In the main window: "Route" (Alt+R) chooses a path. Six examples are
+  built in, e.g. "Classic: from left via the front to right" or "Once
+  around you while rising"; below them are your own paths with the number
+  of their points. The list's description names the length of the way and
+  the speed.
+- "Duration of the movement" (Alt+D): "As long as the audio file" (the way
+  is spread evenly over the whole file) or a fixed time of 0.5 to 300
+  seconds for one pass.
+- "When the time is up" (Alt+I), only with a fixed duration: stay at the
+  end point, repeat from the start (the jump back to the start is briefly
+  faded out and in so it doesn't click) or go there and back.
+- "Change paths …" (Alt+G or Ctrl+Shift+V) opens the window "Own paths":
+  - Path: "New path", your paths or an example as a template. Name: the
+    path is saved under this name.
+  - Points: the list of all points, e.g. "Point 2: 3 o'clock, 1.5 meters
+    away, at ear level – around the head clockwise". For the selected point
+    you set below: direction (15 degree steps with clock positions; the
+    first entry "Center (like mono, inside the head)" makes the source move
+    into the head and out again towards the next point; the distance is
+    grayed out for such a point, a height puts it straight above your
+    head, see section 5), distance (0.5 to 30 meters),
+    height and the way to this point: shortest
+    way around the head, around the head clockwise or counter-clockwise, or
+    a straight line through the room (the source then really flies
+    straight, e.g. past you in front).
+  - Add point (inserts a point after the selected one, a quarter turn
+    further), remove point, move up, move down. At most 32 points.
+  - Save (also selects the path in the main window), delete path, close.
+    Unsaved changes: you are asked.
+  Below the points the length of the way is shown.
+- Tip: changes of direction sound most natural when the ways blend
+  smoothly. A hard reversal on a straight line is heard, with the Doppler
+  effect, as a short pitch jump.
+
+Record a path live (Playback menu)
+Instead of typing points, you move the source while the opened audio file
+plays, and the program records the way with its times. Meanwhile you hear
+the direct sound with your HRTF profile; the mix adds the room later – or
+you hear it right away (see below).
+- The focus is on the "Control pad". Its name announces the state and the
+  position, e.g. "recording – 3 o'clock, 1.5 meters away, at ear level".
+- Space or Enter starts playback and recording, a second press (or the end
+  of the file) stops both.
+- Left/right arrow: 15 degrees counter-clockwise/clockwise (with Ctrl or
+  Shift 5 degrees). Digits 1 to 9 jump to 1 to 9 o'clock, 0 to 10 o'clock,
+  Home to the front, End to the back. Up/down arrow: distance 0.25 meters
+  larger/smaller (0.5 to 10 meters). Page up/down: height 0.25 meters
+  higher/lower. Jumps glide smoothly instead of clicking. M puts the source
+  in the center – at ear level inside the head (like mono), with a height
+  straight above your head; Page up/down (or the shoulder buttons) then
+  change the height (down to ear level, below is the body), any other move
+  takes it out again.
+- "With the selected room's acoustics" (Alt+R): while recording you also
+  hear the wall reflections and reverb of the main window's room. The
+  first time you switch it on the room is computed (about 1 to 2
+  seconds; the check box's name says "computing" and then "ready"). It is computed for 12 directions at the main window's
+  distance and height and follows the source as it turns. Without a
+  selected room the check box is grayed out. No latency, because the file
+  is known in advance. While the source is in the center, the room comes
+  from the center (a 13th direction of its own).
+- Gamepad (Xbox compatible): the left stick points the direction, d-pad
+  left/right turns, d-pad up/down and the right stick change the
+  distance, the shoulder buttons the height, A starts and stops.
+- "Save as own path" asks for a name. The path then appears in the list
+  "Route" as "name (recorded, seconds)" and is selected with the duration
+  "As recorded (recorded times)": the mix follows exactly your movements.
+  With another duration the recording is stretched or squeezed together
+  with its tempo. In the window "Own paths" you can view a recorded path
+  (every point with its time), rename and delete it, but not change it
+  point by point.
+
+Moving the source in real time – the control area (Playback menu, Ctrl+L)
+Here you move the source while the file plays: left and right, front and
+back, up and down – in the room selected in the main window, with your HRTF
+profile. Unlike recording a path live, you don't set clock position and
+distance; you walk the source through the room as on a floor plan, even
+through your head if you like.
+- The focus is on the "Control area". While it has the focus it takes
+  almost every key (like the play area in MIDI Studio); Tab and Shift+Tab
+  leave it, Alt, Escape and the function keys work as usual.
+- Space: play or pause. Backspace: back to the start of the file, the
+  recording starts anew.
+- Left/right arrow: to the left/right. Up/down arrow: to the front/back.
+  Page up/Page down: up/down.
+- A short press moves the source 0.25 meters. Holding the key keeps it
+  moving evenly until you let go – at the speed from the list "Speed while
+  a key is held" (0.5, 1, 2 or 4 meters per second, remembered). Two keys
+  together make diagonal ways, e.g. up and left arrow to the front left.
+  With Shift or Ctrl it moves finely: 0.1 meters per press, four times
+  slower while held.
+- M puts the source into the center: at ear level inside your head,
+  otherwise straight above it (the height stays; below the ears it comes to
+  ear level). Home brings it
+  back to where it started (direction, distance and height from the main
+  window). Walking through the center, the sound moves smoothly into the
+  head and out again on the other side.
+- Enter says position and time, e.g. "1 meter to the right, 2 meters in
+  front, at ear level. Position: 0:07 of 0:12". After every move the screen
+  reader says the new position. Walls, ceiling and floor of the room stop
+  the source ("Wall reached", "Ceiling reached", "Floor reached"); without
+  a room it goes up to 10 meters in every direction, from 2 meters below to
+  4 meters above the ears. Your body stops it too ("Body reached – no way
+  below the head"): below the ears it stays at least 30 cm beside the axis
+  through your head.
+- With a gamepad (Xbox or compatible), while the window is active: the
+  left stick moves the source smoothly to the left, right, front and back –
+  the further you push it, the faster, up to the chosen speed. The right
+  stick up/down moves it up/down. The d-pad works like the arrow keys, RB
+  like Page up and LB like Page down (a short press one step, holding keeps
+  moving); with the left or right trigger pressed everything moves finely.
+  A: play/pause, B: back to the start place, X: into the center, Y: say
+  position and time, View button (Back): back to the start of the file.
+  When you plug it in or out, the program says "gamepad connected" or
+  "gamepad disconnected". If you use the gamepad while the focus is
+  elsewhere in the window, it moves into the control area so that you hear
+  the announcements.
+- The sound stays clean while moving: the position glides smoothly,
+  without clicks and without pitch wobble, and a limiter catches peaks when
+  the source comes very close to an ear.
+- "With the selected room's acoustics" (Alt+R) is on as soon as a room is
+  selected in the main window. The room is computed when the window opens
+  (about 1 to 2 seconds; the check box says "being computed" and then
+  "ready"), for the starting distance and height, and follows the source's
+  direction; in the center it comes from the center (a 13th direction of
+  its own). While a head tracker runs, the sound follows your head too.
+- Head tracking with the camera (check box "Head tracking (camera)",
+  Alt+T, or Ctrl+T, also inside the control area): the source then stays
+  in place in the room when you turn your head. Next to it you choose the
+  camera (Alt+M, remembered). "Set head straight ahead" (Alt+G) takes the
+  direction you are facing now as the front. The state ("webcam starting",
+  "face found", "no face in the picture") is announced once it lasts
+  about a second. A camera switched on here goes off again when the window
+  closes; if it was already running before (window "Listen with head
+  tracking"), it keeps running. Picture and privacy: the same as there
+  (see below).
+- The movement is recorded while playing; pausing pauses the recording,
+  playing on continues it. At the end of the file the program says how many
+  seconds are recorded.
+- "Export" (Alt+X) computes the whole file with the recorded movement –
+  with the main window's room, HRTF profile, effects, sound, headphone
+  correction and save format, further sources with their own movements –
+  and asks for the file name (suggested: "… real-time mix"). The export
+  computes the room exactly for every position. While it runs, the button
+  says the progress; pressing it again cancels.
+- "Save as own path" (Alt+P) takes the movement over into the main window
+  as a recorded path (as with recording live, see above); then you can mix
+  it with Ctrl+M, compare it with other rooms or profiles and save it as a
+  scene.
+
+Several sources (File menu)
+A mix can contain several audio files, each with its own movement – e.g.
+music circling around you and footsteps walking past.
+- "Add another source" opens a file as an additional source. Then the
+  list "Sound source to adjust" (Alt+J) appears in the main window and
+  gets the focus. Movement, direction, speed, distance, height and path
+  below it apply to the source chosen there. Room, HRTF profile, headphone
+  correction, effect strengths and mono apply to the whole mix.
+- "Source level and start": level from -30 to +12 dB and the moment the
+  source begins (at once up to 10 minutes). The opened file is the main
+  source: it always starts at once.
+- "Remove source" takes the chosen additional source out of the mix.
+- The mix lasts as long as the source that ends last. Its loudness
+  follows the sum of the originals. Additional sources only belong to the
+  current session and are not stored in the settings – that is what
+  scenes are for.
+
+Scenes (File menu, "Save scene" and "Open scene")
+A scene (extension .m3dscene, a readable JSON file) keeps a mix with all
+its sources so that you can continue later or pass it on: every audio file
+with its movement, level and start, plus room, HRTF profile, effect
+strengths, equalizer, sound optimization and mono – and the own paths and
+own room it uses. Older scenes (before version 1.5.0) open with equalizer
+and sound optimization switched off.
+- The audio files themselves are not in the scene, only their names. If
+  they lie in the scene's folder (or below it), the scene stores them
+  relative to it: you can move or pass on the whole folder. Otherwise the
+  full path is stored; as a fallback a file name is also looked for next
+  to the scene.
+- "Open scene" loads the first file like "Open audio file" and then the
+  other sources. If another file is missing, the program names it and
+  loads the rest; without the first file the scene is not opened. A path or room that comes with the scene and that you already have
+  under the same name but different is added with a number ("My arc (2)");
+  if it is the same, yours is used. If the HRTF profile is missing, yours
+  stays selected.
+- You can also pass a .m3dscene file at start (e.g. via "Open with").
+
+Listen with head tracking (Playback menu)
+The last mix is computed once more as third-order Ambisonics and played
+over headphones so that the sounds stay in place in the room when you turn
+your head – like real sources. This helps especially with front/back: a
+sound that moves to the right when you turn left was in front.
+- Create a mix first. Preparing takes a few seconds longer than the mix;
+  the focus is on the "Head" button, whose name announces the head position and
+  playback ("Head – turned 30 degrees right – playing, 0:12").
+- Space: start/pause playback, Page up/down: 10 seconds forward/back.
+  Without a head tracker you turn the head with the arrow keys: left/right
+  15 degrees (with Ctrl or Shift 5 degrees), up/down to look up/down, End
+  to turn around, Home straight ahead again.
+- With a head tracker: the program receives the head rotation from
+  OpenTrack (free; output "UDP over network", IP 127.0.0.1, port 4242).
+  OpenTrack works with webcams, smartphones (through an app) and headphones
+  with motion sensors. Only data from this computer is accepted, and
+  nothing is sent. As soon as data arrives, the button says "head tracker
+  connected". "Set straight ahead" (Alt+S) takes the current head position
+  as the front; if the sound turns the wrong way, use "Invert the turning
+  direction" (Alt+I, remembered). You change the port in the settings file
+  (tracking_port). While the tracker runs, live recording and the control
+  area follow your head too.
+- With the webcam, without OpenTrack at all: switch on "Track the head with
+  the webcam" (Alt+W); under "Camera" (Alt+M) you choose the camera if you
+  have several (remembered). The focus moves to the "Head" button; it says
+  "webcam starting" and then "webcam: face found" or "webcam: no face in
+  the picture" (only once it stays so for about a second, so that not every
+  short turn away is announced). Sit in front of the camera, look roughly
+  towards it and press "Set straight ahead" (Alt+S) while you look straight
+  ahead – then the camera may also stand to the side. Turning, nodding and
+  tilting the head are recognised. Light from the front helps, a bright
+  window behind you gets in the way.
+- The camera picture is only evaluated in memory; nothing is saved or sent.
+  The camera's light shows when it is on. The program never switches the
+  webcam on by itself. It keeps running when you close the window, so that
+  live recording and the control area follow your head – until you switch
+  the check box off or close the program.
+- The recognition uses the two models of OpenTrack's "neuralnet" tracker
+  (Michael Welter), built into the program. They were trained on datasets
+  that may only be used non-commercially. Use the webcam head tracking
+  only non-commercially (webcam-models-LICENSE.txt in the program folder).
+- Third-order Ambisonics is a little less sharp than the normal headphone
+  mix (measured: in the treble 5 to 8 dB different timbre, directions
+  below the ears a little too wide); saving still saves the normal mix.
+
+Effect strengths (Settings menu, Ctrl+E)
+- Doppler effect: how much the pitch changes when the source moves towards
+  you or away from you (fly-by, come and go, own paths). Off, 10, 20, 35
+  (default), 50, 75 or 100 percent (physically real, very clear). Circle,
+  pendulum, spiral and roller coaster have no Doppler effect.
+- Reverb strength: -12 to +12 dB in 3 dB steps, 0 dB = as computed
+  (default). Applies to wall reflections and late reverb of all rooms,
+  including your own. The direct sound stays as loud.
+
+Sound: equalizer and sound optimization (Settings menu, Ctrl+K)
+Both are off until you switch them on in this window – so nothing changes
+unasked. They act on the finished mix, including the saved file (all
+formats), batch processing and listening with head tracking, and they act
+before the loudness stage: the volume stays the same, nothing clips.
+Changes apply from the next mix. Live recording stays without equalizer
+and sound optimization.
+
+Group "Equalizer":
+- "Turn the equalizer on" (Alt+E).
+- Equalizer preset (Alt+Q): Flat, More bass, Less bass, More treble, Less
+  treble, Voice, Loudness (for quiet listening), Pop, Rock, Jazz,
+  Classical, Electronic, Hip-hop, Acoustic, Warm, Bright, Audio book and
+  podcast, Cinema, Spatial detail (3D) and your own presets.
+- Ten bands from 31 Hz (deep bass) to 16 kHz (air), each from 12 dB louder
+  to 12 dB softer in 1 dB steps. When you change a band, the preset is
+  called "Own setting".
+- "Save equalizer preset" (Alt+S) asks for a name, "Delete equalizer
+  preset" (Alt+D) removes the chosen own preset (after asking).
+While the equalizer is off, the lists say so.
+
+Group "Automatic sound optimization": the program measures the audio file
+and the chosen room and evens them out – similar to the sound optimization
+of some speakers, but for the simulated room, without a microphone.
+- "Turn automatic sound optimization on" (Alt+A).
+- Optimization preset (Alt+P): Subtle, Balanced, Strong, Speech and audio
+  book, Clear room, Quiet listening and your own.
+- Four strengths, each from "off" to 100 percent in 10 percent steps:
+  - Balance the audio file (Alt+F): measures the file's tonal balance in
+    third-octave bands and evens it out towards a balanced curve – booming
+    bass gets softer, dull treble louder (up to 8 dB softer, up to 6 dB
+    louder). Deviations below 2 dB stay as they are; frequencies the file
+    hardly contains are not pulled up.
+  - Adapt the reverb sound to the room (Alt+R): compares the sound of
+    reflections and late reverb with the direct sound and takes back too
+    much reverb, above all booming bass (up to 10 dB). Reverb that is too
+    dark is lifted by at most 2 dB and only up to 4 kHz – a large room
+    simply sounds dark. Acts only on the reverb; the directions stay as
+    they are.
+  - Clarity (Alt+Y): the reverb gets quieter while the source plays loudly
+    and comes back in the pauses – the more reverberant the room, the more
+    (up to 8 dB).
+  - Even out loudness (Alt+L): lifts quiet passages and takes loud ones
+    back a little, slowly over seconds, so the loudness range gets smaller.
+    Pauses stay quiet.
+- Tone colour (Alt+T): very warm, warm, neutral, bright, very bright (tilts
+  the sound around 1 kHz, up to 1.2 dB per octave). The presets leave the
+  tone colour as it is.
+- Content (Alt+N): music or speech (audio book, podcast). Speech is evened
+  out towards a different curve (little bass, clear mids).
+- "Save optimization preset" (Alt+V) and "Delete optimization preset"
+  (Alt+Z).
+Reverb adaptation and clarity only act when a room is switched on.
+
+"Report of the last mix" (Alt+M) says what the last mix changed, e.g.
+"Audio file (music): 125 Hz 3 dB softer, 4 kHz 2 dB louder." or "Loudness:
+loudness range reduced from 15.1 to 8.3 LU." The line below the lists in
+the main window names equalizer and sound optimization while they are on.
+Own presets are kept in settings.json; scenes keep equalizer and sound
+optimization too.
+
+Loudspeaker emulation (Settings menu or group "More features", Ctrl+B):
+the source sounds as if it came from a certain device. The devices are
+models of their kind of build from typical traits, not measurements of
+single products; "sounds similar to" is an approximation.
+- "Turn the loudspeaker emulation on" (Alt+E); off (the default) the sound
+  stays unchanged.
+- Device (Alt+D): small Bluetooth speaker (similar to a JBL Flip), large
+  stereo Bluetooth speaker (similar to a Soundcore Motion Boom), mini
+  Bluetooth speaker (similar to a JBL Go), smartphone, laptop, flat-screen
+  TV, kitchen radio, telephone, small studio monitor (nearly neutral, for
+  comparison), your own devices and "Own setting".
+- "Load own frequency response …" (Alt+F): see below.
+- Group "Traits of the device" (changing one makes it an own setting):
+  lowest note (Alt+L, 40 to 500 Hz), bass boost of the device (Alt+B, 0 to
+  10 dB), highest note (Alt+H, 3.4 to 20 kHz), tone colour (Alt+T:
+  neutral, present, mid-heavy, hollow, dull, bright), housing (Alt+G:
+  calm, slight or clear resonances), how loud the device plays (Alt+P: quiet,
+  normal, loud, flat out – loud is compressed and distorts a little),
+  channels (Alt+N: mono, narrow stereo, stereo), radiation into the room
+  (Alt+R: all round, forward, beamed).
+- "Save as own device" (Alt+S) asks for a name; "Delete own device"
+  (Alt+V).
+
+Own frequency response: "Load own frequency response …" (Alt+F) turns a
+text file into an own device, for example the measurement of your own
+speaker. Nothing is downloaded; you choose the file yourself.
+- One frequency in Hz and one level in dB per line, separated by a space,
+  tab, comma or semicolon, also with decimal commas ("1000;-2,5") and with
+  units ("1 kHz 0 dB"). Comment lines with *, # or ; and header lines are
+  skipped. If the header names the columns (e.g. "Freq(Hz) SPL(dB)
+  Phase(degrees)"), the program takes the level column, else the second
+  one; further columns (phase) don't count.
+- This loads: exports from REW ("Export measurement as text"), FRD files,
+  CSV tables (also from Excel, also UTF-16), AutoEq measurements
+  ("frequency,raw,…": the raw column) and AutoEq or Equalizer APO files
+  (GraphicEQ, ParametricEQ). A filter file describes an equalizer: the
+  curve of its filters is loaded as it stands in the file.
+- Values outside 1 Hz to 24 kHz are left out. A dense measurement is
+  averaged to 1/24 octave. The levels are made relative to the mean of 300
+  Hz to 3 kHz; whether the file holds absolute levels (85 dB) or relative
+  ones doesn't matter, the program matches the loudness anyway. Below and
+  above the file, the value at its edge applies.
+- A window then says what was read: the number of entries, skipped lines
+  (with the first one), values left out, the range, the lowest note (where
+  the curve falls 6 dB below the mids), the largest lift and the deepest
+  dip. It asks for the name (Alt+M, suggested: the file name), the channels
+  (Alt+N, default mono) and the radiation into the room (Alt+R, default
+  forward). OK makes the curve an own device and chooses it; with a name
+  that exists, the program asks before replacing it. If the emulation is
+  still off, the message says so.
+- For a device with a loaded curve, the curve replaces lowest note, bass
+  boost, highest note, tone colour and housing: these lists disappear, and
+  the field "Loaded curve" (Alt+U, read only) describes the curve instead.
+  "How loud the device plays" (default for a loaded curve: quiet, i.e.
+  exactly the curve), channels and radiation stay adjustable; changing and
+  saving it again works like for every own device.
+- A file that is no frequency response gives a message saying what is
+  wrong: no text file, not a single pair of numbers (with the first
+  unreadable line), fewer than 3 different frequencies, less than an
+  octave, or bigger than 20 MB. Nothing is stored then.
+The emulation acts on the direct sound and on what the device radiates
+into the room, from the next computation on – also in the control area
+and when recording live. The level stays the same. Scenes keep it; own
+devices are kept in settings.json.
+
+Headphone correction (Settings menu): removes the headphone's own
+coloration - resonances between 2 and 10 kHz blur the cues for front/back
+and up/down. Available: Sennheiser HD 400S (measurement crinacle),
+Soundcore Liberty 5 (measurement DHRME), EarFun Wave Pro with ANC off and
+with ANC on (measurement Regan Cipher) - filters from the AutoEq project,
+MIT License. For Bluetooth headphones set the equalizer in the
+manufacturer's app to default/off, otherwise it is corrected twice. For
+the Wave Pro choose the entry matching the ANC switch. For in-ears
+(Liberty 5) a good fit of the ear tips matters, otherwise bass is missing.
+The correction is
+part of the mix, also of the saved file - which then sounds right on
+exactly this headphone. The loudness stays the same. The profile label in
+the window names the active correction.
+
+Own headphones from AutoEq (Settings menu, Headphone correction):
+- "Search and download from AutoEq" loads the list of the AutoEq project
+  (about 8,800 measurements). Typing in the search field filters at once,
+  e.g. "Sennheiser HD 600"; every entry names who measured it. Tab into
+  the list; "Download and use" fetches the correction and switches it on.
+- "Import AutoEq file" takes a downloaded file ("… ParametricEQ.txt" or
+  "… GraphicEQ.txt"). The name is suggested from the file name.
+- Own headphones then appear in the Headphone correction menu, are stored
+  in settings.json and are not part of presets or shared files. "Delete
+  own headphone" removes one (after asking).
+
+Sharing (Settings menu, "Export paths, rooms and presets" and "Import
+…"): when exporting you choose with check boxes which of your paths,
+rooms and presets go into the file (extension .m3dshare, a readable JSON
+file). When importing, the program shows what the file contains and takes
+over what you choose. Nothing is overwritten: if a name is already in
+use, the new entry gets a number, e.g. "My arc (2)", and a preset that
+came along then refers to the renamed path or room. Invalid values are
+limited like in the settings file.
+
+Own presets: Settings menu, Own presets, "Save preset" (Ctrl+Shift+S) asks
+for a name and remembers movement, path (with duration and "When the time
+is up"), direction, speed, distance, height, room, effect strengths, mono
+and HRTF profile with its options. "Load preset" restores everything,
+"Delete preset" removes it (after asking). Same name: asks whether to
+overwrite. The presets are stored in settings.json and survive updates.
+
+
+6. Rooms and reverb
+-------------------
+26 presets, from vocal booth, living room, bathroom and car up to cathedral,
+Taj Mahal, stadium and huge cave, plus five effects (plate, spring, metal
+canister, ambient, black hole). In real rooms every wall reflection is
+computed and moves with the source; the late reverb comes from a recording
+or is generated from the room geometry.
+
+Tip: big rooms only sound big from far away. Set the distance to 10 to 20 m
+in the cave or hall.
+
+Own rooms (Settings menu, "Edit own rooms (reverb presets)",
+Ctrl+Shift+R): you build a room from a few values; the program computes
+wall reflections and late reverb from them like for the built-in rooms.
+- Room: "New room" or one of your rooms to change. Name.
+- Width (left to right) and length (front to back): 1.5 to 200 meters.
+  Height: 2 to 50 meters. You stand roughly in the middle of the room, the
+  ears 1.6 meters above the floor.
+- Reverb time: 0.1 to 10 seconds. A small room cannot ring for any length
+  of time – then the summary names the time it reaches at most.
+- Brightness of the walls: very dull (carpet, curtains, upholstery), warm
+  (wood, furniture), neutral (plaster, brickwork), bright (concrete,
+  glass), very bright (tiles, metal).
+- Wall surface: smooth (clear echoes), slightly uneven, uneven (furniture,
+  shelves), very rugged (rock, cave).
+- Save also selects the room as reverb preset; Delete room removes it
+  (after asking).
+Own rooms are at the end of the list "Reverb preset" as "Own room: name
+(width × length × height meters, reverb)". The distance list respects
+their walls like for the built-in rooms.
+
+
+7. Saving
+---------
+- WAV: lossless, 16 bit, 48 kHz (recommended).
+- MP3: 192 kbit/s.
+- OGG Vorbis: smaller, good quality.
+The suggested name is "file name 3D mix.wav" in the original file's folder.
+
+For loudspeakers instead of headphones the list "Output format" also
+offers (all as WAV, 24 bit, 48 kHz):
+- 5.1 surround (6 channels), 7.1 surround (8 channels), 7.1.4 with four
+  ceiling speakers (12 channels), in the usual Windows channel order
+  (front left, front right, center, LFE, back left, back right, side left,
+  side right, top front left, top front right, top back left, top back
+  right). The LFE channel stays silent.
+- First-order (4 channels) and third-order (16 channels) Ambisonics in
+  AmbiX format (ACN order, SN3D) – for headphone decoders, VR and speaker
+  domes.
+Movement, room, reflections and loudness are the same as in the
+headphone mix; only the last step spreads the sound over the speakers
+(or Ambisonics channels) instead of filtering it with the HRTF. HRTF
+profile and headphone correction play no part here. Playback in the
+program stays the headphone mix; the speaker mix is computed when saving
+(the announcement says so).
+
+Preview loudspeaker mix on headphones (Playback menu, a check item): if a
+loudspeaker format is selected, "Create mix" also computes the loudspeaker
+mix and plays it over virtual loudspeakers: every loudspeaker is rendered
+with your HRTF profile from its direction (Ambisonics through a decoder
+with 240 virtual directions). So you hear on headphones what the
+loudspeaker file contains. The group "Finished mix" then adds "You are
+hearing the 7.1.4 mix over virtual loudspeakers". "Save mix" saves the
+loudspeaker file without computing it again. The mix takes about twice as
+long, with Ambisonics a little longer. Measured: a source exactly at a loudspeaker sounds over the virtual
+loudspeakers like in the normal headphone mix.
+
+Batch processing (File menu): mixes many files one after another with the
+settings of the main window (movement of the opened file, room, HRTF
+profile, headphone correction, effect strengths, mono). Additional sources
+are not used.
+- "Add files" (several at once), "Remove file".
+- Output format: all formats above.
+- Save to: next to each original file or a fixed folder ("Choose another
+  folder …"; it is remembered).
+- "Mix and save all": meanwhile the button is called "Cancel batch" and
+  announces which file is being processed and how far it is. Every file
+  gets "3D mix" in its name; if the name exists, a number is added –
+  nothing is overwritten. At the end the program says how many files were
+  saved; files that could not be read are named.
+
+
+8. Languages
+------------
+The program speaks German, English, French, Spanish, Italian, Polish,
+Czech, Icelandic, Russian, Ukrainian, Japanese, Chinese (simplified) and
+Korean. On the first start it uses the Windows language (English if that
+one is not available). In Settings, Language you choose a fixed language
+or "Automatic – system language"; every language is written in its own
+script with the English name in brackets (e.g. "Français (French)") so you
+can find it again even from a foreign language. The change takes effect at
+once.
+
+Notes:
+- The translations other than German and English were made by machine
+  ("About" says so too). Improvements are welcome: the texts are in
+  rust/app/lang/<language>.lang.
+- This documentation and the changelog exist in German and English; in
+  the other languages the English version is shown with a note.
+- The Alt letters of menus and controls differ per language; in Chinese,
+  Japanese and Korean they are shown in brackets after the text, e.g.
+  "(N)".
+
+
+9. Installation and portable version
+------------------------------------
+The program is passed on as one single file: 3d-audio-mixer-installer.exe.
+It contains the program, the licenses and the 20 SADIE II profiles. Like
+the program, the setup is built for screen readers: every page is a named
+group, the focus moves to the first control of every page, explanations
+are stored as descriptions.
+
+1. Language: a list of 13 languages, the Windows language is preselected.
+   It applies to the setup and is taken over for the program.
+2. Type of installation:
+   - Regular installation (recommended): into
+     %LOCALAPPDATA%\Programs\3D Audio Mixer (no administrator rights
+     needed), with a Start menu entry, optionally a desktop shortcut and an
+     entry under Windows Settings, Apps, from which you uninstall the
+     program again. Settings are kept in %APPDATA%\3D Audio Mixer.
+   - Portable: everything in one folder (suggested: next to the setup
+     file, e.g. on the USB stick). The settings and imported profiles are
+     kept in the same folder; Windows notices nothing. To remove it, delete
+     the folder.
+3. Destination folder and options: folder (type it or "Browse"), desktop
+   shortcut, Start menu entry (regular installation only), also install
+   the SADIE II HRTF profiles (71 MB; without them there are only the
+   Standard profile and the downloadable ones). "Install" starts. If the
+   folder needs administrator rights (e.g. C:\Program Files), the setup
+   asks first; Windows then shows its confirmation prompt.
+4. Progress: the focus is on "Cancel"; the progress bar tells the state in
+   percent. Cancelling removes a newly created folder again.
+5. Done: "Start 3D Audio Mixer now" (check box) and "Finish".
+
+To update, simply install over the old version (same folder); your
+settings, presets, paths and rooms are kept. If the program is still
+running, the setup asks you to close it.
+
+Uninstall: Windows Settings, Apps, "3D Audio Mixer", Uninstall (or
+Uninstall.exe in the program folder). It asks whether your settings,
+presets, paths, rooms and imported profiles should be deleted too
+(default: No, they are kept for later). Foreign files in the program
+folder stay.
+
+For administrators (no window, exit code 0 = OK):
+  3d-audio-mixer-installer.exe --silent [--mode install|portable]
+      [--dir folder] [--lang en] [--desktop 0|1] [--start-menu 0|1]
+      [--profiles 0|1] [--log file]
+  Uninstall.exe --silent [--remove-settings]
+Exit codes: 1 error, 2 program still running, 3 setup file damaged,
+5 administrator rights needed.
+Without --silent, --lang, --mode and --dir only preselect the wizard's
+pages.
+
+
+10. The settings file
+---------------------
+All settings are in a text file in JSON format:
+%APPDATA%\3D Audio Mixer\settings.json, in the portable version
+settings.json next to the program (a settings.json next to the program
+makes it portable). You can change it with a text editor:
+
+- Settings menu, "Open settings file in the editor" opens it in Notepad.
+  After saving, the program applies the changes as soon as its window is
+  active again, or at once via "Reload settings file". "Open settings
+  folder" shows the folder in Explorer.
+- If the file is no longer valid JSON, it is backed up as
+  settings.broken-1.json (or -2, -3 …) and the previous settings stay (on
+  start: the default settings). Invalid or unknown entries are replaced
+  one by one by default values; the program names them and backs up the
+  original file as well.
+- Numbers that are too large or too small are limited to the allowed
+  range. The file also accepts values the lists don't offer (e.g. a
+  distance of 2.3 m); the list then shows the nearest entry.
+
+The entries (numbers with a dot as decimal separator):
+- _info: explanation the program writes at the top (ignored when read).
+- lang: language, "de", "en", "fr", "es", "it", "pl", "cs", "is", "ru",
+  "uk", "ja", "zh", "ko"; null or "auto" = Windows language.
+- hrtf_profile: selected profile: "standard" or the file name of a profile
+  without .m3dhrtf, e.g. "sadie2-h16".
+- hrtf_options: per profile { "height_correction": true/false,
+  "front_back": 0 to 2, "diffuse_field": true/false } (off 0, weak 0.4,
+  normal 0.75, strong 1.25; diffuse_field = even out the tone colour,
+  missing: off for Standard, on otherwise).
+- headphone: headphone correction: "" (off), "sennheiser-hd400s",
+  "soundcore-liberty5", "earfun-wavepro-ancoff", "earfun-wavepro-ancon"
+  or "own:<name>" for an own headphone (see user_headphones).
+- shape: movement: "circle", "fixed", "pendulum", "spiral", "coaster",
+  "flyby", "approach", "wander", "custom" (own path).
+- angle: source angle in degrees (0 front, 90 right, 180 back, 270 left).
+- centre: true = fixed position in the center (like mono, inside the
+  head); angle and distance don't apply then, height puts the source
+  straight above the head (below the ears counts as ear level, that is
+  where the body is).
+- clockwise: true = clockwise (or right first, from left to right).
+- speed: seconds per revolution or pass (0.5 to 600).
+- distance: distance in meters (0.1 to 100).
+- height: height in meters above (positive) or below (negative) the ears
+  (-20 to 20).
+- path: selected path: "ex:<example>" (fl-br, l-r, r-l, fr-fl, ufr-dfc,
+  around) or "own:<name>".
+- path_duration: duration of one pass in seconds (0.5 to 3600), 0 = as
+  long as the audio file, -1 = as recorded (only for paths recorded live).
+- path_after: "stay", "repeat", "pingpong" (there and back).
+- reverb_enabled: reverb on (true) or off (false).
+- reverb_preset: room: "wohnzimmer", "schlafzimmer", "flur", "badezimmer",
+  "kleinehalle", "car", "workshop", "tiefgarage", "booth", "binaural",
+  "drumroom", "wood", "studio", "club", "chamber", "hall", "philharmonic",
+  "cathedral", "tajmahal", "volkspark", "cave", "plate", "spring",
+  "metal", "ambient", "blackhole" or "own:<name>" for an own room.
+- doppler: Doppler effect as a share of the physical one (0 to 1, default
+  0.35).
+- reverb_gain_db: reverb strength in dB (-24 to 24, default 0).
+- mono_downmix: downmix to mono before the mix (true/false).
+- eq_enabled: equalizer switched on (true/false, default false).
+- eq_gains: ten values in dB for 31, 63, 125, 250, 500 Hz, 1, 2, 4, 8 and
+  16 kHz (-12 to 12, default all 0).
+- auto_tone_enabled: automatic sound optimization switched on (true/false,
+  default false).
+- auto_tone: { "file", "room", "clarity", "dynamics" (strengths 0 to 1:
+  balance the audio file, adapt the reverb sound to the room, clarity, even
+  out loudness), "character" (tone colour in dB per octave, -2 to 2; the
+  list offers -1.2, -0.6, 0, 0.6, 1.2), "speech" (true = speech) };
+  default = preset "Balanced" (0.6, 0.6, 0.5, 0.2, 0, false).
+- format: "wav", "mp3", "ogg", "5.1", "7.1", "7.1.4", "foa" (first-order
+  Ambisonics) or "hoa3" (third-order Ambisonics).
+- last_dir: folder last used in the file dialog.
+- batch_dir: target folder of the batch processing; "" = next to each
+  original file.
+- speaker_preview: preview the loudspeaker mix on headphones (true/false,
+  default false).
+- speaker_enabled: loudspeaker emulation on (true/false, default false).
+- speaker: the emulated device, { "low_hz" (lowest note, 20 to 2000; the
+  list offers 40 to 500), "bass_boost_db" (0 to 12; the list offers 0 to
+  10), "high_hz" (highest note, 1000 to 24000; the list offers 3400 to
+  20000), "character" ("neutral", "present", "mid", "hollow", "dull",
+  "bright"), "body" ("calm", "slight", "strong"), "volume" ("quiet",
+  "normal", "loud", "max"), "channels" ("mono", "narrow", "stereo"),
+  "radiation" ("around", "forward", "beam"), "response" (only for a
+  loaded frequency response: a list of [frequency in Hz, level in dB
+  relative to the mids], rising, 1 to 24000 Hz, levels -60 to 30 dB, at
+  most 2000 points; low_hz to body don't apply then. A list the program
+  can't use - fewer than 3 frequencies or less than an octave - is left
+  out) }; default = the small Bluetooth speaker. The program recognizes a device of the list by its
+  values.
+- tracking_port: UDP port for OpenTrack (1024 to 65535, default 4242).
+- tracking_invert: invert the head tracker's turning direction
+  (true/false).
+- webcam_camera: name of the camera last chosen for the webcam head
+  tracking ("" = the first). The webcam itself is never switched on when
+  the program starts.
+- control_speed: speed in the control area while a key is held, in meters
+  per second (0.1 to 10, default 1).
+- user_headphones: own headphones, each { "name": "…", "eq": "<content of
+  the AutoEq file>" } (ParametricEQ or GraphicEQ). Invalid ones are left
+  out.
+- user_presets: own presets, each { "name", plus the same entries as
+  above: shape, angle, centre, clockwise, speed, distance, height, path,
+  path_duration, path_after, reverb_enabled, reverb_preset, doppler,
+  reverb_gain_db, mono_downmix, hrtf_profile, hrtf_options }.
+- user_paths: own paths, each { "name": "…", "points": [ … ] }; every
+  point { "angle": degrees, "distance": meters, "height": meters,
+  "route": "shortest" | "cw" | "ccw" | "straight" } (way to this point;
+  meaningless for the first point), for a center point also
+  "centre": true (then only "height" counts: 0 = inside the head,
+  above that straight above it). Points inside the body (below the ears and
+  closer than 0.3 meters to the axis through the head, also center points
+  below the ears) are moved to ear level or beside the body when loaded. At
+  most 32 points. Paths recorded live
+  also have "time" (seconds from the start) at every point and up to 5000
+  points.
+- user_rooms: own rooms, each { "name", "width", "length", "height"
+  (meters, 1 to 500, height 1 to 200), "reverb_time" (seconds, 0.05 to
+  20), "brightness_hz" (above this frequency the walls absorb: 2500 very
+  dull, 4500 warm, 7000 neutral, 10000 bright, 14000 very bright; 500 to
+  20000), "scatter" (wall surface, 0 smooth to 1 rugged; the list offers
+  0.15, 0.35, 0.5, 0.7) }.
+- user_eq_presets: own equalizer presets, each { "name", "gains": [ten
+  values like eq_gains] }.
+- user_auto_tone_presets: own optimization presets, each { "name", plus
+  the entries of auto_tone }.
+- user_speaker_presets: own devices of the loudspeaker emulation, each
+  { "name", plus the entries of speaker }.
+
+Example of an own path (from back left via the front to above right):
+  "user_paths": [
+    { "name": "My arc", "points": [
+      { "angle": 225, "distance": 2, "height": 0, "route": "shortest" },
+      { "angle": 0, "distance": 1.5, "height": 0.5, "route": "cw" },
+      { "angle": 90, "distance": 2, "height": 1, "route": "cw" } ] } ]
+
+
+11. Notes
+---------
+- Fast rotations (below about 4 seconds per revolution) blur front and back
+  more easily – that is hearing, not the computation.
+- At 1 m the loudness matches the original; very loud masters are limited
+  by at most 6 dB and can come out a little quieter.
+- Settings are remembered in %APPDATA%\3D Audio Mixer\settings.json
+  (portable version: next to the program), see section 10.
+
+
+12. Licenses
+------------
+- Program: Copyright 2026 the-soundlab, Apache License 2.0 (file LICENSE).
+  Anyone redistributing the program or a modified version must include the
+  contents of the file NOTICE and thereby credit the-soundlab as the author.
+  The licence texts of all built-in libraries (Rust crates, wxWidgets,
+  LAME for MP3, Vorbis) are in THIRD-PARTY-LICENSES.txt.
+- Non-commercial redistribution only: the program code is licensed under
+  the Apache License 2.0, but the complete package (program, setup,
+  program folder) may only be redistributed non-commercially. The reason
+  is the built-in webcam models (trained on data for non-commercial use
+  only; the webcam head tracking may also be used only non-commercially).
+  Anyone wishing to redistribute the program commercially must remove or
+  replace these models first.
+  Details in the NOTICE file.
+- Reverb recordings: OpenAIR (Audiolab, University of York, and others,
+  www.openairlib.net) and AKIR Dual Springer (Adventure Kid), both
+  CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) and modified
+  for the program, and EMT-140 plate (Greg Hopkins, CC BY). Names, sources
+  and changes are in reverb-ir-LICENSE.txt.
+- SADIE II profiles: Copyright 2018 University of York, Apache License 2.0
+  (https://www.york.ac.uk/sadie-project/), see profiles\LICENSE-SADIE-II.txt.
+- Standard HRTF: from the Web Audio API. The measurements go back to the
+  Listen HRTF database of IRCAM; the SONICOM catalogue
+  (https://ecosystem.sonicom.eu/databases/78) lists it under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). This could not be
+  confirmed at IRCAM itself. Converted to 48 kHz and the direction grid of
+  the engine.
+- Downloadable profiles: ARI HRTF Database, Acoustics Research Institute,
+  Austrian Academy of Sciences, Creative Commons Attribution-ShareAlike 3.0
+  (https://www.oeaw.ac.at/isf/hrtf); HUTUBS, TU Berlin, CC BY 4.0
+  (DOI 10.14279/depositonce-8487). Obtained via sofacoustics.org; name,
+  source and license are stored in every converted profile file.
+- Measured traits of the profiles: the profile search and the listening
+  test compare the profiles by figures (head size, front/back, height, ear
+  shape) computed once from the files of these databases and built into
+  the program (rust/app/data/hrtf-catalog.json and hrtf-features.json; the
+  files themselves are not included). The figures from ARI come from the
+  ARI HRTF Database (Acoustics Research Institute, Austrian Academy of
+  Sciences), modified: condensed to a few numbers per profile; like their
+  source they are under CC BY-SA 3.0
+  (https://creativecommons.org/licenses/by-sa/3.0/). The figures from
+  HUTUBS come from the HUTUBS HRTF Database (Fabian Brinkmann et al.,
+  TU Berlin, DOI 10.14279/depositonce-8487), modified the same way, under
+  CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). These licences
+  apply only to the figures, not to the program code.
+- Headphone correction: AutoEq (Jaakko Pasanen, MIT License, see
+  rust/data/headphones/LICENSE-AutoEq.txt); measurements: HD 400S
+  crinacle (GRAS 43AG-7), Liberty 5 DHRME, Wave Pro Regan Cipher.
+  Corrections loaded via the search also come from AutoEq (MIT License);
+  the list names who measured them.
+- Webcam head tracking: the models head-localizer and head-pose-0.5-small
+  of OpenTrack's neuralnet tracker (Michael Welter,
+  https://github.com/opentrack/opentrack, training code
+  https://github.com/opentrack/neuralnet-tracker-traincode, ISC license).
+  Trained on datasets for non-commercial use only (CC BY-NC 4.0 and
+  others) – so use it only non-commercially, see webcam-models-LICENSE.txt.
+  Run with tract (Sonos, MIT/Apache 2.0).
