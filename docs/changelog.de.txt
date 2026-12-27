@@ -807,3 +807,14 @@
   1,1 dB, Klangfarbe je Oktave höchstens 1,8 dB auseinander. Die
   Vocal Booth klingt kürzer nach, Holzraum und Philharmonie klingen
   breiter. Räume ohne neue Aufnahme sind unverändert.
+
+21. Große Halle und neuer Blechkanister (1.13.3, 27.12.2026)
+------------------------------------------------------------
+- Neuer Raum „Große Halle“, das Gegenstück zur „Kleinen Halle“ und direkt
+  daneben in der Liste. Er beruht auf der Aufnahme einer großen Sporthalle
+  (Sports Centre, University of York, CC BY 4.0) mit ihrem langen Nachhall.
+- Der Blechkanister klang nach einem riesigen Raum. Er ist jetzt klein, eng
+  und scheppert. Sein Klang ist vollständig berechnet: die Luftresonanzen
+  einer kleinen Blechkiste, die Eigenschwingungen ihrer Bleche und das
+  Klappern eines losen Deckels. Er klingt in etwa einer halben Sekunde aus
+  statt in vier Sekunden.

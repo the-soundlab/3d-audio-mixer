@@ -3,7 +3,9 @@ License Information for the Real Impulse Responses contained in rust/data/ir/*.b
 
 The presets named below use recorded impulse responses. The presets
 schlafzimmer, flur, car, workshop, hall, cave, tajmahal, kleinehalle,
-binaural and chamber are synthesized and use no recording.
+binaural and chamber are synthesized and use no recording. The response
+of the preset metal is computed as well (rust/data/make_metal_ir.py), it is
+part of the program and under the Apache License 2.0.
 
 1) OpenAIR (Audiolab, University of York)
 -----------------------------------------
@@ -58,10 +60,10 @@ Source:  www.openairlib.net (https://www.openair.hosted.york.ac.uk/),
   volkspark.bin: st-pauls-cathedral/ms-stereo/msstereo_P4_-_S_Choir_R_Choir_Average.wav
 
 "Sports Centre, University of York"
-  Presets: metal, tiefgarage
+  Presets: grossehalle, tiefgarage
   Attribution: Audiolab, University of York
   Page:  https://www.openair.hosted.york.ac.uk/?page_id=665
-  metal.bin: sports-centre-university-york/b-format/sportscentre_wxyz.wav
+  grossehalle.bin: sports-centre-university-york/b-format/sportscentre_wxyz.wav
   tiefgarage.bin: sports-centre-university-york/stereo/sportscentre_ortf.wav
 
 2) AKIR Dual Springer (Adventure Kid Research & Technology, AKRT)

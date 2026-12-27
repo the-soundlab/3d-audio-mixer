@@ -312,6 +312,7 @@ preset-schlafzimmer = 卧室（柔软而干）
 preset-flur = 走廊（狭窄，颤动回声）
 preset-badezimmer = 浴室（瓷砖，明亮）
 preset-kleinehalle = 小礼堂（类似体育馆）
+preset-grossehalle = 大礼堂（类似体育中心）
 preset-car = 汽车（车内，驾驶座）
 preset-workshop = 车间 / 地下室（宽敞，混凝土）
 preset-tiefgarage = 地下停车场（混凝土，长尾音）
@@ -330,7 +331,7 @@ preset-volkspark = 体育场（Volkspark – 大延迟）
 preset-cave = 巨大洞穴（黑暗而深邃）
 preset-plate = 复古板式混响（密集而闪亮）
 preset-spring = 弹簧混响（弹簧韵味）
-preset-metal = 金属罐（漫射效果）
+preset-metal = 金属罐（狭小、哐当作响）
 preset-ambient = 氛围 / 无限（巨大的声音云）
 preset-blackhole = 黑洞（无限深度）
 

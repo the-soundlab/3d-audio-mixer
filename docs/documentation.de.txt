@@ -795,7 +795,7 @@ erhalten.
 
 6. Räume und Hall
 -----------------
-26 Presets, von Vocal Booth über Wohnzimmer, Badezimmer und Auto bis zu
+27 Presets, von Vocal Booth über Wohnzimmer, Badezimmer und Auto bis zu
 Kathedrale, Taj Mahal, Stadion und riesiger Höhle, dazu fünf Effekte (Plate,
 Spring, Blechkanister, Ambient, Black Hole). In echten Räumen werden die
 Wandreflexionen einzeln berechnet und bewegen sich mit der Quelle; der
@@ -1017,8 +1017,8 @@ Die Einträge (Zahlen mit Punkt als Dezimalzeichen):
   "pingpong" (hin und zurück).
 - reverb_enabled: Hall an (true) oder aus (false).
 - reverb_preset: Raum: "wohnzimmer", "schlafzimmer", "flur",
-  "badezimmer", "kleinehalle", "car", "workshop", "tiefgarage", "booth",
-  "binaural", "drumroom", "wood", "studio", "club", "chamber", "hall",
+  "badezimmer", "kleinehalle", "grossehalle", "car", "workshop",
+  "tiefgarage", "booth", "binaural", "drumroom", "wood", "studio", "club", "chamber", "hall",
   "philharmonic", "cathedral", "tajmahal", "volkspark", "cave", "plate",
   "spring", "metal", "ambient", "blackhole" oder "own:<Name>" für einen
   eigenen Raum.

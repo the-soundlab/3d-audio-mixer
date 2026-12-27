@@ -4,7 +4,7 @@
 //!    +45deg at 48 kHz; they are exactly 0 after 768 samples, so only those
 //!    are stored (padded back to 2048 here).
 //!  - bus_hrirs.bin: the same for the 18 virtual reflection directions.
-//!  - ir/*.bin: the reverb recordings at 48 kHz (u32 channels, u32 length, then planar f32).
+//!  - ir/*.bin: the reverb responses at 48 kHz (u32 channels, u32 length, then planar f32).
 
 use crate::hrtf::{HRIR_CAPTURE_LENGTH, HRIR_DIRECTIONS};
 use crate::AudioBuffer;
@@ -64,7 +64,7 @@ macro_rules! irs {
     };
 }
 irs!(
-    "wohnzimmer", "badezimmer", "tiefgarage", "booth", "drumroom", "wood", "studio", "club",
+    "wohnzimmer", "badezimmer", "grossehalle", "tiefgarage", "booth", "drumroom", "wood", "studio", "club",
     "philharmonic", "cathedral", "volkspark", "plate", "spring", "metal", "ambient", "blackhole",
 );
 

@@ -1,6 +1,6 @@
 [package]
 name = "mixer3d-installer"
-version = "1.13.2"
+version = "1.13.3"
 edition = "2021"
 description = "3D Audio Mixer - setup (install or portable) and uninstaller"
 license = "Apache-2.0"

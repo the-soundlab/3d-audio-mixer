@@ -769,3 +769,13 @@ Changelog – 3D Audio Mixer
   tone colour per octave at most 1.8 dB apart. The Vocal Booth rings
   for a shorter time, Wooden Room and Philharmonic sound wider. Rooms
   without a new recording are unchanged.
+
+21. Large Hall and New Metal Canister (1.13.3, 2026-12-27)
+----------------------------------------------------------
+- New room "Large Hall", the counterpart of the "Small Hall" and right next
+  to it in the list. It is based on the recording of a large sports hall
+  (Sports Centre, University of York, CC BY 4.0) with its long reverb.
+- The Metal Canister sounded like a huge room. It is now small, tight and
+  rattling. Its sound is computed completely: the air resonances of a small
+  sheet-metal box, the vibrations of its sheets and the rattling of a loose
+  lid. It rings for about half a second instead of four seconds.

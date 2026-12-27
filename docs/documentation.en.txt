@@ -756,7 +756,7 @@ overwrite. The presets are stored in settings.json and survive updates.
 
 6. Rooms and reverb
 -------------------
-26 presets, from vocal booth, living room, bathroom and car up to cathedral,
+27 presets, from vocal booth, living room, bathroom and car up to cathedral,
 Taj Mahal, stadium and huge cave, plus five effects (plate, spring, metal
 canister, ambient, black hole). In real rooms every wall reflection is
 computed and moves with the source; the late reverb comes from a recording
@@ -961,7 +961,8 @@ The entries (numbers with a dot as decimal separator):
 - path_after: "stay", "repeat", "pingpong" (there and back).
 - reverb_enabled: reverb on (true) or off (false).
 - reverb_preset: room: "wohnzimmer", "schlafzimmer", "flur", "badezimmer",
-  "kleinehalle", "car", "workshop", "tiefgarage", "booth", "binaural",
+  "kleinehalle", "grossehalle", "car", "workshop", "tiefgarage",
+  "booth", "binaural",
   "drumroom", "wood", "studio", "club", "chamber", "hall", "philharmonic",
   "cathedral", "tajmahal", "volkspark", "cave", "plate", "spring",
   "metal", "ambient", "blackhole" or "own:<name>" for an own room.

@@ -77,7 +77,7 @@ is explained in the documentation.
   front/back enhancement, subtle head wobble above/below the head for
   moving sources (a fixed source stands really still).
 - Real room acoustics: image-source early reflections (3rd order, moving
-  with the source) plus late reverb (16 real recordings, 10 rooms
+  with the source) plus late reverb (16 real recordings, 11 rooms
   synthesized from their geometry), level from diffuse-field theory.
 - Loudness matched to the original (BS.1770), look-ahead limiter, −1 dBTP.
 - HRTF profiles: built-in Standard (from the Web Audio API),

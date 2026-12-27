@@ -1,12 +1,14 @@
 # Embedded data and its licences
 
-The files in this folder are third-party material. They are **not** covered by
-the Apache License 2.0 of the program code. Details: [`NOTICE`](../../NOTICE).
+The files in this folder are third-party material, except `ir/metal.bin` and the
+script that computes it. They are **not** covered by the Apache License 2.0 of
+the program code. Details: [`NOTICE`](../../NOTICE).
 
 | Files | Origin | Terms |
 |---|---|---|
 | `hrtf_rings.bin`, `bus_hrirs.bin` | Standard HRTF, from the Web Audio API (IRCAM Listen) | listed as CC BY 4.0, see [`NOTICE`](../../NOTICE) |
 | `ir/plate.bin`, `ir/ambient.bin`, `ir/blackhole.bin` | EMT-140 plate, Greg Hopkins (via oramics/sampled) | Creative Commons Attribution, see [`reverb-ir-LICENSE.txt`](../../reverb-ir-LICENSE.txt) |
+| `ir/metal.bin` | computed by [`make_metal_ir.py`](make_metal_ir.py), no recording | Apache License 2.0, part of the program |
 | all other `ir/*.bin` | OpenAIR (University of York) and Adventure Kid, modified, list below | CC BY 4.0, see [`reverb-ir-LICENSE.txt`](../../reverb-ir-LICENSE.txt) |
 | `headphones/*.wav` | AutoEq, Jaakko Pasanen | MIT, see [`LICENSE-AutoEq.txt`](headphones/LICENSE-AutoEq.txt) |
 
@@ -31,7 +33,7 @@ level of the first milliseconds adjusted.
 | `ir/philharmonic.bin` | Jack Lyons Concert Hall, University of York (Audiolab, University of York; Alex Duffell, Aishwarya Sridhar, Zhong Li), `b-format/rir_jack_lyons_lp1_96k.wav` | OpenAIR, [page](https://www.openair.hosted.york.ac.uk/?page_id=571) | 771,432 |
 | `ir/cathedral.bin` | York Minster (Audiolab, University of York; Damian T. Murphy), `stereo/minster1_000_ortf_48k.wav` | OpenAIR, [page](https://www.openair.hosted.york.ac.uk/?page_id=797) | 3,066,720 |
 | `ir/volkspark.bin` | St. Paul's Cathedral (OpenAIR, www.openairlib.net), `ms-stereo/msstereo_P4_-_S_Choir_R_Choir_Average.wav` | OpenAIR, [page](https://www.openair.hosted.york.ac.uk/?page_id=1516) | 1,537,192 |
-| `ir/metal.bin` | Sports Centre, University of York (Audiolab, University of York), `b-format/sportscentre_wxyz.wav` | OpenAIR, [page](https://www.openair.hosted.york.ac.uk/?page_id=665) | 1,537,312 |
+| `ir/grossehalle.bin` | Sports Centre, University of York (Audiolab, University of York), `b-format/sportscentre_wxyz.wav` | OpenAIR, [page](https://www.openair.hosted.york.ac.uk/?page_id=665) | 1,537,312 |
 | `ir/tiefgarage.bin` | Sports Centre, University of York (Audiolab, University of York), `stereo/sportscentre_ortf.wav` | OpenAIR, [page](https://www.openair.hosted.york.ac.uk/?page_id=665) | 1,431,192 |
 | `ir/spring.bin` | AKIR Dual Springer 05 and 07 (Adventure Kid); above 5 kHz Dixon Studio Theatre `b-format/r2_rir_bformat.wav` | [AKRT](https://www.adventurekid.se/akrt/free-reverb-impulse-responses/), OpenAIR | 763,088 |
 

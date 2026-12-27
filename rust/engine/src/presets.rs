@@ -45,6 +45,9 @@ pub const PRESETS: &[(Group, Preset)] = &[
         room: room([2.6, 2.5, 3.0], [0.95, 0.95, 0.95, 0.9, 0.95, 0.95], 12000.0, 0.2, None) }),
     (Group::Everyday, Preset { key: "kleinehalle", ir_key: None, mix: 0.3,
         room: room([15.0, 5.5, 27.0], [0.93, 0.93, 0.95, 0.85, 0.93, 0.93], 8000.0, 0.3, None) }),
+    // large multi-court sports hall, the counterpart of the small one
+    (Group::Everyday, Preset { key: "grossehalle", ir_key: Some("grossehalle"), mix: 0.36,
+        room: room([34.0, 10.0, 48.0], [0.93, 0.93, 0.95, 0.9, 0.93, 0.93], 8000.0, 0.35, Some([0.45, 0.16, 0.45])) }),
     (Group::Everyday, Preset { key: "car", ir_key: None, mix: 0.2,
         room: room([1.45, 1.2, 2.0], [0.7, 0.7, 0.5, 0.35, 0.9, 0.5], 4000.0, 0.4, Some([0.3, 0.62, 0.55])) }),
     (Group::Everyday, Preset { key: "workshop", ir_key: None, mix: 0.35,
@@ -82,7 +85,9 @@ pub const PRESETS: &[(Group, Preset)] = &[
     // Special & effects
     (Group::Special, Preset { key: "plate", ir_key: Some("plate"), mix: 0.32, room: None }),
     (Group::Special, Preset { key: "spring", ir_key: Some("spring"), mix: 0.28, room: None }),
-    (Group::Special, Preset { key: "metal", ir_key: Some("metal"), mix: 0.32, room: None }),
+    // computed, not recorded (data/make_metal_ir.py); short responses come out
+    // of the normalization quieter, hence the larger share
+    (Group::Special, Preset { key: "metal", ir_key: Some("metal"), mix: 2.4, room: None }),
     (Group::Special, Preset { key: "ambient", ir_key: Some("ambient"), mix: 0.45, room: None }),
     (Group::Special, Preset { key: "blackhole", ir_key: Some("blackhole"), mix: 0.48, room: None }),
 ];

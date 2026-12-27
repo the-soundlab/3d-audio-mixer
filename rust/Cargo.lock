@@ -1175,7 +1175,7 @@ dependencies = [
 
 [[package]]
 name = "mixer3d"
-version = "1.13.2"
+version = "1.13.3"
 dependencies = [
  "cpal",
  "embed-manifest",
@@ -1214,7 +1214,7 @@ dependencies = [
 
 [[package]]
 name = "mixer3d-installer"
-version = "1.13.2"
+version = "1.13.3"
 dependencies = [
  "embed-manifest",
  "flate2",

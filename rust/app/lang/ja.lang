@@ -312,6 +312,7 @@ preset-schlafzimmer = 寝室（柔らかく乾いた響き）
 preset-flur = 廊下（狭い、フラッターエコー）
 preset-badezimmer = 浴室（タイル張り、明るい）
 preset-kleinehalle = 小ホール（体育館風）
+preset-grossehalle = 大ホール（スポーツセンター風）
 preset-car = 車（車内、運転席）
 preset-workshop = 作業場 / 地下室（広い、コンクリート）
 preset-tiefgarage = 地下駐車場（コンクリート、長い余韻）
@@ -330,7 +331,7 @@ preset-volkspark = スタジアム（Volkspark – 大きな遅延）
 preset-cave = 巨大な洞窟（暗く深い）
 preset-plate = ビンテージプレート（密できらめく）
 preset-spring = スプリングリバーブ（スプリングの雰囲気）
-preset-metal = 金属缶（拡散効果）
+preset-metal = 金属缶（狭い、ガラガラ響く）
 preset-ambient = アンビエント / 無限（巨大な音の雲）
 preset-blackhole = ブラックホール（無限の深さ）
 
